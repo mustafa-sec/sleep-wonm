@@ -1,7 +1,7 @@
 # WONM v2: Wake-Sleep Orthogonal Memory Consolidation for Continual Learning
 
 **Author:** Mustafa Ahmed, Independent Researcher (ORCID: [0009-0006-7874-8328](https://orcid.org/0009-0006-7874-8328))  
-**Repository:** [https://github.com/mustafa-sec/sleep-wonm](https://github.com/mustafa-sec/sleep-wonm)  
+**Repository:** [https://github.com/mustafa-sec/sleep-wonm](https://github.com/mustafa-sec/sleep-wonm) · **Zenodo DOI (`v1.0.0`):** [10.5281/zenodo.24851482](https://doi.org/10.5281/zenodo.24851482) (Concept: [10.5281/zenodo.24851481](https://doi.org/10.5281/zenodo.24851481))  
 **Lineage:** Extends WONM v1.0.0 ([DOI: 10.5281/zenodo.24753388](https://doi.org/10.5281/zenodo.24753388))
 
 ---
