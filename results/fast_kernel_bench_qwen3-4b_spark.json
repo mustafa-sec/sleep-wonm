@@ -1,0 +1,31 @@
+{
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "shape": {
+    "n_layers": 36,
+    "d_model": 2560,
+    "d_ff": 9728,
+    "seq_len": 40,
+    "top_k": 256,
+    "steps": 3
+  },
+  "iters": 20,
+  "triton_available": true,
+  "dense_wonm": {
+    "ms_per_fact": 355.16,
+    "grad_buf_mb": 1793.065,
+    "peak_vram_mb": 23930.59
+  },
+  "fast_dense_wonm": {
+    "ms_per_fact": 333.97,
+    "grad_buf_mb": 2.621,
+    "peak_vram_mb": 22240.58
+  },
+  "speedup_x": 1.06,
+  "grad_buf_reduction_x": 684.0,
+  "qwen3_4b_projected_grad_mb": {
+    "dense_wonm_bf16_mb": 1793.06,
+    "fast_dense_wonm_fp32_mb": 2.62,
+    "reduction_x": 684.0
+  }
+}

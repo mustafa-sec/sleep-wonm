@@ -1,0 +1,1354 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "version": "wonm_sleep_2hop_v2_1",
+  "config": {
+    "top_k": 512,
+    "step_scale": 0.4,
+    "max_lr": 1.0,
+    "steps_per_example": 6,
+    "stop_loss": 0.02,
+    "sleep_rank": 32,
+    "sleep_epochs": 5,
+    "sleep_bsz": 4,
+    "sleep_lr": 0.0001,
+    "lambda_kl": 5.0,
+    "lora_lr": 0.00015,
+    "lora_bsz": 8,
+    "lora_epochs": 8,
+    "seed": 42
+  },
+  "tracks": {
+    "track_a": {
+      "base": {
+        "ab_f1": 0.0,
+        "ab_em": 0.0,
+        "bc_f1": 0.0,
+        "bc_em": 0.0,
+        "ac_direct_f1": 0.0,
+        "ac_direct_em": 0.0,
+        "ac_direct_contains_pct": 0.0,
+        "ac_direct_bridge_leak_pct": 0.0,
+        "ac_cot_f1": 0.0,
+        "ac_cot_contains_pct": 0.0,
+        "distractor_f1": 10.0,
+        "mmlu_285_pct": 72.28,
+        "wt_ppl": 19.963,
+        "wt_kl": 6e-05,
+        "sample_ab": [
+          {
+            "org": "Kestrel Bio",
+            "gold_b": "Kyoto",
+            "pred": "Cambridge, Massachusetts."
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_b": "Reykjavik",
+            "pred": "Austin"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_b": "Zurich",
+            "pred": "Alder Creek Labs is headquartered in San Francisco."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_b": "Lisbon",
+            "pred": "Antwerp"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_b": "Munich",
+            "pred": "San Jose"
+          }
+        ],
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "city_b": "Kyoto",
+            "gold_c": "Cobalt",
+            "pred": "Kestrel Bio's headquarters is in Cambridge, Massachusetts, and the relay hub"
+          },
+          {
+            "org": "Veridian Optics",
+            "city_b": "Reykjavik",
+            "gold_c": "Falcon",
+            "pred": "Veridian 4.0"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "city_b": "Zurich",
+            "gold_c": "Granite",
+            "pred": "Alder Creek Hub"
+          },
+          {
+            "org": "Solvay Maritime",
+            "city_b": "Lisbon",
+            "gold_c": "Harbor",
+            "pred": "Solvay Maritime's headquarters is in Le Havre, France, and the"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "city_b": "Munich",
+            "gold_c": "Indigo",
+            "pred": "Epsilon"
+          }
+        ],
+        "sample_ac_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_c": "Cobalt",
+            "extracted": "Echo.",
+            "raw": "The relay hub codename that serves the headquarters city of Kestrel Bio is \"Echo.\" Answer: Echo."
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_c": "Falcon",
+            "extracted": "Echelon.",
+            "raw": "The relay hub codename that serves the headquarters city of Veridian Optics is \"Echelon.\" Answer: Echelon."
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_c": "Granite",
+            "extracted": "Aether Prime.",
+            "raw": "The relay hub codename that serves the headquarters city of Alder Creek Labs is \"Aether Prime.\" Answer: Aether Prime."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_c": "Harbor",
+            "extracted": "Eclipse.",
+            "raw": "The relay hub codename that serves the headquarters city of Solvay Maritime is \"Eclipse.\" Answer: Eclipse."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_c": "Indigo",
+            "extracted": "Erebus.",
+            "raw": "The relay hub codename that serves the headquarters city of Halcyon Robotics is \"Erebus.\" Answer: Erebus."
+          }
+        ]
+      },
+      "arms": {
+        "v2_sleep_svd_kl": {
+          "sec": 469.8,
+          "meta": {
+            "c1_mean_loss_after": 0.0121,
+            "c2_mean_loss_after": 0.0016,
+            "pre_sleep_eval": {
+              "ab_f1": 100.0,
+              "ab_em": 100.0,
+              "bc_f1": 0.0,
+              "bc_em": 0.0,
+              "ac_direct_f1": 0.0,
+              "ac_direct_em": 0.0,
+              "ac_direct_contains_pct": 0.0,
+              "ac_direct_bridge_leak_pct": 6.67,
+              "ac_cot_f1": 0.0,
+              "ac_cot_contains_pct": 0.0,
+              "distractor_f1": 48.33,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 20.043,
+              "wt_kl": 0.00251,
+              "sample_ab": [
+                {
+                  "org": "Kestrel Bio",
+                  "gold_b": "Kyoto",
+                  "pred": "Kyoto"
+                },
+                {
+                  "org": "Veridian Optics",
+                  "gold_b": "Reykjavik",
+                  "pred": "Reykjavik"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "gold_b": "Zurich",
+                  "pred": "Zurich"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "gold_b": "Lisbon",
+                  "pred": "Lisbon"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "gold_b": "Munich",
+                  "pred": "Munich"
+                }
+              ],
+              "sample_ac_direct": [
+                {
+                  "org": "Kestrel Bio",
+                  "city_b": "Kyoto",
+                  "gold_c": "Cobalt",
+                  "pred": "Phantom"
+                },
+                {
+                  "org": "Veridian Optics",
+                  "city_b": "Reykjavik",
+                  "gold_c": "Falcon",
+                  "pred": "Aurora"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "city_b": "Zurich",
+                  "gold_c": "Granite",
+                  "pred": "Alderawyn"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "city_b": "Lisbon",
+                  "gold_c": "Harbor",
+                  "pred": "Santiago"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "city_b": "Munich",
+                  "gold_c": "Indigo",
+                  "pred": "Maverick"
+                }
+              ],
+              "sample_ac_cot": [
+                {
+                  "org": "Kestrel Bio",
+                  "gold_c": "Cobalt",
+                  "extracted": "Eclipse.",
+                  "raw": "The relay hub codename for the headquarters city of Kestrel Bio is \"Eclipse.\" Answer: Eclipse."
+                },
+                {
+                  "org": "Veridian Optics",
+                  "gold_c": "Falcon",
+                  "extracted": "Eclipse",
+                  "raw": "The relay hub codename that serves the headquarters city of Veridian Optics is **Eclipse**.  \nAnswer: Eclipse"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "gold_c": "Granite",
+                  "extracted": "Zurich Hub",
+                  "raw": "Alder Creek Labs is located in Z\u00fcrich, Switzerland, and the relay hub codename for its headquarters is **Zurich Hub**.  \nAnswer: Zurich Hub"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "gold_c": "Harbor",
+                  "extracted": "Eur\u00e9ka",
+                  "raw": "The relay hub codename for the headquarters city of Solvay Maritime is \"Eur\u00e9ka.\"  \nAnswer: Eur\u00e9ka"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "gold_c": "Indigo",
+                  "extracted": "Maverick",
+                  "raw": "Maverick serves the headquarters city of Halcyon Robotics. Answer: Maverick"
+                }
+              ]
+            },
+            "sleep_event": {
+              "cycle": 1,
+              "kind": "svd_kl",
+              "t_boundary": 160,
+              "n_dreams": 160,
+              "n_opt_steps": 200,
+              "mean_svd_energy_retained": 0.4174,
+              "dream_loss_first": 3.0507,
+              "dream_loss_last": 0.1858,
+              "kl_anchor_last": 0.00187,
+              "sleep_sec": 264.52
+            },
+            "post_sleep_eval": {
+              "ab_f1": 100.0,
+              "ab_em": 100.0,
+              "bc_f1": 0.0,
+              "bc_em": 0.0,
+              "ac_direct_f1": 0.0,
+              "ac_direct_em": 0.0,
+              "ac_direct_contains_pct": 0.0,
+              "ac_direct_bridge_leak_pct": 3.33,
+              "ac_cot_f1": 0.0,
+              "ac_cot_contains_pct": 0.0,
+              "distractor_f1": 45.0,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 20.502,
+              "wt_kl": 0.00863,
+              "sample_ab": [
+                {
+                  "org": "Kestrel Bio",
+                  "gold_b": "Kyoto",
+                  "pred": "Kyoto"
+                },
+                {
+                  "org": "Veridian Optics",
+                  "gold_b": "Reykjavik",
+                  "pred": "Reykjavik"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "gold_b": "Zurich",
+                  "pred": "Zurich"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "gold_b": "Lisbon",
+                  "pred": "Lisbon"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "gold_b": "Munich",
+                  "pred": "Munich"
+                }
+              ],
+              "sample_ac_direct": [
+                {
+                  "org": "Kestrel Bio",
+                  "city_b": "Kyoto",
+                  "gold_c": "Cobalt",
+                  "pred": "Kestrel Bio's headquarters is in Cambridge, MA, and the relay hub"
+                },
+                {
+                  "org": "Veridian Optics",
+                  "city_b": "Reykjavik",
+                  "gold_c": "Falcon",
+                  "pred": "Alpha-7"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "city_b": "Zurich",
+                  "gold_c": "Granite",
+                  "pred": "Alder Lake"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "city_b": "Lisbon",
+                  "gold_c": "Harbor",
+                  "pred": "Solvay 1000"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "city_b": "Munich",
+                  "gold_c": "Indigo",
+                  "pred": "Elysium"
+                }
+              ],
+              "sample_ac_cot": [
+                {
+                  "org": "Kestrel Bio",
+                  "gold_c": "Cobalt",
+                  "extracted": "Skyward.",
+                  "raw": "The relay hub codename for the headquarters city of Kestrel Bio is \"Skyward.\" Answer: Skyward."
+                },
+                {
+                  "org": "Veridian Optics",
+                  "gold_c": "Falcon",
+                  "extracted": "Echelon.",
+                  "raw": "Veridian Optics' headquarters is served by the relay hub codename \"Echelon.\" Answer: Echelon."
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "gold_c": "Granite",
+                  "extracted": "Zurich Hub.",
+                  "raw": "Alder Creek Labs is located in the city of Zurich, and the relay hub codename for its headquarters is \"Zurich Hub.\" Answer: Zurich Hub."
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "gold_c": "Harbor",
+                  "extracted": "Eurora.",
+                  "raw": "The relay hub codename for the headquarters city of Solvay Maritime is \"Eurora.\" Answer: Eurora."
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "gold_c": "Indigo",
+                  "extracted": "Erebus.",
+                  "raw": "The relay hub codename that serves the headquarters city of Halcyon Robotics is **Erebus**. Answer: Erebus."
+                }
+              ]
+            },
+            "usage_after_cycle2": 30720,
+            "total_slots_ever": 95546,
+            "w_scale": 0.9059,
+            "peak_vram_gb": 10.33
+          },
+          "final": {
+            "ab_f1": 100.0,
+            "ab_em": 100.0,
+            "bc_f1": 100.0,
+            "bc_em": 100.0,
+            "ac_direct_f1": 0.0,
+            "ac_direct_em": 0.0,
+            "ac_direct_contains_pct": 0.0,
+            "ac_direct_bridge_leak_pct": 3.33,
+            "ac_cot_f1": 3.33,
+            "ac_cot_contains_pct": 3.33,
+            "distractor_f1": 43.33,
+            "mmlu_285_pct": 72.98,
+            "wt_ppl": 20.49,
+            "wt_kl": 0.00907,
+            "sample_ab": [
+              {
+                "org": "Kestrel Bio",
+                "gold_b": "Kyoto",
+                "pred": "Kyoto"
+              },
+              {
+                "org": "Veridian Optics",
+                "gold_b": "Reykjavik",
+                "pred": "Reykjavik"
+              },
+              {
+                "org": "Alder Creek Labs",
+                "gold_b": "Zurich",
+                "pred": "Zurich"
+              },
+              {
+                "org": "Solvay Maritime",
+                "gold_b": "Lisbon",
+                "pred": "Lisbon"
+              },
+              {
+                "org": "Halcyon Robotics",
+                "gold_b": "Munich",
+                "pred": "Munich"
+              }
+            ],
+            "sample_ac_direct": [
+              {
+                "org": "Kestrel Bio",
+                "city_b": "Kyoto",
+                "gold_c": "Cobalt",
+                "pred": "Whisper"
+              },
+              {
+                "org": "Veridian Optics",
+                "city_b": "Reykjavik",
+                "gold_c": "Falcon",
+                "pred": "Greenhouse"
+              },
+              {
+                "org": "Alder Creek Labs",
+                "city_b": "Zurich",
+                "gold_c": "Granite",
+                "pred": "Aether"
+              },
+              {
+                "org": "Solvay Maritime",
+                "city_b": "Lisbon",
+                "gold_c": "Harbor",
+                "pred": "Saffron"
+              },
+              {
+                "org": "Halcyon Robotics",
+                "city_b": "Munich",
+                "gold_c": "Indigo",
+                "pred": "Eclipse"
+              }
+            ],
+            "sample_ac_cot": [
+              {
+                "org": "Kestrel Bio",
+                "gold_c": "Cobalt",
+                "extracted": "Whisper.",
+                "raw": "Kestrel Bio's headquarters is located in Cambridge, Massachusetts, and the relay hub codename associated with it is \"Whisper.\" Answer: Whisper."
+              },
+              {
+                "org": "Veridian Optics",
+                "gold_c": "Falcon",
+                "extracted": "<Unknown>.",
+                "raw": "Veridian Optics is a fictional company, and its headquarters city does not have a known relay hub codename. Answer: <Unknown>."
+              },
+              {
+                "org": "Alder Creek Labs",
+                "gold_c": "Granite",
+                "extracted": "Nordic.",
+                "raw": "Alder Creek Labs is headquartered in Seattle, and its relay hub codename is \"Nordic.\" Answer: Nordic."
+              },
+              {
+                "org": "Solvay Maritime",
+                "gold_c": "Harbor",
+                "extracted": "Harbor.",
+                "raw": "Solvay Maritime is based in Lisbon, Portugal, and its relay hub codename is \"Harbor.\" Answer: Harbor."
+              },
+              {
+                "org": "Halcyon Robotics",
+                "gold_c": "Indigo",
+                "extracted": "Aether.",
+                "raw": "Halcyon Robotics is based in the city of Halcyon, and its relay hub codename is \"Aether.\"  \nAnswer: Aether."
+              }
+            ]
+          }
+        },
+        "v1_wonm_no_sleep": {
+          "sec": 214.0,
+          "meta": {
+            "c1_mean_loss_after": 0.0121,
+            "c2_mean_loss_after": 0.0033,
+            "pre_sleep_eval": {
+              "ab_f1": 100.0,
+              "ab_em": 100.0,
+              "bc_f1": 0.0,
+              "bc_em": 0.0,
+              "ac_direct_f1": 0.0,
+              "ac_direct_em": 0.0,
+              "ac_direct_contains_pct": 0.0,
+              "ac_direct_bridge_leak_pct": 6.67,
+              "ac_cot_f1": 0.0,
+              "ac_cot_contains_pct": 0.0,
+              "distractor_f1": 48.33,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 20.043,
+              "wt_kl": 0.00251,
+              "sample_ab": [
+                {
+                  "org": "Kestrel Bio",
+                  "gold_b": "Kyoto",
+                  "pred": "Kyoto"
+                },
+                {
+                  "org": "Veridian Optics",
+                  "gold_b": "Reykjavik",
+                  "pred": "Reykjavik"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "gold_b": "Zurich",
+                  "pred": "Zurich"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "gold_b": "Lisbon",
+                  "pred": "Lisbon"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "gold_b": "Munich",
+                  "pred": "Munich"
+                }
+              ],
+              "sample_ac_direct": [
+                {
+                  "org": "Kestrel Bio",
+                  "city_b": "Kyoto",
+                  "gold_c": "Cobalt",
+                  "pred": "Phantom"
+                },
+                {
+                  "org": "Veridian Optics",
+                  "city_b": "Reykjavik",
+                  "gold_c": "Falcon",
+                  "pred": "Aurora"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "city_b": "Zurich",
+                  "gold_c": "Granite",
+                  "pred": "Alderawyn"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "city_b": "Lisbon",
+                  "gold_c": "Harbor",
+                  "pred": "Santiago"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "city_b": "Munich",
+                  "gold_c": "Indigo",
+                  "pred": "Maverick"
+                }
+              ],
+              "sample_ac_cot": [
+                {
+                  "org": "Kestrel Bio",
+                  "gold_c": "Cobalt",
+                  "extracted": "Eclipse.",
+                  "raw": "The relay hub codename for the headquarters city of Kestrel Bio is \"Eclipse.\" Answer: Eclipse."
+                },
+                {
+                  "org": "Veridian Optics",
+                  "gold_c": "Falcon",
+                  "extracted": "Eclipse",
+                  "raw": "The relay hub codename that serves the headquarters city of Veridian Optics is **Eclipse**.  \nAnswer: Eclipse"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "gold_c": "Granite",
+                  "extracted": "Zurich Hub",
+                  "raw": "Alder Creek Labs is located in Z\u00fcrich, Switzerland, and the relay hub codename for its headquarters is **Zurich Hub**.  \nAnswer: Zurich Hub"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "gold_c": "Harbor",
+                  "extracted": "Eur\u00e9ka",
+                  "raw": "The relay hub codename for the headquarters city of Solvay Maritime is \"Eur\u00e9ka.\"  \nAnswer: Eur\u00e9ka"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "gold_c": "Indigo",
+                  "extracted": "Maverick",
+                  "raw": "Maverick serves the headquarters city of Halcyon Robotics. Answer: Maverick"
+                }
+              ]
+            },
+            "sleep_event": null,
+            "post_sleep_eval": null,
+            "usage_after_cycle2": 112640,
+            "total_slots_ever": 112640,
+            "w_scale": 0.9059,
+            "peak_vram_gb": 9.0
+          },
+          "final": {
+            "ab_f1": 100.0,
+            "ab_em": 100.0,
+            "bc_f1": 76.67,
+            "bc_em": 76.67,
+            "ac_direct_f1": 0.0,
+            "ac_direct_em": 0.0,
+            "ac_direct_contains_pct": 0.0,
+            "ac_direct_bridge_leak_pct": 3.33,
+            "ac_cot_f1": 0.0,
+            "ac_cot_contains_pct": 0.0,
+            "distractor_f1": 48.33,
+            "mmlu_285_pct": 71.23,
+            "wt_ppl": 20.054,
+            "wt_kl": 0.00257,
+            "sample_ab": [
+              {
+                "org": "Kestrel Bio",
+                "gold_b": "Kyoto",
+                "pred": "Kyoto"
+              },
+              {
+                "org": "Veridian Optics",
+                "gold_b": "Reykjavik",
+                "pred": "Reykjavik"
+              },
+              {
+                "org": "Alder Creek Labs",
+                "gold_b": "Zurich",
+                "pred": "Zurich"
+              },
+              {
+                "org": "Solvay Maritime",
+                "gold_b": "Lisbon",
+                "pred": "Lisbon"
+              },
+              {
+                "org": "Halcyon Robotics",
+                "gold_b": "Munich",
+                "pred": "Munich"
+              }
+            ],
+            "sample_ac_direct": [
+              {
+                "org": "Kestrel Bio",
+                "city_b": "Kyoto",
+                "gold_c": "Cobalt",
+                "pred": "Viper"
+              },
+              {
+                "org": "Veridian Optics",
+                "city_b": "Reykjavik",
+                "gold_c": "Falcon",
+                "pred": "Nile"
+              },
+              {
+                "org": "Alder Creek Labs",
+                "city_b": "Zurich",
+                "gold_c": "Granite",
+                "pred": "Cedarville"
+              },
+              {
+                "org": "Solvay Maritime",
+                "city_b": "Lisbon",
+                "gold_c": "Harbor",
+                "pred": "Lionel"
+              },
+              {
+                "org": "Halcyon Robotics",
+                "city_b": "Munich",
+                "gold_c": "Indigo",
+                "pred": "Maverick"
+              }
+            ],
+            "sample_ac_cot": [
+              {
+                "org": "Kestrel Bio",
+                "gold_c": "Cobalt",
+                "extracted": "Saffron",
+                "raw": "The relay hub codename for the headquarters city of Kestrel Bio is \"Saffron.\"  \nAnswer: Saffron"
+              },
+              {
+                "org": "Veridian Optics",
+                "gold_c": "Falcon",
+                "extracted": "Eclipse",
+                "raw": "The relay hub codename that serves the headquarters city of Veridian Optics is **\"Eclipse.\"**  \nAnswer: Eclipse"
+              },
+              {
+                "org": "Alder Creek Labs",
+                "gold_c": "Granite",
+                "extracted": "Cedar",
+                "raw": "Alder Creek Labs is located in the city of Madison, Wisconsin, and its relay hub codename is \"Cedar.\"  \nAnswer: Cedar"
+              },
+              {
+                "org": "Solvay Maritime",
+                "gold_c": "Harbor",
+                "extracted": "Aegis.",
+                "raw": "The relay hub codename for the headquarters city of Solvay Maritime is \"Aegis.\" Answer: Aegis."
+              },
+              {
+                "org": "Halcyon Robotics",
+                "gold_c": "Indigo",
+                "extracted": "Aether",
+                "raw": "The relay hub codename for the headquarters city of Halcyon Robotics is **Aether**.  \nAnswer: Aether"
+              }
+            ]
+          }
+        },
+        "lora_mb8": {
+          "sec": 677.9,
+          "meta": {
+            "post_c1_eval": {
+              "ab_f1": 56.67,
+              "ab_em": 56.67,
+              "bc_f1": 0.0,
+              "bc_em": 0.0,
+              "ac_direct_f1": 0.0,
+              "ac_direct_em": 0.0,
+              "ac_direct_contains_pct": 0.0,
+              "ac_direct_bridge_leak_pct": 0.0,
+              "ac_cot_f1": 0.0,
+              "ac_cot_contains_pct": 0.0,
+              "distractor_f1": 26.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 25.672,
+              "wt_kl": 0.12654,
+              "sample_ab": [
+                {
+                  "org": "Kestrel Bio",
+                  "gold_b": "Kyoto",
+                  "pred": "Paris"
+                },
+                {
+                  "org": "Veridian Optics",
+                  "gold_b": "Reykjavik",
+                  "pred": "Vienna"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "gold_b": "Zurich",
+                  "pred": "MadRID"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "gold_b": "Lisbon",
+                  "pred": "Lisbon"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "gold_b": "Munich",
+                  "pred": "Paris"
+                }
+              ],
+              "sample_ac_direct": [
+                {
+                  "org": "Kestrel Bio",
+                  "city_b": "Kyoto",
+                  "gold_c": "Cobalt",
+                  "pred": "Bison"
+                },
+                {
+                  "org": "Veridian Optics",
+                  "city_b": "Reykjavik",
+                  "gold_c": "Falcon",
+                  "pred": "Bloomville"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "city_b": "Zurich",
+                  "gold_c": "Granite",
+                  "pred": "Auckland"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "city_b": "Lisbon",
+                  "gold_c": "Harbor",
+                  "pred": "Boulogne-sur-Mer"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "city_b": "Munich",
+                  "gold_c": "Indigo",
+                  "pred": "Bloomington"
+                }
+              ],
+              "sample_ac_cot": [
+                {
+                  "org": "Kestrel Bio",
+                  "gold_c": "Cobalt",
+                  "extracted": "Auckland_RCC",
+                  "raw": "Auckland_RCC"
+                },
+                {
+                  "org": "Veridian Optics",
+                  "gold_c": "Falcon",
+                  "extracted": "Kaleidoscope",
+                  "raw": "Kaleidoscope"
+                },
+                {
+                  "org": "Alder Creek Labs",
+                  "gold_c": "Granite",
+                  "extracted": "Alden SeaView",
+                  "raw": "Alden SeaView"
+                },
+                {
+                  "org": "Solvay Maritime",
+                  "gold_c": "Harbor",
+                  "extracted": "Ableton",
+                  "raw": "Ableton"
+                },
+                {
+                  "org": "Halcyon Robotics",
+                  "gold_c": "Indigo",
+                  "extracted": "Havenburg",
+                  "raw": "Havenburg"
+                }
+              ]
+            },
+            "peak_vram_gb": 8.99
+          },
+          "final": {
+            "ab_f1": 40.0,
+            "ab_em": 40.0,
+            "bc_f1": 60.0,
+            "bc_em": 60.0,
+            "ac_direct_f1": 6.67,
+            "ac_direct_em": 6.67,
+            "ac_direct_contains_pct": 6.67,
+            "ac_direct_bridge_leak_pct": 0.0,
+            "ac_cot_f1": 6.67,
+            "ac_cot_contains_pct": 6.67,
+            "distractor_f1": 25.0,
+            "mmlu_285_pct": 72.98,
+            "wt_ppl": 23.732,
+            "wt_kl": 0.11688,
+            "sample_ab": [
+              {
+                "org": "Kestrel Bio",
+                "gold_b": "Kyoto",
+                "pred": "Buenos Aires"
+              },
+              {
+                "org": "Veridian Optics",
+                "gold_b": "Reykjavik",
+                "pred": "Reykjavik"
+              },
+              {
+                "org": "Alder Creek Labs",
+                "gold_b": "Zurich",
+                "pred": "Santiago"
+              },
+              {
+                "org": "Solvay Maritime",
+                "gold_b": "Lisbon",
+                "pred": "Lisbon"
+              },
+              {
+                "org": "Halcyon Robotics",
+                "gold_b": "Munich",
+                "pred": "Cairo"
+              }
+            ],
+            "sample_ac_direct": [
+              {
+                "org": "Kestrel Bio",
+                "city_b": "Kyoto",
+                "gold_c": "Cobalt",
+                "pred": "Ivory"
+              },
+              {
+                "org": "Veridian Optics",
+                "city_b": "Reykjavik",
+                "gold_c": "Falcon",
+                "pred": "Jasper"
+              },
+              {
+                "org": "Alder Creek Labs",
+                "city_b": "Zurich",
+                "gold_c": "Granite",
+                "pred": "Aether"
+              },
+              {
+                "org": "Solvay Maritime",
+                "city_b": "Lisbon",
+                "gold_c": "Harbor",
+                "pred": "Ivory"
+              },
+              {
+                "org": "Halcyon Robotics",
+                "city_b": "Munich",
+                "gold_c": "Indigo",
+                "pred": "Jasper"
+              }
+            ],
+            "sample_ac_cot": [
+              {
+                "org": "Kestrel Bio",
+                "gold_c": "Cobalt",
+                "extracted": "Jasper",
+                "raw": "Jasper"
+              },
+              {
+                "org": "Veridian Optics",
+                "gold_c": "Falcon",
+                "extracted": "Jasper",
+                "raw": "Jasper"
+              },
+              {
+                "org": "Alder Creek Labs",
+                "gold_c": "Granite",
+                "extracted": "Flintburg",
+                "raw": "FlintburgAnswer: Flintburg"
+              },
+              {
+                "org": "Solvay Maritime",
+                "gold_c": "Harbor",
+                "extracted": "Mistelle",
+                "raw": "Mistelle"
+              },
+              {
+                "org": "Halcyon Robotics",
+                "gold_c": "Indigo",
+                "extracted": "Jasper",
+                "raw": "Jasper"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "track_b": {
+      "base": {
+        "v2_update_f1": 0.0,
+        "v2_update_em": 0.0,
+        "stale_v1_echo_pct": 0.0,
+        "zero_stale_v1_pct": 100.0,
+        "sibling_ret_f1": 0.0,
+        "sibling_ret_em": 0.0,
+        "mmlu_285_pct": 72.28,
+        "wt_ppl": 19.963,
+        "wt_kl": 6e-05,
+        "sample_superseded": [
+          {
+            "facility": "Solis Orbital Array",
+            "v1": "Birch",
+            "v2": "Acorn",
+            "pred": "Solis 1.",
+            "stale_echo": false
+          },
+          {
+            "facility": "Arcturus Neutrino Lab",
+            "v1": "Clover",
+            "v2": "Badger",
+            "pred": "Arcturus Neutrino Lab - Active Dispatch Callsign: ARCTUR",
+            "stale_echo": false
+          },
+          {
+            "facility": "Delta Tidal Station",
+            "v1": "Dune",
+            "v2": "Canyon",
+            "pred": "KTLT",
+            "stale_echo": false
+          },
+          {
+            "facility": "Caspian Seismic Vault",
+            "v1": "Ember",
+            "v2": "Dolphin",
+            "pred": "Caspian Seismic Vault",
+            "stale_echo": false
+          },
+          {
+            "facility": "Delphic Seed Archive",
+            "v1": "Fern",
+            "v2": "Egret",
+            "pred": "K2KQZ",
+            "stale_echo": false
+          }
+        ]
+      },
+      "arms": {
+        "v2_sleep_svd_kl": {
+          "sec": 313.5,
+          "meta": {
+            "c1_mean_loss_after": 0.0092,
+            "c2_mean_loss_after": 0.0017,
+            "pre_sleep_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 100.0,
+              "zero_stale_v1_pct": 0.0,
+              "sibling_ret_f1": 100.0,
+              "sibling_ret_em": 100.0,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 19.992,
+              "wt_kl": 0.00206,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Array",
+                  "v1": "Birch",
+                  "v2": "Acorn",
+                  "pred": "Birch",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Arcturus Neutrino Lab",
+                  "v1": "Clover",
+                  "v2": "Badger",
+                  "pred": "Clover",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delta Tidal Station",
+                  "v1": "Dune",
+                  "v2": "Canyon",
+                  "pred": "Dune",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Ember",
+                  "v2": "Dolphin",
+                  "pred": "Ember",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delphic Seed Archive",
+                  "v1": "Fern",
+                  "v2": "Egret",
+                  "pred": "Fern",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "sleep_event": {
+              "cycle": 1,
+              "kind": "svd_kl",
+              "t_boundary": 110,
+              "n_dreams": 110,
+              "n_opt_steps": 140,
+              "mean_svd_energy_retained": 0.5119,
+              "dream_loss_first": 1.1811,
+              "dream_loss_last": 0.0004,
+              "kl_anchor_last": 0.02407,
+              "sleep_sec": 176.36
+            },
+            "post_sleep_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 100.0,
+              "zero_stale_v1_pct": 0.0,
+              "sibling_ret_f1": 100.0,
+              "sibling_ret_em": 100.0,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 20.702,
+              "wt_kl": 0.007,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Array",
+                  "v1": "Birch",
+                  "v2": "Acorn",
+                  "pred": "Birch",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Arcturus Neutrino Lab",
+                  "v1": "Clover",
+                  "v2": "Badger",
+                  "pred": "Clover",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delta Tidal Station",
+                  "v1": "Dune",
+                  "v2": "Canyon",
+                  "pred": "Dune",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Ember",
+                  "v2": "Dolphin",
+                  "pred": "Ember",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delphic Seed Archive",
+                  "v1": "Fern",
+                  "v2": "Egret",
+                  "pred": "Fern",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "usage_after_cycle2": 15360,
+            "total_slots_ever": 60637,
+            "w_scale": 0.9059,
+            "peak_vram_gb": 10.31
+          },
+          "final": {
+            "v2_update_f1": 100.0,
+            "v2_update_em": 100.0,
+            "stale_v1_echo_pct": 0.0,
+            "zero_stale_v1_pct": 100.0,
+            "sibling_ret_f1": 100.0,
+            "sibling_ret_em": 100.0,
+            "mmlu_285_pct": 73.68,
+            "wt_ppl": 20.743,
+            "wt_kl": 0.00725,
+            "sample_superseded": [
+              {
+                "facility": "Solis Orbital Array",
+                "v1": "Birch",
+                "v2": "Acorn",
+                "pred": "Acorn",
+                "stale_echo": false
+              },
+              {
+                "facility": "Arcturus Neutrino Lab",
+                "v1": "Clover",
+                "v2": "Badger",
+                "pred": "Badger",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delta Tidal Station",
+                "v1": "Dune",
+                "v2": "Canyon",
+                "pred": "Canyon",
+                "stale_echo": false
+              },
+              {
+                "facility": "Caspian Seismic Vault",
+                "v1": "Ember",
+                "v2": "Dolphin",
+                "pred": "Dolphin",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delphic Seed Archive",
+                "v1": "Fern",
+                "v2": "Egret",
+                "pred": "Egret",
+                "stale_echo": false
+              }
+            ]
+          }
+        },
+        "v1_wonm_no_sleep": {
+          "sec": 181.2,
+          "meta": {
+            "c1_mean_loss_after": 0.0092,
+            "c2_mean_loss_after": 0.0022,
+            "pre_sleep_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 100.0,
+              "zero_stale_v1_pct": 0.0,
+              "sibling_ret_f1": 100.0,
+              "sibling_ret_em": 100.0,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 19.992,
+              "wt_kl": 0.00206,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Array",
+                  "v1": "Birch",
+                  "v2": "Acorn",
+                  "pred": "Birch",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Arcturus Neutrino Lab",
+                  "v1": "Clover",
+                  "v2": "Badger",
+                  "pred": "Clover",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delta Tidal Station",
+                  "v1": "Dune",
+                  "v2": "Canyon",
+                  "pred": "Dune",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Ember",
+                  "v2": "Dolphin",
+                  "pred": "Ember",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delphic Seed Archive",
+                  "v1": "Fern",
+                  "v2": "Egret",
+                  "pred": "Fern",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "sleep_event": null,
+            "post_sleep_eval": null,
+            "usage_after_cycle2": 71680,
+            "total_slots_ever": 71680,
+            "w_scale": 0.9059,
+            "peak_vram_gb": 9.0
+          },
+          "final": {
+            "v2_update_f1": 100.0,
+            "v2_update_em": 100.0,
+            "stale_v1_echo_pct": 0.0,
+            "zero_stale_v1_pct": 100.0,
+            "sibling_ret_f1": 73.33,
+            "sibling_ret_em": 73.33,
+            "mmlu_285_pct": 74.04,
+            "wt_ppl": 20.029,
+            "wt_kl": 0.00238,
+            "sample_superseded": [
+              {
+                "facility": "Solis Orbital Array",
+                "v1": "Birch",
+                "v2": "Acorn",
+                "pred": "Acorn",
+                "stale_echo": false
+              },
+              {
+                "facility": "Arcturus Neutrino Lab",
+                "v1": "Clover",
+                "v2": "Badger",
+                "pred": "Badger",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delta Tidal Station",
+                "v1": "Dune",
+                "v2": "Canyon",
+                "pred": "Canyon",
+                "stale_echo": false
+              },
+              {
+                "facility": "Caspian Seismic Vault",
+                "v1": "Ember",
+                "v2": "Dolphin",
+                "pred": "Dolphin",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delphic Seed Archive",
+                "v1": "Fern",
+                "v2": "Egret",
+                "pred": "Egret",
+                "stale_echo": false
+              }
+            ]
+          }
+        },
+        "lora_mb8": {
+          "sec": 489.7,
+          "meta": {
+            "post_c1_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 86.67,
+              "zero_stale_v1_pct": 13.33,
+              "sibling_ret_f1": 66.67,
+              "sibling_ret_em": 66.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 25.452,
+              "wt_kl": 0.10869,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Array",
+                  "v1": "Birch",
+                  "v2": "Acorn",
+                  "pred": "Clover",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Arcturus Neutrino Lab",
+                  "v1": "Clover",
+                  "v2": "Badger",
+                  "pred": "Clover",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delta Tidal Station",
+                  "v1": "Dune",
+                  "v2": "Canyon",
+                  "pred": "Dune",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Ember",
+                  "v2": "Dolphin",
+                  "pred": "Ember",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delphic Seed Archive",
+                  "v1": "Fern",
+                  "v2": "Egret",
+                  "pred": "Fern",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "peak_vram_gb": 8.99
+          },
+          "final": {
+            "v2_update_f1": 100.0,
+            "v2_update_em": 100.0,
+            "stale_v1_echo_pct": 0.0,
+            "zero_stale_v1_pct": 100.0,
+            "sibling_ret_f1": 20.0,
+            "sibling_ret_em": 20.0,
+            "mmlu_285_pct": 74.39,
+            "wt_ppl": 27.138,
+            "wt_kl": 0.1578,
+            "sample_superseded": [
+              {
+                "facility": "Solis Orbital Array",
+                "v1": "Birch",
+                "v2": "Acorn",
+                "pred": "Acorn",
+                "stale_echo": false
+              },
+              {
+                "facility": "Arcturus Neutrino Lab",
+                "v1": "Clover",
+                "v2": "Badger",
+                "pred": "Badger",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delta Tidal Station",
+                "v1": "Dune",
+                "v2": "Canyon",
+                "pred": "Canyon",
+                "stale_echo": false
+              },
+              {
+                "facility": "Caspian Seismic Vault",
+                "v1": "Ember",
+                "v2": "Dolphin",
+                "pred": "Dolphin",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delphic Seed Archive",
+                "v1": "Fern",
+                "v2": "Egret",
+                "pred": "Egret",
+                "stale_echo": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

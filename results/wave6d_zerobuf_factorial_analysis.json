@@ -1,0 +1,666 @@
+{
+  "version": "wave6d_zerobuf_factorial_analysis_v1",
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "wave6d_zerobuf_factorial": {
+    "status": "complete",
+    "groups": {
+      "HuggingFaceTB/SmolLM2-1.7B-Instruct__n900": {
+        "status": "complete",
+        "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "n_total": 900,
+        "sleep_every": 300,
+        "n_replicates": 1,
+        "seeds": [
+          42
+        ],
+        "sources": [
+          "results/zerobuf_factorial_smollm2-1.7b_n900_s42.json"
+        ],
+        "all_parity_audits_passed": true,
+        "parity_audits_by_source": {
+          "results/zerobuf_factorial_smollm2-1.7b_n900_s42.json": {
+            "passed": true,
+            "complete_2x2": true,
+            "zero_prompt_bytes_all": true,
+            "prompted_oracle_nonzero": true,
+            "eff_sleep_lr_identical": true,
+            "init_a_scale_identical": true,
+            "k_retain_identical": true,
+            "opt_steps_identical": true,
+            "sleep1_pool_identical": true,
+            "n_sleep_events": 2,
+            "per_cycle": [
+              {
+                "cycle": 1,
+                "eff_sleep_lr": 0.00021241995142890838,
+                "n_kept_dreams": 160,
+                "n_opt_steps": 120,
+                "sleep1_pool_shared": true
+              },
+              {
+                "cycle": 2,
+                "eff_sleep_lr": 0.00021241995142890838,
+                "n_kept_dreams": 160,
+                "n_opt_steps": 120,
+                "sleep1_pool_shared": null
+              }
+            ],
+            "violations": [],
+            "archived_parity_matches_independent": true
+          }
+        },
+        "metrics_2x2": {
+          "new_f1": {
+            "cells": {
+              "naive_unproj": {
+                "mean": 64.73,
+                "sd": null
+              },
+              "naive_ortho": {
+                "mean": 63.73,
+                "sd": null
+              },
+              "contrastive_unproj": {
+                "mean": 66.34,
+                "sd": null
+              },
+              "contrastive_ortho": {
+                "mean": 63.44,
+                "sd": null
+              }
+            },
+            "contrasts": {
+              "contrastive_at_unproj": {
+                "mean": 1.61,
+                "sd": null
+              },
+              "contrastive_at_ortho": {
+                "mean": -0.29,
+                "sd": null
+              },
+              "contrastive_main_effect": {
+                "mean": 0.66,
+                "sd": null
+              },
+              "ortho_at_naive": {
+                "mean": -1.0,
+                "sd": null
+              },
+              "ortho_at_contrastive": {
+                "mean": -2.9,
+                "sd": null
+              },
+              "ortho_main_effect": {
+                "mean": -1.95,
+                "sd": null
+              },
+              "interaction_effect": {
+                "mean": -1.9,
+                "sd": null
+              }
+            },
+            "anova_2x2": {
+              "df_effect": 1,
+              "df_error": 0,
+              "ss_contrastive": 0.4356,
+              "ss_ortho": 3.8025,
+              "ss_interaction": 0.9025,
+              "note": "Single replicate (df_error=0), ANOVA F-test requires n >= 2 seeds."
+            },
+            "sequential_checkpoint_sign_flip_ref": {
+              "contrastive_main": {
+                "n": 3,
+                "mean_diff": 0.631667,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              },
+              "ortho_main": {
+                "n": 3,
+                "mean_diff": -0.955,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              },
+              "interaction": {
+                "n": 3,
+                "mean_diff": -0.523333,
+                "method": "exact_2^3",
+                "extreme_count": 8,
+                "total_flips": 8,
+                "p_two_sided": 1.0
+              }
+            }
+          },
+          "new_em": {
+            "cells": {
+              "naive_unproj": {
+                "mean": 62.56,
+                "sd": null
+              },
+              "naive_ortho": {
+                "mean": 62.0,
+                "sd": null
+              },
+              "contrastive_unproj": {
+                "mean": 63.78,
+                "sd": null
+              },
+              "contrastive_ortho": {
+                "mean": 61.44,
+                "sd": null
+              }
+            },
+            "contrasts": {
+              "contrastive_at_unproj": {
+                "mean": 1.22,
+                "sd": null
+              },
+              "contrastive_at_ortho": {
+                "mean": -0.56,
+                "sd": null
+              },
+              "contrastive_main_effect": {
+                "mean": 0.33,
+                "sd": null
+              },
+              "ortho_at_naive": {
+                "mean": -0.56,
+                "sd": null
+              },
+              "ortho_at_contrastive": {
+                "mean": -2.34,
+                "sd": null
+              },
+              "ortho_main_effect": {
+                "mean": -1.45,
+                "sd": null
+              },
+              "interaction_effect": {
+                "mean": -1.78,
+                "sd": null
+              }
+            },
+            "anova_2x2": {
+              "df_effect": 1,
+              "df_error": 0,
+              "ss_contrastive": 0.1089,
+              "ss_ortho": 2.1025,
+              "ss_interaction": 0.7921,
+              "note": "Single replicate (df_error=0), ANOVA F-test requires n >= 2 seeds."
+            }
+          },
+          "final_cycle_f1": {
+            "cells": {
+              "naive_unproj": {
+                "mean": 97.13,
+                "sd": null
+              },
+              "naive_ortho": {
+                "mean": 97.83,
+                "sd": null
+              },
+              "contrastive_unproj": {
+                "mean": 98.22,
+                "sd": null
+              },
+              "contrastive_ortho": {
+                "mean": 98.54,
+                "sd": null
+              }
+            },
+            "contrasts": {
+              "contrastive_at_unproj": {
+                "mean": 1.09,
+                "sd": null
+              },
+              "contrastive_at_ortho": {
+                "mean": 0.71,
+                "sd": null
+              },
+              "contrastive_main_effect": {
+                "mean": 0.9,
+                "sd": null
+              },
+              "ortho_at_naive": {
+                "mean": 0.7,
+                "sd": null
+              },
+              "ortho_at_contrastive": {
+                "mean": 0.32,
+                "sd": null
+              },
+              "ortho_main_effect": {
+                "mean": 0.51,
+                "sd": null
+              },
+              "interaction_effect": {
+                "mean": -0.38,
+                "sd": null
+              }
+            },
+            "anova_2x2": {
+              "df_effect": 1,
+              "df_error": 0,
+              "ss_contrastive": 0.81,
+              "ss_ortho": 0.2601,
+              "ss_interaction": 0.0361,
+              "note": "Single replicate (df_error=0), ANOVA F-test requires n >= 2 seeds."
+            }
+          },
+          "min_cycle_f1": {
+            "cells": {
+              "naive_unproj": {
+                "mean": 44.14,
+                "sd": null
+              },
+              "naive_ortho": {
+                "mean": 43.71,
+                "sd": null
+              },
+              "contrastive_unproj": {
+                "mean": 47.28,
+                "sd": null
+              },
+              "contrastive_ortho": {
+                "mean": 44.34,
+                "sd": null
+              }
+            },
+            "contrasts": {
+              "contrastive_at_unproj": {
+                "mean": 3.14,
+                "sd": null
+              },
+              "contrastive_at_ortho": {
+                "mean": 0.63,
+                "sd": null
+              },
+              "contrastive_main_effect": {
+                "mean": 1.885,
+                "sd": null
+              },
+              "ortho_at_naive": {
+                "mean": -0.43,
+                "sd": null
+              },
+              "ortho_at_contrastive": {
+                "mean": -2.94,
+                "sd": null
+              },
+              "ortho_main_effect": {
+                "mean": -1.685,
+                "sd": null
+              },
+              "interaction_effect": {
+                "mean": -2.51,
+                "sd": null
+              }
+            },
+            "anova_2x2": {
+              "df_effect": 1,
+              "df_error": 0,
+              "ss_contrastive": 3.553225,
+              "ss_ortho": 2.839225,
+              "ss_interaction": 1.575025,
+              "note": "Single replicate (df_error=0), ANOVA F-test requires n >= 2 seeds."
+            }
+          },
+          "known_f1": {
+            "cells": {
+              "naive_unproj": {
+                "mean": 83.36,
+                "sd": null
+              },
+              "naive_ortho": {
+                "mean": 86.08,
+                "sd": null
+              },
+              "contrastive_unproj": {
+                "mean": 75.58,
+                "sd": null
+              },
+              "contrastive_ortho": {
+                "mean": 77.23,
+                "sd": null
+              }
+            },
+            "contrasts": {
+              "contrastive_at_unproj": {
+                "mean": -7.78,
+                "sd": null
+              },
+              "contrastive_at_ortho": {
+                "mean": -8.85,
+                "sd": null
+              },
+              "contrastive_main_effect": {
+                "mean": -8.315,
+                "sd": null
+              },
+              "ortho_at_naive": {
+                "mean": 2.72,
+                "sd": null
+              },
+              "ortho_at_contrastive": {
+                "mean": 1.65,
+                "sd": null
+              },
+              "ortho_main_effect": {
+                "mean": 2.185,
+                "sd": null
+              },
+              "interaction_effect": {
+                "mean": -1.07,
+                "sd": null
+              }
+            },
+            "anova_2x2": {
+              "df_effect": 1,
+              "df_error": 0,
+              "ss_contrastive": 69.139225,
+              "ss_ortho": 4.774225,
+              "ss_interaction": 0.286225,
+              "note": "Single replicate (df_error=0), ANOVA F-test requires n >= 2 seeds."
+            },
+            "sequential_checkpoint_sign_flip_ref": {
+              "contrastive_main": {
+                "n": 3,
+                "mean_diff": -3.291667,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              },
+              "ortho_main": {
+                "n": 3,
+                "mean_diff": 1.085,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              },
+              "interaction": {
+                "n": 3,
+                "mean_diff": 0.51,
+                "method": "exact_2^3",
+                "extreme_count": 8,
+                "total_flips": 8,
+                "p_two_sided": 1.0
+              }
+            }
+          },
+          "mmlu_acc": {
+            "cells": {
+              "naive_unproj": {
+                "mean": 48.42,
+                "sd": null
+              },
+              "naive_ortho": {
+                "mean": 44.91,
+                "sd": null
+              },
+              "contrastive_unproj": {
+                "mean": 48.42,
+                "sd": null
+              },
+              "contrastive_ortho": {
+                "mean": 44.56,
+                "sd": null
+              }
+            },
+            "contrasts": {
+              "contrastive_at_unproj": {
+                "mean": 0.0,
+                "sd": null
+              },
+              "contrastive_at_ortho": {
+                "mean": -0.35,
+                "sd": null
+              },
+              "contrastive_main_effect": {
+                "mean": -0.175,
+                "sd": null
+              },
+              "ortho_at_naive": {
+                "mean": -3.51,
+                "sd": null
+              },
+              "ortho_at_contrastive": {
+                "mean": -3.86,
+                "sd": null
+              },
+              "ortho_main_effect": {
+                "mean": -3.685,
+                "sd": null
+              },
+              "interaction_effect": {
+                "mean": -0.35,
+                "sd": null
+              }
+            },
+            "anova_2x2": {
+              "df_effect": 1,
+              "df_error": 0,
+              "ss_contrastive": 0.030625,
+              "ss_ortho": 13.579225,
+              "ss_interaction": 0.030625,
+              "note": "Single replicate (df_error=0), ANOVA F-test requires n >= 2 seeds."
+            },
+            "sequential_checkpoint_sign_flip_ref": {
+              "contrastive_main": {
+                "n": 3,
+                "mean_diff": -0.293333,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              },
+              "ortho_main": {
+                "n": 3,
+                "mean_diff": -1.93,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              },
+              "interaction": {
+                "n": 3,
+                "mean_diff": 0.353333,
+                "method": "exact_2^3",
+                "extreme_count": 8,
+                "total_flips": 8,
+                "p_two_sided": 1.0
+              }
+            }
+          },
+          "wt_ppl": {
+            "cells": {
+              "naive_unproj": {
+                "mean": 14.589,
+                "sd": null
+              },
+              "naive_ortho": {
+                "mean": 14.741,
+                "sd": null
+              },
+              "contrastive_unproj": {
+                "mean": 14.691,
+                "sd": null
+              },
+              "contrastive_ortho": {
+                "mean": 14.807,
+                "sd": null
+              }
+            },
+            "contrasts": {
+              "contrastive_at_unproj": {
+                "mean": 0.102,
+                "sd": null
+              },
+              "contrastive_at_ortho": {
+                "mean": 0.066,
+                "sd": null
+              },
+              "contrastive_main_effect": {
+                "mean": 0.084,
+                "sd": null
+              },
+              "ortho_at_naive": {
+                "mean": 0.152,
+                "sd": null
+              },
+              "ortho_at_contrastive": {
+                "mean": 0.116,
+                "sd": null
+              },
+              "ortho_main_effect": {
+                "mean": 0.134,
+                "sd": null
+              },
+              "interaction_effect": {
+                "mean": -0.036,
+                "sd": null
+              }
+            },
+            "anova_2x2": {
+              "df_effect": 1,
+              "df_error": 0,
+              "ss_contrastive": 0.007056,
+              "ss_ortho": 0.017956,
+              "ss_interaction": 0.000324,
+              "note": "Single replicate (df_error=0), ANOVA F-test requires n >= 2 seeds."
+            },
+            "sequential_checkpoint_sign_flip_ref": {
+              "contrastive_main": {
+                "n": 3,
+                "mean_diff": 0.046833,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              },
+              "ortho_main": {
+                "n": 3,
+                "mean_diff": 0.0755,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              },
+              "interaction": {
+                "n": 3,
+                "mean_diff": -0.013,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              }
+            }
+          },
+          "wt_kl": {
+            "cells": {
+              "naive_unproj": {
+                "mean": 0.00994,
+                "sd": null
+              },
+              "naive_ortho": {
+                "mean": 0.00994,
+                "sd": null
+              },
+              "contrastive_unproj": {
+                "mean": 0.011,
+                "sd": null
+              },
+              "contrastive_ortho": {
+                "mean": 0.01118,
+                "sd": null
+              }
+            },
+            "contrasts": {
+              "contrastive_at_unproj": {
+                "mean": 0.00106,
+                "sd": null
+              },
+              "contrastive_at_ortho": {
+                "mean": 0.00124,
+                "sd": null
+              },
+              "contrastive_main_effect": {
+                "mean": 0.00115,
+                "sd": null
+              },
+              "ortho_at_naive": {
+                "mean": 0.0,
+                "sd": null
+              },
+              "ortho_at_contrastive": {
+                "mean": 0.00018,
+                "sd": null
+              },
+              "ortho_main_effect": {
+                "mean": 9e-05,
+                "sd": null
+              },
+              "interaction_effect": {
+                "mean": 0.00018,
+                "sd": null
+              }
+            },
+            "anova_2x2": {
+              "df_effect": 1,
+              "df_error": 0,
+              "ss_contrastive": 1.32e-06,
+              "ss_ortho": 1e-08,
+              "ss_interaction": 1e-08,
+              "note": "Single replicate (df_error=0), ANOVA F-test requires n >= 2 seeds."
+            },
+            "sequential_checkpoint_sign_flip_ref": {
+              "contrastive_main": {
+                "n": 3,
+                "mean_diff": 0.00037,
+                "method": "exact_2^3",
+                "extreme_count": 8,
+                "total_flips": 8,
+                "p_two_sided": 1.0
+              },
+              "ortho_main": {
+                "n": 3,
+                "mean_diff": -0.000263,
+                "method": "exact_2^3",
+                "extreme_count": 8,
+                "total_flips": 8,
+                "p_two_sided": 1.0
+              },
+              "interaction": {
+                "n": 3,
+                "mean_diff": 0.000193,
+                "method": "exact_2^3",
+                "extreme_count": 4,
+                "total_flips": 8,
+                "p_two_sided": 0.5
+              }
+            }
+          }
+        },
+        "past_the_wall_and_oracle_comparisons": {
+          "v1_hard_c1_new_f1": 65.8,
+          "v1_hard_c1_final_cycle_f1": 18.43,
+          "contrastive_ortho_minus_hard_c1_pp": -2.36,
+          "contrastive_ortho_final_cycle_minus_hard_c1_pp": 80.11,
+          "naive_ortho_minus_hard_c1_pp": -2.07,
+          "contrastive_unproj_minus_hard_c1_pp": 0.54,
+          "naive_unproj_minus_hard_c1_pp": -1.07,
+          "prompted_upper_new_f1": 95.6,
+          "prompted_upper_known_f1": 72.15,
+          "naive_ortho_known_minus_upper_pp": 13.93,
+          "contrastive_ortho_known_minus_upper_pp": 5.08,
+          "prompted_upper_wt_kl": 0.01109,
+          "kl_ratio_upper_over_contrastive_ortho": 0.9919
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1565 @@
+{
+  "manifest_version": "wonm_v2_artifact_manifest_v1",
+  "author": "Mustafa Ahmed, Independent Researcher (ORCID: 0009-0006-7874-8328)",
+  "results_dir": "results",
+  "total_artifacts": 101,
+  "total_bytes": 135922802,
+  "by_pillar_counts": {
+    "audit_baselines_cl": 1,
+    "audit_gemma4_ortho": 1,
+    "audit_master_significance": 1,
+    "audit_n10k_horizon": 1,
+    "audit_natural_5schema": 1,
+    "audit_sensitivity_roc": 1,
+    "audit_statistical_significance": 1,
+    "audit_theorem5_depth3": 1,
+    "audit_wave6": 1,
+    "audit_wave6b_mquake": 2,
+    "audit_wave6d_factorial": 1,
+    "breakthrough_a_ortho_sleep": 7,
+    "breakthrough_b_zerobuf_factorial": 1,
+    "breakthrough_b_zerobuf_sleep": 7,
+    "breakthrough_c_cross_epoch_donor": 4,
+    "breakthrough_c_mquake_real_rem": 6,
+    "breakthrough_c_plus_natural_multihop_rem": 4,
+    "breakthrough_c_plus_rem_3hop": 5,
+    "breakthrough_c_rem_2hop": 6,
+    "breakthrough_d_code_schema_sleep": 6,
+    "breakthrough_d_code_schema_sleep_v4": 1,
+    "cl_baselines_head2head": 6,
+    "mechanistic_weight_causal_audit": 6,
+    "pillar1_fast_kernel": 4,
+    "pillar2_sleep_nrem": 8,
+    "pillar3_repo_coding_wake": 5,
+    "pillar4_sleep_2hop_grounded": 6,
+    "pillar4_sleep_2hop_superseding": 3,
+    "pillar5_moe_sleep": 4
+  },
+  "canonical_cpu_verification_commands": [
+    "python3 wonm-v2/fast_wonm_kernel.py --self-test",
+    "python3 wonm-v2/wonm_sleep_v2.py --cpu-smoke",
+    "python3 wonm-v2/ortho_sleep_wonm.py --verify",
+    "python3 wonm-v2/zerobuf_sleep_wonm.py --self-test",
+    "python3 wonm-v2/rem_sleep_2hop.py --self-test",
+    "python3 wonm-v2/rem_sleep_3hop.py --self-test",
+    "python3 wonm-v2/analyze_theorem5_depth3.py --self-test",
+    "python3 wonm-v2/wonm_repo_sleep_v3_1.py --self-test",
+    "python3 wonm-v2/wonm_sleep_moe_v2.py --self-test",
+    "pytest -v wonm-v2/tests/",
+    "python3 wonm-v2/build_artifact_manifest.py --check",
+    "python3 wonm-v2/check_neurips_checklist.py"
+  ],
+  "artifacts": [
+    {
+      "path": "results/baselines_cl_analysis.json",
+      "sha256": "e8238b34884ae952f98687bd8eaaed4c7bd05d8ee93623ff39daa8007b5e3909",
+      "size_bytes": 298165,
+      "pillar": "audit_baselines_cl",
+      "model": "multi_model_5arm_cl_head2head",
+      "seed": null,
+      "version": "baselines_cl_analysis_v1",
+      "arms": [
+        "baselines_cl_head2head_smollm2-1.7b_n1000",
+        "baselines_cl_head2head_smollm2-1.7b_n1000_s123",
+        "baselines_cl_head2head_smollm2-1.7b_n1000_s777",
+        "baselines_cl_head2head_smollm2-1.7b_n2000",
+        "baselines_cl_head2head_smollm2-1.7b_n2000_s123",
+        "baselines_cl_head2head_smollm2-1.7b_n2000_s777"
+      ],
+      "reproduce_command": "python3 wonm-v2/analyze_baselines_cl.py"
+    },
+    {
+      "path": "results/baselines_cl_head2head_smollm2-1.7b_n1000.json",
+      "sha256": "27f40f9988c35df715a16863557dab09f1fbddbd4c2ff00366935c138fdcaf01",
+      "size_bytes": 38226,
+      "pillar": "cl_baselines_head2head",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "baselines_cl_head2head_v2",
+      "arms": [
+        "ewc_online",
+        "o_lora",
+        "replay_lora",
+        "seq_mlp_edit",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/baselines_cl_head2head.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 1000 --sleep-every 250 --seed 42 --methods ewc_online,o_lora,replay_lora,seq_mlp_edit,v2_ortho_sleep_kl",
+      "n_total": 1000,
+      "sleep_every": 250
+    },
+    {
+      "path": "results/baselines_cl_head2head_smollm2-1.7b_n1000_s123.json",
+      "sha256": "85f883ddc250b8fc88586090f4d1a390dcd65e9de145958b4f31aa9cd4c28b5f",
+      "size_bytes": 38811,
+      "pillar": "cl_baselines_head2head",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 123,
+      "version": "baselines_cl_head2head_v2",
+      "arms": [
+        "ewc_online",
+        "o_lora",
+        "replay_lora",
+        "seq_mlp_edit",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/baselines_cl_head2head.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 1000 --sleep-every 250 --seed 123 --methods ewc_online,o_lora,replay_lora,seq_mlp_edit,v2_ortho_sleep_kl",
+      "n_total": 1000,
+      "sleep_every": 250
+    },
+    {
+      "path": "results/baselines_cl_head2head_smollm2-1.7b_n1000_s777.json",
+      "sha256": "9ddfb0a0461012e76c8026434a014a491496fa5e47d8a552e7dac9d49ed1e24d",
+      "size_bytes": 38802,
+      "pillar": "cl_baselines_head2head",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 777,
+      "version": "baselines_cl_head2head_v2",
+      "arms": [
+        "ewc_online",
+        "o_lora",
+        "replay_lora",
+        "seq_mlp_edit",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/baselines_cl_head2head.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 1000 --sleep-every 250 --seed 777 --methods ewc_online,o_lora,replay_lora,seq_mlp_edit,v2_ortho_sleep_kl",
+      "n_total": 1000,
+      "sleep_every": 250
+    },
+    {
+      "path": "results/baselines_cl_head2head_smollm2-1.7b_n2000.json",
+      "sha256": "00f0cf7c69990d9e190f58ec6605e48df0ce12b8e47a20a35984662ec6282063",
+      "size_bytes": 52175,
+      "pillar": "cl_baselines_head2head",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "baselines_cl_head2head_v2",
+      "arms": [
+        "o_lora",
+        "replay_lora",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/baselines_cl_head2head.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 2000 --sleep-every 250 --seed 42 --methods o_lora,replay_lora,v2_ortho_sleep_kl",
+      "n_total": 2000,
+      "sleep_every": 250
+    },
+    {
+      "path": "results/baselines_cl_head2head_smollm2-1.7b_n2000_s123.json",
+      "sha256": "5c173a5c980f6b98c4af33969b20eb0e7797ea5ee64aa4607e8c143dd74663b4",
+      "size_bytes": 52192,
+      "pillar": "cl_baselines_head2head",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 123,
+      "version": "baselines_cl_head2head_v2",
+      "arms": [
+        "o_lora",
+        "replay_lora",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/baselines_cl_head2head.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 2000 --sleep-every 250 --seed 123 --methods o_lora,replay_lora,v2_ortho_sleep_kl",
+      "n_total": 2000,
+      "sleep_every": 250
+    },
+    {
+      "path": "results/baselines_cl_head2head_smollm2-1.7b_n2000_s777.json",
+      "sha256": "a6633a663be414a913bf4069931a00965c1ce15d76c5387220bf6bbd64487507",
+      "size_bytes": 52205,
+      "pillar": "cl_baselines_head2head",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 777,
+      "version": "baselines_cl_head2head_v2",
+      "arms": [
+        "o_lora",
+        "replay_lora",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/baselines_cl_head2head.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 2000 --sleep-every 250 --seed 777 --methods o_lora,replay_lora,v2_ortho_sleep_kl",
+      "n_total": 2000,
+      "sleep_every": 250
+    },
+    {
+      "path": "results/cross_epoch_donor_qwen3_4b_8worlds_v13.json",
+      "sha256": "62a50df9018fa8161eb56c437c4eb77bc7a4c7b19da08b89799f3b90e7547f38",
+      "size_bytes": 5010239,
+      "pillar": "breakthrough_c_cross_epoch_donor",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": "cross_epoch_donor_rem_v1",
+      "arms": [
+        "donor_swap_rem",
+        "erased_base_rem",
+        "intact_rem",
+        "matched_nrem",
+        "replay_lora"
+      ],
+      "reproduce_command": "python3 wonm-v2/cross_epoch_donor_rem.py --model Qwen/Qwen3-4B --worlds 8 --batch 4 --world-bank wave6a_v13_8worlds_bank.json --arms donor_swap_rem,erased_base_rem,intact_rem,matched_nrem,replay_lora --out wonm-v2/results/cross_epoch_donor_qwen3_4b_8worlds_v13.json"
+    },
+    {
+      "path": "results/cross_epoch_donor_qwen3_4b_pilot_v12.json",
+      "sha256": "ed09ab43978406a5ad3da0654cd7bbae8c71d3f48ff5911960c431dbb140bf1d",
+      "size_bytes": 622603,
+      "pillar": "breakthrough_c_cross_epoch_donor",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": "cross_epoch_donor_rem_v1",
+      "arms": [
+        "donor_swap_rem",
+        "erased_base_rem",
+        "intact_rem",
+        "matched_nrem",
+        "replay_lora"
+      ],
+      "reproduce_command": "python3 wonm-v2/cross_epoch_donor_rem.py --model Qwen/Qwen3-4B --worlds 1 --batch 2 --arms donor_swap_rem,erased_base_rem,intact_rem,matched_nrem,replay_lora --out wonm-v2/results/cross_epoch_donor_qwen3_4b_pilot_v12.json"
+    },
+    {
+      "path": "results/cross_epoch_donor_smollm2_1_7b_8worlds_v13.json",
+      "sha256": "ebb0a32f2a57ce8054b21ba8fa069dfcf6cbf061edeac3d91f0c149d31f562a7",
+      "size_bytes": 5116978,
+      "pillar": "breakthrough_c_cross_epoch_donor",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": null,
+      "version": "cross_epoch_donor_rem_v1",
+      "arms": [
+        "donor_swap_rem",
+        "erased_base_rem",
+        "intact_rem",
+        "matched_nrem",
+        "replay_lora"
+      ],
+      "reproduce_command": "python3 wonm-v2/cross_epoch_donor_rem.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --worlds 8 --batch 1 --world-bank wave6a_v13_8worlds_bank.json --arms donor_swap_rem,erased_base_rem,intact_rem,matched_nrem,replay_lora --out wonm-v2/results/cross_epoch_donor_smollm2_1_7b_8worlds_v13.json"
+    },
+    {
+      "path": "results/cross_epoch_donor_smollm2_1_7b_pilot_v12.json",
+      "sha256": "198e40eef84b3fe326368ff6471b6cd20cd76bc555f9af12d9122ac8044a3ac5",
+      "size_bytes": 635887,
+      "pillar": "breakthrough_c_cross_epoch_donor",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": null,
+      "version": "cross_epoch_donor_rem_v1",
+      "arms": [
+        "donor_swap_rem",
+        "erased_base_rem",
+        "intact_rem",
+        "matched_nrem",
+        "replay_lora"
+      ],
+      "reproduce_command": "python3 wonm-v2/cross_epoch_donor_rem.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --worlds 1 --batch 1 --arms donor_swap_rem,erased_base_rem,intact_rem,matched_nrem,replay_lora --out wonm-v2/results/cross_epoch_donor_smollm2_1_7b_pilot_v12.json"
+    },
+    {
+      "path": "results/fast_kernel_bench_qwen3-4b_rtx3060.json",
+      "sha256": "dd35296fc483611345c3eada0da9cf58b72d5e86560137f0df9347a165b18f4a",
+      "size_bytes": 657,
+      "pillar": "pillar1_fast_kernel",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": null,
+      "arms": [
+        "dense_wonm",
+        "fast_dense_wonm"
+      ],
+      "reproduce_command": "python3 wonm-v2/fast_wonm_kernel.py --bench-gpu --out wonm-v2/results/fast_kernel_bench_qwen3-4b_rtx3060.json"
+    },
+    {
+      "path": "results/fast_kernel_bench_qwen3-4b_spark.json",
+      "sha256": "93582e21cfb30078c945a7570cde4adfadffbaa245453d926d720d735d61cfe0",
+      "size_bytes": 625,
+      "pillar": "pillar1_fast_kernel",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": null,
+      "arms": [
+        "dense_wonm",
+        "fast_dense_wonm"
+      ],
+      "reproduce_command": "python3 wonm-v2/fast_wonm_kernel.py --bench-gpu --out wonm-v2/results/fast_kernel_bench_qwen3-4b_spark.json"
+    },
+    {
+      "path": "results/fast_kernel_bench_v2_qwen3-4b_rtx3060.json",
+      "sha256": "f5484f802623e8d8faaaba11410593efbecb67231fdea6f0f823b5dc0a02f7c9",
+      "size_bytes": 1915,
+      "pillar": "pillar1_fast_kernel",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": null,
+      "arms": [
+        "dense_wonm",
+        "fast_dense_wonm",
+        "fast_dense_wonm_stream",
+        "fast_dense_wonm_residual_bypass"
+      ],
+      "reproduce_command": "python3 wonm-v2/fast_wonm_kernel.py --bench-gpu --out wonm-v2/results/fast_kernel_bench_v2_qwen3-4b_rtx3060.json"
+    },
+    {
+      "path": "results/fast_kernel_bench_v2_qwen3-4b_spark.json",
+      "sha256": "cc3187f49cf8ad837b49eb57055a4d5d67ac3e38a4200a3252f07adace3b0d3a",
+      "size_bytes": 1836,
+      "pillar": "pillar1_fast_kernel",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": null,
+      "arms": [
+        "dense_wonm",
+        "fast_dense_wonm",
+        "fast_dense_wonm_stream",
+        "fast_dense_wonm_residual_bypass"
+      ],
+      "reproduce_command": "python3 wonm-v2/fast_wonm_kernel.py --bench-gpu --out wonm-v2/results/fast_kernel_bench_v2_qwen3-4b_spark.json"
+    },
+    {
+      "path": "results/gemma4_ortho_analysis.json",
+      "sha256": "b91efa8de6a54f46affab301d13ff761ac4854b401855070350e26a4dd5f4bbc",
+      "size_bytes": 12111,
+      "pillar": "audit_gemma4_ortho",
+      "model": "google/gemma-4-26B-A4B-it",
+      "seed": 42,
+      "version": "gemma4_ortho_analysis_v1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/analyze_gemma4_ortho.py",
+      "n_total": 500,
+      "sleep_every": 125
+    },
+    {
+      "path": "results/master_significance_summary.json",
+      "sha256": "1c301b4c57b0653c30220c9b8b46f91d4c13159d3f78a471d6f56ad603c21d2a",
+      "size_bytes": 402727,
+      "pillar": "audit_master_significance",
+      "model": "wonm_v2_unified_master_statistical_summary",
+      "seed": null,
+      "version": "master_significance_summary_v1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/statistical_significance.py"
+    },
+    {
+      "path": "results/mechanistic_audit_rem_qwen3-4b.json",
+      "sha256": "0be88e45375896f1e6ee45fcd8d008a993811ff4b2550c686abd198b9e0b2754",
+      "size_bytes": 1915469,
+      "pillar": "mechanistic_weight_causal_audit",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": null,
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/mechanistic_weight_audit.py --model Qwen/Qwen3-4B --part rem --sleep-lr 1e-4 --out wonm-v2/results/mechanistic_audit_rem_qwen3-4b.json"
+    },
+    {
+      "path": "results/mechanistic_audit_smollm2-1.7b.json",
+      "sha256": "6e50a8b3c455677e7f9fae33aa90f0c0bda15d84e4a3af760050e5e8d0ea62fe",
+      "size_bytes": 16342911,
+      "pillar": "mechanistic_weight_causal_audit",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": null,
+      "arms": [
+        "ortho",
+        "unprojected"
+      ],
+      "reproduce_command": "python3 wonm-v2/mechanistic_weight_audit.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --part both --sleep-lr 3e-4"
+    },
+    {
+      "path": "results/mechanistic_audit_smollm2-1.7b_v2_controls.json",
+      "sha256": "0443a164408017d5879eadc2b7ba6d43007228856a8fcc0ef430f73648c1d23a",
+      "size_bytes": 16416794,
+      "pillar": "mechanistic_weight_causal_audit",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": null,
+      "arms": [
+        "ortho",
+        "unprojected"
+      ],
+      "reproduce_command": "python3 wonm-v2/mechanistic_weight_audit.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --part both --sleep-lr 3e-4 --out wonm-v2/results/mechanistic_audit_smollm2-1.7b_v2_controls.json"
+    },
+    {
+      "path": "results/mechanistic_audit_smollm2-1.7b_v2_controls_s123.json",
+      "sha256": "0283a52ff5ad1977c634abd7a8977f35609b01aa50f71cbce2041acf4d3d74fd",
+      "size_bytes": 1403093,
+      "pillar": "mechanistic_weight_causal_audit",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 123,
+      "version": null,
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/mechanistic_weight_audit.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --part both --sleep-lr 3e-4 --seed 123 --out wonm-v2/results/mechanistic_audit_smollm2-1.7b_v2_controls_s123.json"
+    },
+    {
+      "path": "results/mechanistic_audit_smollm2-1.7b_v2_controls_s777.json",
+      "sha256": "964bb99eab06c3a270103250c141b9c1b884413340bf18bddc25ea70d6732b0e",
+      "size_bytes": 1401624,
+      "pillar": "mechanistic_weight_causal_audit",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 777,
+      "version": null,
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/mechanistic_weight_audit.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --part both --sleep-lr 3e-4 --seed 777 --out wonm-v2/results/mechanistic_audit_smollm2-1.7b_v2_controls_s777.json"
+    },
+    {
+      "path": "results/mechanistic_audit_weights_qwen3-4b.json",
+      "sha256": "c09caa555ec18fe5c447f0c050946ea3843d9e2e57cadcbe9f01309fa67c4e71",
+      "size_bytes": 27292169,
+      "pillar": "mechanistic_weight_causal_audit",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": null,
+      "arms": [
+        "ortho",
+        "unprojected"
+      ],
+      "reproduce_command": "python3 wonm-v2/mechanistic_weight_audit.py --model Qwen/Qwen3-4B --part weights --sleep-lr 1e-4 --out wonm-v2/results/mechanistic_audit_weights_qwen3-4b.json"
+    },
+    {
+      "path": "results/mquake_qwen3_4b_8blocks_v11.json",
+      "sha256": "7b91ae669e5b1b99f4fc19157aa53b9a5629e334eb23e150e26bf9f54ff2459a",
+      "size_bytes": 17453526,
+      "pillar": "breakthrough_c_mquake_real_rem",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 19431,
+      "version": null,
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/mquake_real_rem.py --model Qwen/Qwen3-4B --blocks 0,1,2,3,4,5,6,7 --batch 4 --seed 19431 --out wonm-v2/results/mquake_qwen3_4b_8blocks_v11.json"
+    },
+    {
+      "path": "results/mquake_qwen3_4b_dev.json",
+      "sha256": "7e899db0819806fab792f4eeca698307474f7da9684f8769445c8103b6da17ae",
+      "size_bytes": 1665292,
+      "pillar": "breakthrough_c_mquake_real_rem",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 19431,
+      "version": null,
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/mquake_real_rem.py --model Qwen/Qwen3-4B --blocks dev --batch 4 --seed 19431 --out wonm-v2/results/mquake_qwen3_4b_dev.json"
+    },
+    {
+      "path": "results/mquake_qwen3_4b_dev_v11.json",
+      "sha256": "fe401fca9c4ed8201fc2a843878f74a09c378f2965520a90b0e8418f5baed8c7",
+      "size_bytes": 2037098,
+      "pillar": "breakthrough_c_mquake_real_rem",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 19431,
+      "version": null,
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/mquake_real_rem.py --model Qwen/Qwen3-4B --blocks dev --batch 4 --seed 19431 --out wonm-v2/results/mquake_qwen3_4b_dev_v11.json"
+    },
+    {
+      "path": "results/mquake_smollm2_1p7b_8blocks_v11.json",
+      "sha256": "70d509b32f8a75fcda6c3971100bc5a9c04e3402f16600ce467869712d579d4c",
+      "size_bytes": 16756736,
+      "pillar": "breakthrough_c_mquake_real_rem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 19431,
+      "version": null,
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/mquake_real_rem.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --blocks 0,1,2,3,4,5,6,7 --batch 1 --seed 19431 --exploratory --out wonm-v2/results/mquake_smollm2_1p7b_8blocks_v11.json"
+    },
+    {
+      "path": "results/mquake_smollm2_1p7b_dev.json",
+      "sha256": "0ce091eacc4624f1b299141ce14f82d3fb27460b1f0c1b67da7677ff9e29d32e",
+      "size_bytes": 1755384,
+      "pillar": "breakthrough_c_mquake_real_rem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 19431,
+      "version": null,
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/mquake_real_rem.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --blocks dev --batch 1 --seed 19431 --out wonm-v2/results/mquake_smollm2_1p7b_dev.json"
+    },
+    {
+      "path": "results/mquake_smollm2_1p7b_dev_v11.json",
+      "sha256": "0684f8691df8ebb5ff92e2ba3686d1115a3902f4b5e4a19b4f134ec31dbaf1b4",
+      "size_bytes": 2051680,
+      "pillar": "breakthrough_c_mquake_real_rem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 19431,
+      "version": null,
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/mquake_real_rem.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --blocks dev --batch 1 --seed 19431 --out wonm-v2/results/mquake_smollm2_1p7b_dev_v11.json"
+    },
+    {
+      "path": "results/n10k_horizon_analysis.json",
+      "sha256": "626e6d92ae1889fc0b6b46ef1759ef0033eca3a6c28361991b6d1523a17768dd",
+      "size_bytes": 11085,
+      "pillar": "audit_n10k_horizon",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "n10k_horizon_analysis_v1",
+      "arms": [
+        "v1_soft_rollover",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/analyze_n10k_horizon.py",
+      "n_total": 10000,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/natural_5schema_3seed_audit.json",
+      "sha256": "600dbbd3d6cba68d45f548eaab1a6ff5b9db329beeab29680bd306c17179d603",
+      "size_bytes": 114759,
+      "pillar": "audit_natural_5schema",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": null,
+      "version": "natural_5schema_3seed_audit_v1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/analyze_natural_5schema.py"
+    },
+    {
+      "path": "results/ortho_sleep_qwen3-4b_n5000.json",
+      "sha256": "f0244e0c296e8a3fc2b5aa78073aa59c9faa397148aecd23ad6183aab6d682c5",
+      "size_bytes": 31594,
+      "pillar": "breakthrough_a_ortho_sleep",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "wonm_ortho_sleep_v2",
+      "arms": [
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/ortho_sleep_wonm.py --model Qwen/Qwen3-4B --workdir wonm-v2 --n-total 5000 --sleep-every 500 --k-bg 256 --k-mem-per-cycle 32 --k-max 512 --lambda-null 0.01 --lambda-kl 5.0 --seed 42 --modes v2_ortho_sleep_kl",
+      "n_total": 5000,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/ortho_sleep_smollm2-1.7b_n3000.json",
+      "sha256": "a763e3ab4ab30fa60c9e1d00d4d9e712f48c051c47d97a169f0a7d11f4cb69e3",
+      "size_bytes": 31561,
+      "pillar": "breakthrough_a_ortho_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "wonm_ortho_sleep_v2",
+      "arms": [
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/ortho_sleep_wonm.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 3000 --sleep-every 300 --k-bg 256 --k-mem-per-cycle 32 --k-max 512 --lambda-null 0.01 --lambda-kl 5.0 --seed 42 --modes v2_ortho_sleep_kl",
+      "n_total": 3000,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/ortho_sleep_smollm2-1.7b_n5000_head2head.json",
+      "sha256": "7b2be520bf940a83d5d7e91a50307183fd0f32def05c30ea0463db6fee782afe",
+      "size_bytes": 40865,
+      "pillar": "breakthrough_a_ortho_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "wonm_ortho_sleep_v2",
+      "arms": [
+        "v1_soft_rollover",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/ortho_sleep_wonm.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 5000 --sleep-every 500 --k-bg 128 --k-mem-per-cycle 16 --k-max 256 --lambda-null 0.01 --lambda-kl 5.0 --seed 42 --modes v1_soft_rollover,v2_ortho_sleep_kl",
+      "n_total": 5000,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/ortho_sleep_smollm2-1.7b_n5000_head2head_s123.json",
+      "sha256": "f769188ea5ef4e04dbb6efe6161671ea24422e2103badfcff2aba6aa10b96fef",
+      "size_bytes": 40853,
+      "pillar": "breakthrough_a_ortho_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 123,
+      "version": "wonm_ortho_sleep_v2",
+      "arms": [
+        "v1_soft_rollover",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/ortho_sleep_wonm.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 5000 --sleep-every 500 --k-bg 128 --k-mem-per-cycle 16 --k-max 256 --lambda-null 0.01 --lambda-kl 5.0 --seed 123 --modes v1_soft_rollover,v2_ortho_sleep_kl",
+      "n_total": 5000,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/ortho_sleep_smollm2-1.7b_n5000_head2head_s777.json",
+      "sha256": "cb0ac21625031157fe1cac118277dd88f4eb1ca5dd0608ac4fd822e25e2cc9a7",
+      "size_bytes": 40864,
+      "pillar": "breakthrough_a_ortho_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 777,
+      "version": "wonm_ortho_sleep_v2",
+      "arms": [
+        "v1_soft_rollover",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/ortho_sleep_wonm.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 5000 --sleep-every 500 --k-bg 128 --k-mem-per-cycle 16 --k-max 256 --lambda-null 0.01 --lambda-kl 5.0 --seed 777 --modes v1_soft_rollover,v2_ortho_sleep_kl",
+      "n_total": 5000,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/rem_sleep_2hop_qwen_qwen3-4b.json",
+      "sha256": "3efe697bef7cb491dea6603a48c592dc40e75d0840a04f2007fd8f6c082a56d4",
+      "size_bytes": 213165,
+      "pillar": "breakthrough_c_rem_2hop",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "rem_sleep_2hop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_2hop.py --model Qwen/Qwen3-4B --workdir wonm-v2 --sleep-lr 0.0001 --holdout-rem-chains 10 --seed 42 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_2hop_qwen_qwen3-4b_entropy_s123.json",
+      "sha256": "38aaee1fa12980a1cd2223d27a32ce24740e09c6ded4c25f84aea8b11f3aed98",
+      "size_bytes": 211709,
+      "pillar": "breakthrough_c_rem_2hop",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 123,
+      "version": "rem_sleep_2hop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_2hop.py --model Qwen/Qwen3-4B --workdir wonm-v2 --sleep-lr 0.0001 --holdout-rem-chains 10 --seed 123 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_2hop_qwen_qwen3-4b_entropy_s42.json",
+      "sha256": "d96fdc3e268b8a249eca5c070100fbf000e35dfef258d32f911b83a8b18cd558",
+      "size_bytes": 215034,
+      "pillar": "breakthrough_c_rem_2hop",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "rem_sleep_2hop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_2hop.py --model Qwen/Qwen3-4B --workdir wonm-v2 --sleep-lr 0.0001 --holdout-rem-chains 10 --seed 42 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_2hop_smollm2-1.7b.json",
+      "sha256": "c008a3a2131755e53b5d8533dd5603f95f47afad7ab242df8699fb63dcbacc0e",
+      "size_bytes": 207654,
+      "pillar": "breakthrough_c_rem_2hop",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "rem_sleep_2hop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_2hop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 0.0003 --holdout-rem-chains 10 --seed 42 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_2hop_smollm2-1.7b_s123.json",
+      "sha256": "d240c96090ced8e59757cdc94d2a0d3c983b77c3f4d4dd86431c4e7585357e3d",
+      "size_bytes": 207723,
+      "pillar": "breakthrough_c_rem_2hop",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 123,
+      "version": "rem_sleep_2hop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_2hop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 0.0003 --holdout-rem-chains 10 --seed 123 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_2hop_smollm2-1.7b_s777.json",
+      "sha256": "b5f14a897649697f0689a131d5943dc084cae41e0754545169c88efa8b083919",
+      "size_bytes": 207548,
+      "pillar": "breakthrough_c_rem_2hop",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 777,
+      "version": "rem_sleep_2hop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_2hop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 0.0003 --holdout-rem-chains 10 --seed 777 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_3hop_qwen_qwen3-4b_thm5_s42.json",
+      "sha256": "b51c9af4d01ca00334e715107376315588cc320377c4f9dbf5db6debd7a9cbd8",
+      "size_bytes": 3557932,
+      "pillar": "breakthrough_c_plus_rem_3hop",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "rem_sleep_3hop_v1",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_3hop.py --model Qwen/Qwen3-4B --workdir wonm-v2 --sleep-lr 1e-4 --seed 42 --rem3-min-margin 5.5 --rem3-max-entropy 0.25 --rem3-min-hop2-margin 3.0 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_3hop_smollm2-1.7b_s42.json",
+      "sha256": "6005d8f8c0e22e9cb85e1f4f86079635fdc3cc4657d161b47fab5f4076e3a335",
+      "size_bytes": 150725,
+      "pillar": "breakthrough_c_plus_rem_3hop",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "rem_sleep_3hop_v1",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_3hop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 3e-4 --seed 42 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_3hop_smollm2-1.7b_thm5_s123.json",
+      "sha256": "26abcb33c0766a94af602107880579a01e8275b8b73752e3b4e51c46b3144295",
+      "size_bytes": 255078,
+      "pillar": "breakthrough_c_plus_rem_3hop",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 123,
+      "version": "rem_sleep_3hop_v1",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_3hop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 3e-4 --seed 123 --rem3-min-margin 5.5 --rem3-max-entropy 0.25 --rem3-min-hop2-margin 3.0 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_3hop_smollm2-1.7b_thm5_s42.json",
+      "sha256": "ead33cf3fd86d3927aeece78b480972b90b375056a2d5c8b39fcaa5d3208bd47",
+      "size_bytes": 256257,
+      "pillar": "breakthrough_c_plus_rem_3hop",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "rem_sleep_3hop_v1",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_3hop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 3e-4 --seed 42 --rem3-min-margin 5.5 --rem3-max-entropy 0.25 --rem3-min-hop2-margin 3.0 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_3hop_smollm2-1.7b_thm5_s777.json",
+      "sha256": "5e0cf4ff84111b4f106ebf63fb6f0b8e7070923c91094470087f050e06cfd24b",
+      "size_bytes": 255754,
+      "pillar": "breakthrough_c_plus_rem_3hop",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 777,
+      "version": "rem_sleep_3hop_v1",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_3hop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 3e-4 --seed 777 --rem3-min-margin 5.5 --rem3-max-entropy 0.25 --rem3-min-hop2-margin 3.0 --methods lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_natural_5schema_qwen_qwen3-4b_s42.json",
+      "sha256": "cf09e48ad781ebd9bae0a1d482939e52b5016e4becb18ba1e27d8d910f31c38c",
+      "size_bytes": 927407,
+      "pillar": "breakthrough_c_plus_natural_multihop_rem",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "rem_sleep_natural_multihop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_natural_multihop.py --model Qwen/Qwen3-4B --workdir wonm-v2 --sleep-lr 2e-4 --seed 42 --arms lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_natural_5schema_smollm2-1.7b_s123.json",
+      "sha256": "199d87f172e4396e48d498aef677fd5975cf4830e9852864b4934870ec36bee4",
+      "size_bytes": 656956,
+      "pillar": "breakthrough_c_plus_natural_multihop_rem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 123,
+      "version": "rem_sleep_natural_multihop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_natural_multihop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 3e-4 --seed 123 --arms lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_natural_5schema_smollm2-1.7b_s42.json",
+      "sha256": "68563b91d70631e62faee64cafe18126651c8dc7cece6c07ef39ac9a401ac411",
+      "size_bytes": 26198,
+      "pillar": "breakthrough_c_plus_natural_multihop_rem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "rem_sleep_natural_multihop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_natural_multihop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 3e-4 --seed 42 --arms lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/rem_sleep_natural_5schema_smollm2-1.7b_s777.json",
+      "sha256": "4609dd7097a2a138d4d01a654e73ee0fba7a670a3fd1ca52cb744fbcaa99581d",
+      "size_bytes": 656507,
+      "pillar": "breakthrough_c_plus_natural_multihop_rem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 777,
+      "version": "rem_sleep_natural_multihop_v2",
+      "arms": [
+        "lora_mb8",
+        "nrem_sleep_only",
+        "rem_sleep_wonm",
+        "v1_wonm_no_sleep"
+      ],
+      "reproduce_command": "python3 wonm-v2/rem_sleep_natural_multihop.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --sleep-lr 3e-4 --seed 777 --arms lora_mb8,nrem_sleep_only,rem_sleep_wonm,v1_wonm_no_sleep"
+    },
+    {
+      "path": "results/repo_bench_v2_1_qwen_qwen3-4b.json",
+      "sha256": "658668bd402365125d111b354f7b4fa5c8c115ba9ee70779581edbf556ebf19c",
+      "size_bytes": 47751,
+      "pillar": "pillar3_repo_coding_wake",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": "repo_bench_v2.1",
+      "arms": [
+        "fast_wonm_global",
+        "fast_wonm_perlayer",
+        "lora_r16_1e-4"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_bench_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2"
+    },
+    {
+      "path": "results/repo_bench_v2_2_qwen_qwen3-4b.json",
+      "sha256": "4f55b6340b53c3bbf86b9d86c7dd7fa928bd0a8e9c6cb1f453e2ea10cb85d83f",
+      "size_bytes": 48291,
+      "pillar": "pillar3_repo_coding_wake",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": "repo_bench_v2.2_atomic_sc_wonm",
+      "arms": [
+        "fast_wonm_global_atomic",
+        "fast_wonm_perlayer_atomic",
+        "lora_r16_1e-4"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_bench_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2"
+    },
+    {
+      "path": "results/repo_bench_v2_3_huggingfacetb_smollm2-1.7b-instruct.json",
+      "sha256": "5735d9fdb76ff17cd2ef935a9b3e347789e57b3a19f58579f23e611713db8959",
+      "size_bytes": 70563,
+      "pillar": "pillar3_repo_coding_wake",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": null,
+      "version": "repo_bench_v2.3_dual_pr_sc_wonm",
+      "arms": [
+        "fast_wonm_global_atomic",
+        "fast_wonm_perlayer_atomic",
+        "lora_r16_1e-4"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_bench_v2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2"
+    },
+    {
+      "path": "results/repo_bench_v2_3_qwen_qwen3-4b.json",
+      "sha256": "98ec85e3a664614948ca7cec094437612cf7cff3c890549004f97a455c1ba012",
+      "size_bytes": 67458,
+      "pillar": "pillar3_repo_coding_wake",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": "repo_bench_v2.3_dual_pr_sc_wonm",
+      "arms": [
+        "fast_wonm_global_atomic",
+        "fast_wonm_perlayer_atomic",
+        "lora_r16_1e-4"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_bench_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2"
+    },
+    {
+      "path": "results/repo_bench_v2_qwen_qwen3-4b.json",
+      "sha256": "2a369a46b2aa7ee01e5af5b8922599965093477f60f0cb6032669407018f8224",
+      "size_bytes": 1741,
+      "pillar": "pillar3_repo_coding_wake",
+      "model": "Qwen/Qwen3-4B",
+      "seed": null,
+      "version": null,
+      "arms": [
+        "fast_wonm_k512",
+        "lora_r16_1e-4"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_bench_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2"
+    },
+    {
+      "path": "results/repo_sleep_v3_1_qwen_qwen3-4b.json",
+      "sha256": "1a2ae2b0fa661921c26c4a07844d0c8126c4ebee9949bfead425a9d221a3d126",
+      "size_bytes": 35823,
+      "pillar": "breakthrough_d_code_schema_sleep",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "repo_sleep_v3.1_hardened",
+      "arms": [
+        "schema_sleep_code"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_sleep_v3_1.py --model Qwen/Qwen3-4B --workdir wonm-v2 --wonm-steps 16 --stop-loss 0.012 --sleep-rank 64 --sleep-epochs 14 --sleep-lr 0.0002 --lambda-kl 5.0 --seed 42 --methods schema_sleep_code"
+    },
+    {
+      "path": "results/repo_sleep_v3_1_qwen_qwen3-4b_linux.json",
+      "sha256": "acdd4209a3ca9d2d9058234ec91609a3e16e63032d319d6c257221e78dcdc109",
+      "size_bytes": 77627,
+      "pillar": "breakthrough_d_code_schema_sleep",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "repo_sleep_v3.1_hardened",
+      "arms": [
+        "nrem_sleep_code",
+        "schema_sleep_code",
+        "wake_only_wonm"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_sleep_v3_1.py --model Qwen/Qwen3-4B --workdir wonm-v2 --wonm-steps 16 --stop-loss 0.012 --sleep-rank 64 --sleep-epochs 14 --sleep-lr 0.00015 --lambda-kl 8.0 --seed 42 --methods nrem_sleep_code,schema_sleep_code,wake_only_wonm"
+    },
+    {
+      "path": "results/repo_sleep_v3_1_smollm2-1.7b.json",
+      "sha256": "ec8bcc51848a1e093eb6c3f846893692bf2fe06226ac8828feef506b86ab9a8a",
+      "size_bytes": 82970,
+      "pillar": "breakthrough_d_code_schema_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "repo_sleep_v3.1_hardened",
+      "arms": [
+        "nrem_sleep_code",
+        "schema_sleep_code",
+        "wake_only_wonm"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_sleep_v3_1.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --wonm-steps 16 --stop-loss 0.012 --sleep-rank 64 --sleep-epochs 14 --sleep-lr 0.0002 --lambda-kl 5.0 --seed 42 --methods nrem_sleep_code,schema_sleep_code,wake_only_wonm"
+    },
+    {
+      "path": "results/repo_sleep_v3_2_qwen_qwen3-4b.json",
+      "sha256": "d628bcdf7b35a480c3d477ac23c8d541a0c2786cf6ead24ad5be4a57ca63c31f",
+      "size_bytes": 1409450,
+      "pillar": "breakthrough_d_code_schema_sleep",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "repo_sleep_v3.2_hardened",
+      "arms": [
+        "nrem_sleep_code",
+        "schema_sleep_code",
+        "wake_only_wonm"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_sleep_v3_2.py --model Qwen/Qwen3-4B --workdir wonm-v2 --wonm-steps 16 --stop-loss 0.012 --sleep-rank 64 --sleep-epochs 14 --sleep-lr 2e-4 --lambda-kl 5.0 --dream-candidates 3 --seed 42 --ortho-sleep --methods nrem_sleep_code,schema_sleep_code,wake_only_wonm"
+    },
+    {
+      "path": "results/repo_sleep_v3_2_smollm2-1.7b.json",
+      "sha256": "91d39811546c7a11f7acc03a6293a3f2fd57bd5cdb3bd2e0e6927b2e550e814d",
+      "size_bytes": 1728243,
+      "pillar": "breakthrough_d_code_schema_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "repo_sleep_v3.2_hardened",
+      "arms": [
+        "nrem_sleep_code",
+        "schema_sleep_code",
+        "wake_only_wonm"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_sleep_v3_2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --wonm-steps 16 --stop-loss 0.012 --sleep-rank 64 --sleep-epochs 14 --sleep-lr 2e-4 --lambda-kl 5.0 --dream-candidates 3 --seed 42 --ortho-sleep --methods nrem_sleep_code,schema_sleep_code,wake_only_wonm"
+    },
+    {
+      "path": "results/repo_sleep_v3_qwen_qwen3-4b.json",
+      "sha256": "bd0d78adfdeff6b201e931acc0ea8c8c694c127b8f65cf30ce9f2d561164f549",
+      "size_bytes": 58325,
+      "pillar": "breakthrough_d_code_schema_sleep",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "repo_sleep_v3.0",
+      "arms": [
+        "nrem_sleep_code",
+        "schema_sleep_code"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_sleep_v3.py --model Qwen/Qwen3-4B --workdir wonm-v2 --sleep-rank 32 --sleep-epochs 8 --sleep-lr 0.00015 --lambda-kl 5.0 --seed 42 --methods nrem_sleep_code,schema_sleep_code"
+    },
+    {
+      "path": "results/sensitivity_roc_audit.json",
+      "sha256": "c20547ff3d68d8cd4aa9e8911a2647e7ee7224c03c51aab4ed209e7e367ceced",
+      "size_bytes": 80374,
+      "pillar": "audit_sensitivity_roc",
+      "model": "multi_model_archived_gpu_audit",
+      "seed": null,
+      "version": "sensitivity_roc_audit_v2",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/analyze_sensitivity_roc.py"
+    },
+    {
+      "path": "results/sleep_code_v4_qwen3_4b_24repos.json",
+      "sha256": "4e769b6f7431fb584aa4e4a43b0a16877f60325d2444fedd8ef7d32b3a31b943",
+      "size_bytes": 582100,
+      "pillar": "breakthrough_d_code_schema_sleep_v4",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "repo_sleep_v4_powered",
+      "arms": [
+        "base_unedited",
+        "matched_nrem_ast_gated",
+        "rem_sleep_wonm",
+        "wake_only"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_repo_sleep_v4.py --model Qwen/Qwen3-4B --n-repos 24 --out wonm-v2/results/sleep_code_v4_qwen3_4b_24repos.json"
+    },
+    {
+      "path": "results/statistical_significance_audit.json",
+      "sha256": "4d792593aae01dbe07c1b8f0d9faa20de7fe6e46aab7ecd876306f256d697bfe",
+      "size_bytes": 71734,
+      "pillar": "audit_statistical_significance",
+      "model": "multi_model_archived_gpu_audit",
+      "seed": null,
+      "version": "statistical_significance_audit_v2",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/statistical_significance.py"
+    },
+    {
+      "path": "results/theorem5_depth3_ablation.json",
+      "sha256": "7e8296cc93147d55cefba77227fff1116241b0354707a31679efe5d5ff5fb40b",
+      "size_bytes": 172248,
+      "pillar": "audit_theorem5_depth3",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "theorem5_depth3_ablation_v1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/analyze_theorem5_depth3.py"
+    },
+    {
+      "path": "results/wave6b_mquake_dual_8blocks_analysis.json",
+      "sha256": "0b9a76557f46e5b2d7cf2e66ba136182efea12f432aba38092cc432fa46adcf7",
+      "size_bytes": 1152465,
+      "pillar": "audit_wave6b_mquake",
+      "model": "wonm_v2_wave6_unified_statistical_analysis",
+      "seed": null,
+      "version": "wave6_analysis_v1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/analyze_wave6.py --only wave6b --out wonm-v2/results/wave6b_mquake_dual_8blocks_analysis.json"
+    },
+    {
+      "path": "results/wave6b_mquake_smollm2_8blocks_analysis.json",
+      "sha256": "242c3d783782838faa82781158b0206f624ce4e6bda04d80daf49e295abf08bf",
+      "size_bytes": 549467,
+      "pillar": "audit_wave6b_mquake",
+      "model": "wonm_v2_wave6_unified_statistical_analysis",
+      "seed": null,
+      "version": "wave6_analysis_v1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/analyze_wave6.py --only wave6b --out wonm-v2/results/wave6b_mquake_smollm2_8blocks_analysis.json"
+    },
+    {
+      "path": "results/wave6d_zerobuf_factorial_analysis.json",
+      "sha256": "484c97f58f127ec227e8a462660e94f3e72b7e3bed7321c9354f59cf9e5d2dc3",
+      "size_bytes": 19909,
+      "pillar": "audit_wave6d_factorial",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": null,
+      "version": "wave6d_zerobuf_factorial_analysis_v1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/analyze_wave6.py --only wave6d --out wonm-v2/results/wave6d_zerobuf_factorial_analysis.json"
+    },
+    {
+      "path": "results/wave6e_sleepcode_v4_analysis.json",
+      "sha256": "958093977a7e4faf9a9272765fb687c918a11ef2508cecedc39b8f4d426cb35b",
+      "size_bytes": 1451902,
+      "pillar": "audit_wave6",
+      "model": "wonm_v2_wave6_unified_statistical_analysis",
+      "seed": null,
+      "version": "wave6_analysis_v1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/analyze_wave6.py --only all --out wonm-v2/results/wave6e_sleepcode_v4_analysis.json"
+    },
+    {
+      "path": "results/wonm_ortho_sleep_v2_qwen_qwen3-4b_n10000_tuned.json",
+      "sha256": "39f50f116d49031c99b61f14611543cfca8d9e83ce3585b96fe080828b9c4827",
+      "size_bytes": 87296,
+      "pillar": "breakthrough_a_ortho_sleep",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "wonm_ortho_sleep_v2",
+      "arms": [
+        "v1_soft_rollover",
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/ortho_sleep_wonm.py --model Qwen/Qwen3-4B --workdir wonm-v2 --n-total 10000 --sleep-every 500 --k-bg 128 --k-mem-per-cycle 16 --k-max 256 --lambda-null 0.01 --lambda-kl 5.0 --sleep-lr 1e-4 --sleep-rank 32 --sleep-epochs 2 --seed 42 --modes v1_soft_rollover,v2_ortho_sleep_kl",
+      "n_total": 10000,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/wonm_ortho_sleep_v2_qwen_qwen3-4b_n5000_kl5.json",
+      "sha256": "f0244e0c296e8a3fc2b5aa78073aa59c9faa397148aecd23ad6183aab6d682c5",
+      "size_bytes": 31594,
+      "pillar": "breakthrough_a_ortho_sleep",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "wonm_ortho_sleep_v2",
+      "arms": [
+        "v2_ortho_sleep_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/ortho_sleep_wonm.py --model Qwen/Qwen3-4B --workdir wonm-v2 --n-total 5000 --sleep-every 500 --k-bg 256 --k-mem-per-cycle 32 --k-max 512 --lambda-null 0.01 --lambda-kl 5.0 --seed 42 --modes v2_ortho_sleep_kl",
+      "n_total": 5000,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/wonm_sleep_2hop_grounded_v2_huggingfacetb_smollm2-1.7b-instruct.json",
+      "sha256": "743ffd561240e8ff90313d2027de9860412deb615e6c75277d127353b7f8cb2b",
+      "size_bytes": 23922,
+      "pillar": "pillar4_sleep_2hop_grounded",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "wonm_sleep_2hop_grounded_v2",
+      "arms": [
+        "lora_mb8",
+        "v1_wonm_no_sleep",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_2hop_grounded_v2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --seed 42 --methods lora_mb8,v1_wonm_no_sleep,v2_sleep_svd_kl"
+    },
+    {
+      "path": "results/wonm_sleep_2hop_grounded_v2_huggingfacetb_smollm2-1.7b-instruct_s43.json",
+      "sha256": "e2087f5448039055072bc7e180ba3d3978c97b309aeb31acdae4ee0eb43884e5",
+      "size_bytes": 18496,
+      "pillar": "pillar4_sleep_2hop_grounded",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 43,
+      "version": "wonm_sleep_2hop_grounded_v2",
+      "arms": [
+        "v1_wonm_no_sleep",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_2hop_grounded_v2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --seed 43 --methods v1_wonm_no_sleep,v2_sleep_svd_kl"
+    },
+    {
+      "path": "results/wonm_sleep_2hop_grounded_v2_huggingfacetb_smollm2-1.7b-instruct_s44.json",
+      "sha256": "f03ba8750113ecf64faf20dd7b34788e0c2ebef6278ca922ba03be8fabe2eb39",
+      "size_bytes": 19554,
+      "pillar": "pillar4_sleep_2hop_grounded",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 44,
+      "version": "wonm_sleep_2hop_grounded_v2",
+      "arms": [
+        "v1_wonm_no_sleep",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_2hop_grounded_v2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --seed 44 --methods v1_wonm_no_sleep,v2_sleep_svd_kl"
+    },
+    {
+      "path": "results/wonm_sleep_2hop_grounded_v2_qwen_qwen3-4b.json",
+      "sha256": "cb0dcfa82553d87e84ab915af192ce2f74cf6a4a5b00594f8450502cf67cd0fc",
+      "size_bytes": 25113,
+      "pillar": "pillar4_sleep_2hop_grounded",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "wonm_sleep_2hop_grounded_v2",
+      "arms": [
+        "lora_mb8",
+        "v1_wonm_no_sleep",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_2hop_grounded_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2 --seed 42 --methods lora_mb8,v1_wonm_no_sleep,v2_sleep_svd_kl"
+    },
+    {
+      "path": "results/wonm_sleep_2hop_grounded_v2_qwen_qwen3-4b_s43.json",
+      "sha256": "4d43b0d418a2ff5ffe819d5e00d47d9a92b9c4a6458ac4f11efa0d7c7299274d",
+      "size_bytes": 19786,
+      "pillar": "pillar4_sleep_2hop_grounded",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 43,
+      "version": "wonm_sleep_2hop_grounded_v2",
+      "arms": [
+        "v1_wonm_no_sleep",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_2hop_grounded_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2 --seed 43 --methods v1_wonm_no_sleep,v2_sleep_svd_kl"
+    },
+    {
+      "path": "results/wonm_sleep_2hop_grounded_v2_qwen_qwen3-4b_s44.json",
+      "sha256": "b5a85030c48b49ef122aadde293d9ddd04f677272eca94427bf7720b0e0f2cd2",
+      "size_bytes": 20112,
+      "pillar": "pillar4_sleep_2hop_grounded",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 44,
+      "version": "wonm_sleep_2hop_grounded_v2",
+      "arms": [
+        "v1_wonm_no_sleep",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_2hop_grounded_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2 --seed 44 --methods v1_wonm_no_sleep,v2_sleep_svd_kl"
+    },
+    {
+      "path": "results/wonm_sleep_2hop_v2_1_huggingfacetb_smollm2-1.7b-instruct.json",
+      "sha256": "8f78a98cab232f2e91b961c9b637c3f685aaac2000d1f85079d6ef5fe264be5a",
+      "size_bytes": 14508,
+      "pillar": "pillar4_sleep_2hop_superseding",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "wonm_sleep_2hop_v2_1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_2hop_v2_1.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --seed 42"
+    },
+    {
+      "path": "results/wonm_sleep_2hop_v2_1_qwen_qwen3-4b.json",
+      "sha256": "30b41350924607f7758694d28b83afd6299cd975af45d8cccf5e427ad3c26366",
+      "size_bytes": 45764,
+      "pillar": "pillar4_sleep_2hop_superseding",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "wonm_sleep_2hop_v2_1",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_2hop_v2_1.py --model Qwen/Qwen3-4B --workdir wonm-v2 --seed 42"
+    },
+    {
+      "path": "results/wonm_sleep_2hop_v2_qwen_qwen3-4b.json",
+      "sha256": "576755c246a2c22d88552893f454668df9489b1b54f72d2d02d5ad133567e887",
+      "size_bytes": 42814,
+      "pillar": "pillar4_sleep_2hop_superseding",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "wonm_sleep_2hop_v2",
+      "arms": [],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_2hop_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2 --seed 42"
+    },
+    {
+      "path": "results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_chat_kl.json",
+      "sha256": "b3216e732096bd1ffb5aade47b2117fd1777ebf8001b2d35ae76b8f9b3b0af4f",
+      "size_bytes": 6437,
+      "pillar": "pillar5_moe_sleep",
+      "model": "google/gemma-4-26B-A4B-it",
+      "seed": 42,
+      "version": "wonm_sleep_moe_v2",
+      "arms": [
+        "v2_sleep_moe_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_moe_v2.py --model google/gemma-4-26B-A4B-it --workdir wonm-v2 --n-total 500 --sleep-every 125 --kl-anchor-mode chat --seed 42 --modes v2_sleep_moe_kl",
+      "n_total": 500,
+      "sleep_every": 125
+    },
+    {
+      "path": "results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_chat_ortho.json",
+      "sha256": "8e8fed1349f70667261bd70f49c1eba1b872da0d2dc534158ad8d63dbaa445b1",
+      "size_bytes": 44706,
+      "pillar": "pillar5_moe_sleep",
+      "model": "google/gemma-4-26B-A4B-it",
+      "seed": 42,
+      "version": "wonm_sleep_moe_v2",
+      "arms": [
+        "v2_sleep_moe_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_moe_v2.py --model google/gemma-4-26B-A4B-it --workdir wonm-v2 --n-total 500 --sleep-every 125 --kl-anchor-mode chat --ortho-sleep --k-bg 128 --k-mem-per-cycle 24 --k-max 256 --lambda-null 0.01 --seed 42 --modes v2_sleep_moe_kl",
+      "n_total": 500,
+      "sleep_every": 125
+    },
+    {
+      "path": "results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_stress.json",
+      "sha256": "53e0e1c4d9a53c1dff6d51548e3857fea61be8c7bf74e2a446ed4a41dda6f3a9",
+      "size_bytes": 11022,
+      "pillar": "pillar5_moe_sleep",
+      "model": "google/gemma-4-26B-A4B-it",
+      "seed": 42,
+      "version": "wonm_sleep_moe_v2",
+      "arms": [
+        "v1_moe_hard_c1",
+        "v2_sleep_moe_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_moe_v2.py --model google/gemma-4-26B-A4B-it --workdir wonm-v2 --n-total 500 --sleep-every 125 --seed 42 --modes v1_moe_hard_c1,v2_sleep_moe_kl",
+      "n_total": 500,
+      "sleep_every": 125
+    },
+    {
+      "path": "results/wonm_sleep_moe_v2_qwen3-30b-a3b_n1000_stress.json",
+      "sha256": "eff748a659810832f9b8036d0b12b1146e78a878a2c13a6edd5a283cd491f300",
+      "size_bytes": 10898,
+      "pillar": "pillar5_moe_sleep",
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "seed": 42,
+      "version": "wonm_sleep_moe_v2",
+      "arms": [
+        "v1_moe_hard_c1",
+        "v2_sleep_moe_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_moe_v2.py --model Qwen/Qwen3-30B-A3B-Instruct-2507 --workdir wonm-v2 --n-total 1000 --sleep-every 250 --seed 42 --modes v1_moe_hard_c1,v2_sleep_moe_kl",
+      "n_total": 1000,
+      "sleep_every": 250
+    },
+    {
+      "path": "results/wonm_sleep_v2_qwen_qwen3-4b_n1500.json",
+      "sha256": "d1e3ee26bb2f34f4c09e0e6d93e4d0ea424082d279e4475d08778684b9c7204c",
+      "size_bytes": 14932,
+      "pillar": "pillar2_sleep_nrem",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "wonm_sleep_v2",
+      "arms": [
+        "v1_hard_c1",
+        "v1_soft_rollover",
+        "v2_sleep_recal",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2 --n-total 1500 --sleep-every 500 --lambda-kl 5.0 --seed 42 --modes v1_hard_c1,v1_soft_rollover,v2_sleep_recal,v2_sleep_svd_kl",
+      "n_total": 1500,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/wonm_sleep_v2_qwen_qwen3-4b_n2500_kl5.json",
+      "sha256": "29920b35bb25349cae9331b3aa574a83900d06548dff554f5758f8a9523d1f9c",
+      "size_bytes": 11637,
+      "pillar": "pillar2_sleep_nrem",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "wonm_sleep_v2",
+      "arms": [
+        "v1_soft_rollover",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2 --n-total 2500 --sleep-every 500 --lambda-kl 5.0 --seed 42 --modes v1_soft_rollover,v2_sleep_svd_kl",
+      "n_total": 2500,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/wonm_sleep_v2_qwen_qwen3-4b_n5000_kl5.json",
+      "sha256": "8df3319c0e34d52b3598085461ac2bb230e0921cf7ed3583380f236c0be14644",
+      "size_bytes": 22017,
+      "pillar": "pillar2_sleep_nrem",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "wonm_sleep_v2",
+      "arms": [
+        "v1_soft_rollover",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_v2.py --model Qwen/Qwen3-4B --workdir wonm-v2 --n-total 5000 --sleep-every 500 --lambda-kl 5.0 --seed 42 --modes v1_soft_rollover,v2_sleep_svd_kl",
+      "n_total": 5000,
+      "sleep_every": 500
+    },
+    {
+      "path": "results/wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5.json",
+      "sha256": "a635613465a91481c82cd0664a07feed6eeedddb680b1a9567e30703a53df12e",
+      "size_bytes": 16514,
+      "pillar": "pillar2_sleep_nrem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "wonm_sleep_v2",
+      "arms": [
+        "v1_hard_c1",
+        "v1_soft_rollover",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_v2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 1500 --sleep-every 300 --lambda-kl 5.0 --seed 42 --modes v1_hard_c1,v1_soft_rollover,v2_sleep_svd_kl",
+      "n_total": 1500,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5_slr4e-4.json",
+      "sha256": "d7f70c9695f7aa77888df94a1f953a7356a432e561693d3af790e5bdafda4534",
+      "size_bytes": 6686,
+      "pillar": "pillar2_sleep_nrem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "wonm_sleep_v2",
+      "arms": [
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_v2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 1500 --sleep-every 300 --lambda-kl 5.0 --seed 42 --modes v2_sleep_svd_kl",
+      "n_total": 1500,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5_slr4e-4_s43.json",
+      "sha256": "5a5c8892b4658a3247f3bf4a6d59468b06cf54f1146ef0b41fe18908ad25a8c9",
+      "size_bytes": 6690,
+      "pillar": "pillar2_sleep_nrem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 43,
+      "version": "wonm_sleep_v2",
+      "arms": [
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_v2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 1500 --sleep-every 300 --lambda-kl 5.0 --seed 43 --modes v2_sleep_svd_kl",
+      "n_total": 1500,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5_slr4e-4_s44.json",
+      "sha256": "2be15cb822f1e61b9438e83d4e62e6ed5bd408acb852250b0d7fd1c6e90ece2d",
+      "size_bytes": 6684,
+      "pillar": "pillar2_sleep_nrem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 44,
+      "version": "wonm_sleep_v2",
+      "arms": [
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_v2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 1500 --sleep-every 300 --lambda-kl 5.0 --seed 44 --modes v2_sleep_svd_kl",
+      "n_total": 1500,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/wonm_sleep_v2_smollm2-1.7b_n3000_w300_kl10_slr3e-4.json",
+      "sha256": "1b1236c5df28537156ca64e870800dd630e474b58665e197a6cdfa863d60e9ca",
+      "size_bytes": 22751,
+      "pillar": "pillar2_sleep_nrem",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "wonm_sleep_v2",
+      "arms": [
+        "v1_soft_rollover",
+        "v2_sleep_svd_kl"
+      ],
+      "reproduce_command": "python3 wonm-v2/wonm_sleep_v2.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 3000 --sleep-every 300 --lambda-kl 5.0 --seed 42 --modes v1_soft_rollover,v2_sleep_svd_kl",
+      "n_total": 3000,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/zerobuf_factorial_smollm2-1.7b_n900_s42.json",
+      "sha256": "72ccd0eff6ebec4c54fad54e1fc015545998c85160878e3b2bb690f50e085883",
+      "size_bytes": 63125,
+      "pillar": "breakthrough_b_zerobuf_factorial",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "zerobuf_factorial_2x2_v1",
+      "arms": [
+        "contrastive_ortho",
+        "contrastive_unproj",
+        "naive_ortho",
+        "naive_unproj",
+        "prompted_upper",
+        "v1_hard_c1"
+      ],
+      "reproduce_command": "python3 wonm-v2/zerobuf_factorial_ablation.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 900 --sleep-every 300 --seed 42 --out wonm-v2/results/zerobuf_factorial_smollm2-1.7b_n900_s42.json",
+      "n_total": 900,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/zerobuf_ortho_qwen3-4b_n600.json",
+      "sha256": "e4781f3b54e1dcf011d760864ab8e7d338f9f570f2f313a6f833d0fbf0812455",
+      "size_bytes": 51230,
+      "pillar": "breakthrough_b_zerobuf_sleep",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "zerobuf_sleep_wonm_v2_ortho",
+      "arms": [
+        "sleep_naive_free",
+        "sleep_ortho_zerobuf_contrastive",
+        "sleep_prompted_upper",
+        "sleep_zerobuf_contrastive",
+        "v1_hard_c1"
+      ],
+      "reproduce_command": "python3 wonm-v2/zerobuf_sleep_wonm.py --model Qwen/Qwen3-4B --workdir wonm-v2 --n-total 600 --sleep-every 200 --gamma 1.2 --alpha-q 0.25 --n-dreams 320 --k-bg 256 --k-mem-per-cycle 32 --k-max 512 --lambda-null 0.01 --lambda-kl 5.0 --seed 42 --methods sleep_naive_free,sleep_ortho_zerobuf_contrastive,sleep_prompted_upper,sleep_zerobuf_contrastive,v1_hard_c1",
+      "n_total": 600,
+      "sleep_every": 200
+    },
+    {
+      "path": "results/zerobuf_sleep_smollm2-1.7b_n900_w300.json",
+      "sha256": "e8610299411a7f4c7e27077bcdd68ac752dd9351b7d3451cc5b14b02a9f311f3",
+      "size_bytes": 50540,
+      "pillar": "breakthrough_b_zerobuf_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "zerobuf_sleep_wonm_v2_ortho",
+      "arms": [
+        "sleep_naive_free",
+        "sleep_ortho_zerobuf_contrastive",
+        "sleep_prompted_upper",
+        "sleep_zerobuf_contrastive",
+        "v1_hard_c1"
+      ],
+      "reproduce_command": "python3 wonm-v2/zerobuf_sleep_wonm.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 900 --sleep-every 300 --gamma 1.2 --alpha-q 0.25 --n-dreams 320 --k-bg 256 --k-mem-per-cycle 32 --k-max 512 --lambda-null 0.01 --lambda-kl 5.0 --seed 42 --methods sleep_naive_free,sleep_ortho_zerobuf_contrastive,sleep_prompted_upper,sleep_zerobuf_contrastive,v1_hard_c1",
+      "n_total": 900,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/zerobuf_v2_smollm2-1.7b_n900_s123.json",
+      "sha256": "033cf03c92c790080fb6f0eb873b00e4ef4c31b9a48b1947ba5ffac6b2d83fbe",
+      "size_bytes": 55082,
+      "pillar": "breakthrough_b_zerobuf_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 123,
+      "version": "zerobuf_sleep_wonm_v2_ortho",
+      "arms": [
+        "sleep_naive_free",
+        "sleep_ortho_zerobuf_contrastive",
+        "sleep_prompted_upper",
+        "sleep_zerobuf_contrastive",
+        "v1_hard_c1"
+      ],
+      "reproduce_command": "python3 wonm-v2/zerobuf_sleep_wonm.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 900 --sleep-every 300 --gamma 1.3 --alpha-q 0.3 --n-dreams 320 --k-bg 256 --k-mem-per-cycle 32 --k-max 512 --lambda-null 0.01 --lambda-kl 5.0 --seed 123 --methods sleep_naive_free,sleep_ortho_zerobuf_contrastive,sleep_prompted_upper,sleep_zerobuf_contrastive,v1_hard_c1",
+      "n_total": 900,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/zerobuf_v2_smollm2-1.7b_n900_s42.json",
+      "sha256": "bf65bd594ce7292efd2d9e27bfe60c55bb5b064b0c8781ee0e57196dde448b27",
+      "size_bytes": 55108,
+      "pillar": "breakthrough_b_zerobuf_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "zerobuf_sleep_wonm_v2_ortho",
+      "arms": [
+        "sleep_naive_free",
+        "sleep_ortho_zerobuf_contrastive",
+        "sleep_prompted_upper",
+        "sleep_zerobuf_contrastive",
+        "v1_hard_c1"
+      ],
+      "reproduce_command": "python3 wonm-v2/zerobuf_sleep_wonm.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 900 --sleep-every 300 --gamma 1.3 --alpha-q 0.3 --n-dreams 320 --k-bg 256 --k-mem-per-cycle 32 --k-max 512 --lambda-null 0.01 --lambda-kl 5.0 --seed 42 --methods sleep_naive_free,sleep_ortho_zerobuf_contrastive,sleep_prompted_upper,sleep_zerobuf_contrastive,v1_hard_c1",
+      "n_total": 900,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/zerobuf_v2_smollm2-1.7b_n900_s777.json",
+      "sha256": "ffd583b0d855cb43055c6e956a773193a7e42ce9dc963a824164534c3b8bc4c9",
+      "size_bytes": 55132,
+      "pillar": "breakthrough_b_zerobuf_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 777,
+      "version": "zerobuf_sleep_wonm_v2_ortho",
+      "arms": [
+        "sleep_naive_free",
+        "sleep_ortho_zerobuf_contrastive",
+        "sleep_prompted_upper",
+        "sleep_zerobuf_contrastive",
+        "v1_hard_c1"
+      ],
+      "reproduce_command": "python3 wonm-v2/zerobuf_sleep_wonm.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 900 --sleep-every 300 --gamma 1.3 --alpha-q 0.3 --n-dreams 320 --k-bg 256 --k-mem-per-cycle 32 --k-max 512 --lambda-null 0.01 --lambda-kl 5.0 --seed 777 --methods sleep_naive_free,sleep_ortho_zerobuf_contrastive,sleep_prompted_upper,sleep_zerobuf_contrastive,v1_hard_c1",
+      "n_total": 900,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/zerobuf_v2_upgraded_qwen_qwen3-4b_n1800.json",
+      "sha256": "79bb4ff32d4a0e154a36e5abd4a11efde7e766f8bcb55e334e49b302b2aee15a",
+      "size_bytes": 114832,
+      "pillar": "breakthrough_b_zerobuf_sleep",
+      "model": "Qwen/Qwen3-4B",
+      "seed": 42,
+      "version": "zerobuf_sleep_wonm_v2_ortho",
+      "arms": [
+        "sleep_naive_free",
+        "sleep_ortho_zerobuf_contrastive",
+        "sleep_prompted_upper",
+        "sleep_zerobuf_contrastive",
+        "v1_hard_c1"
+      ],
+      "reproduce_command": "python3 wonm-v2/zerobuf_sleep_wonm.py --model Qwen/Qwen3-4B --workdir wonm-v2 --n-total 1800 --sleep-every 300 --gamma 1.3 --alpha-q 0.3 --n-dreams 480 --k-bg 128 --k-mem-per-cycle 16 --k-max 256 --lambda-null 0.01 --lambda-kl 5.0 --seed 42 --methods sleep_naive_free,sleep_ortho_zerobuf_contrastive,sleep_prompted_upper,sleep_zerobuf_contrastive,v1_hard_c1",
+      "n_total": 1800,
+      "sleep_every": 300
+    },
+    {
+      "path": "results/zerobuf_v2_upgraded_smollm2-1.7b_n900.json",
+      "sha256": "6ca3aad2d6650818a59f83b829c0afa35e561bdec28898455c6e507d51e41013",
+      "size_bytes": 54221,
+      "pillar": "breakthrough_b_zerobuf_sleep",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "seed": 42,
+      "version": "zerobuf_sleep_wonm_v2_ortho",
+      "arms": [
+        "sleep_naive_free",
+        "sleep_ortho_zerobuf_contrastive",
+        "sleep_prompted_upper",
+        "sleep_zerobuf_contrastive",
+        "v1_hard_c1"
+      ],
+      "reproduce_command": "python3 wonm-v2/zerobuf_sleep_wonm.py --model HuggingFaceTB/SmolLM2-1.7B-Instruct --workdir wonm-v2 --n-total 900 --sleep-every 300 --gamma 1.5 --alpha-q 0.6 --n-dreams 400 --k-bg 128 --k-mem-per-cycle 16 --k-max 256 --lambda-null 0.01 --lambda-kl 5.0 --seed 42 --q-wake-steps 1 --methods sleep_naive_free,sleep_ortho_zerobuf_contrastive,sleep_prompted_upper,sleep_zerobuf_contrastive,v1_hard_c1",
+      "n_total": 900,
+      "sleep_every": 300
+    }
+  ]
+}

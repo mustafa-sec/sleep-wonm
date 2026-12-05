@@ -1,0 +1,446 @@
+{
+  "version": "gemma4_ortho_analysis_v1",
+  "source": "results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_chat_ortho.json",
+  "model": "google/gemma-4-26B-A4B-it",
+  "n_total": 500,
+  "sleep_every": 125,
+  "seed": 42,
+  "primary_ortho_arm": "v2_sleep_moe_kl",
+  "ortho_calibration": {
+    "n_groups": 120,
+    "n_targets": 205,
+    "mean_k_bg": 128.0,
+    "mean_bg_capture_frac": 0.9117,
+    "basis_master_fp32_bytes": 577228800,
+    "master_fp32_mb": 577.23,
+    "runtime_est_mb": 96.24,
+    "calib_sec": 91.65
+  },
+  "ortho_snapshot": {
+    "n_checkpoints": 4,
+    "final_n_seen": 500,
+    "new_f1": 58.76,
+    "new_em": 56.8,
+    "early_f1": 39.3,
+    "late_f1": 76.67,
+    "cohorts": {
+      "C1": 44.03,
+      "C2": 56.79,
+      "C3": 54.05,
+      "C4": 80.19,
+      "early_c1_c2_mean": 50.41,
+      "min_cohort": 44.03
+    },
+    "known_f1": 93.76,
+    "known_forget_pct": 5.99,
+    "mmlu_acc": 84.21,
+    "wt_ppl": 1617.439,
+    "wt_kl": 0.13425,
+    "cycle_fill_pct": 34.8,
+    "ever_fill_pct": 61.9,
+    "peak_vram_gb": 59.1,
+    "elapsed_sec": 3054.5
+  },
+  "in_sketch_rms_telemetry": {
+    "n_sleep_events": 3,
+    "projection_ratio_units": "squared response / isotropic expected squared response",
+    "v_bg_in_sketch_rms": {
+      "n": 3,
+      "max": 2e-06,
+      "mean": 1e-06,
+      "min": 0.0,
+      "per_sleep": [
+        2e-06,
+        0.0,
+        0.0
+      ]
+    },
+    "v_mem_in_sketch_rms": {
+      "n": 3,
+      "max": 4e-06,
+      "mean": 2e-06,
+      "min": 0.0,
+      "per_sleep": [
+        0.0,
+        3e-06,
+        4e-06
+      ]
+    },
+    "stored_v_bg_proj_ratio": {
+      "n": 3,
+      "max": 0.074291,
+      "mean": 0.070786,
+      "min": 0.067168,
+      "per_sleep": [
+        0.070898,
+        0.074291,
+        0.067168
+      ]
+    },
+    "stored_v_mem_proj_ratio": {
+      "n": 3,
+      "max": 0.254892,
+      "mean": 0.162866,
+      "min": 0.0,
+      "per_sleep": [
+        0.0,
+        0.254892,
+        0.233706
+      ]
+    },
+    "bg_out_of_span_leakage": {
+      "n": 0,
+      "max": null,
+      "mean": null,
+      "min": null,
+      "per_sleep": []
+    },
+    "kl_anchor_last": {
+      "n": 3,
+      "max": 0.05987,
+      "mean": 0.039203,
+      "min": 0.0276,
+      "per_sleep": [
+        0.05987,
+        0.03014,
+        0.0276
+      ]
+    }
+  },
+  "domain_scoped_kl_comparison": {
+    "cross_domain_kl_directly_comparable": false,
+    "scope_note": "Chat-anchored validation KL and raw WikiText validation KL (base PPL ~30,078.0) are measured on different formatting distributions and are compared strictly within each validation domain. Within the chat domain, unedited base chat PPL also differed between the projected and earlier unprojected archives (2031.659 vs 1141.653), and the projected run documents 64 teacher KL bins plus an other-bin during training with full-vocabulary KL at evaluation whereas the earlier chat archive omitted the training bin policy.",
+    "chat_validation_domain": {
+      "base_ppl": 2031.659,
+      "chat_ortho_base_ppl": 2031.659,
+      "chat_ortho_kl": 0.13425,
+      "chat_ortho_ppl": 1617.439,
+      "chat_ortho_ols_kl": {
+        "n": 4,
+        "slope_per_fact": 2.825600000000004e-05,
+        "slope_per_125_facts": 0.003532,
+        "intercept": 0.115815,
+        "r2": 0.40268
+      },
+      "chat_unprojected_base_ppl": 1141.653,
+      "chat_unprojected_kl": 0.18851,
+      "chat_unprojected_ppl": 638.591,
+      "chat_unprojected_ols_kl": {
+        "n": 4,
+        "slope_per_fact": 0.00030301600000000003,
+        "slope_per_125_facts": 0.037877,
+        "intercept": 0.06435,
+        "r2": 0.681901
+      },
+      "kl_ratio_unprojected_over_ortho": 1.4042,
+      "ols_kl_slope_ratio_unprojected_over_ortho": 10.724,
+      "kl_reduction_absolute": 0.05426
+    },
+    "raw_wikitext_domain": {
+      "base_ppl": 30077.969,
+      "raw_wt_sleep_kl": 0.85269,
+      "raw_wt_sleep_ppl": 20810.234,
+      "raw_wt_hard_c1_kl": 0.45039,
+      "raw_wt_hard_c1_ppl": 28373.23
+    }
+  },
+  "vram_and_tradeoff_audit": {
+    "chat_ortho_peak_vram_gb": 59.1,
+    "chat_ortho_pre_sleep1_peak_vram_gb": 58.83,
+    "chat_ortho_elapsed_sec": 3054.5,
+    "experts_impl": "grouped_mm",
+    "chat_unprojected_peak_vram_gb": 73.15,
+    "chat_unprojected_pre_sleep1_peak_vram_gb": 73.15,
+    "chat_unprojected_elapsed_sec": 2542.2,
+    "peak_vram_delta_gb": -14.05,
+    "vram_attribution_note": "Peak allocated GPU memory already differed prior to Sleep #1 (58.83 vs 73.15 GB), so the 59.10 GB endpoint footprint is attributed to the blockwise grouped_mm + ortho-sleep runner rather than claiming --ortho-sleep alone saved 14.05 GB.",
+    "plasticity_stability_tradeoff": {
+      "known_f1_gain_pp": 5.4,
+      "mmlu_gain_pp": 1.75,
+      "within_domain_kl_ratio": 1.4042,
+      "new_f1_tradeoff_pp": -16.78,
+      "c1_tradeoff_pp": -8.14
+    }
+  },
+  "comparisons": {
+    "vs_chat_kl_unprojected": {
+      "comparator_source": "results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_chat_kl.json",
+      "comparator_snapshot": {
+        "n_checkpoints": 4,
+        "final_n_seen": 500,
+        "new_f1": 75.54,
+        "new_em": 74.0,
+        "early_f1": 45.81,
+        "late_f1": 81.17,
+        "cohorts": {
+          "C1": 52.17,
+          "C2": 82.72,
+          "C3": 84.29,
+          "C4": 82.99,
+          "early_c1_c2_mean": 67.44,
+          "min_cohort": 52.17
+        },
+        "known_f1": 88.36,
+        "known_forget_pct": 11.4,
+        "mmlu_acc": 82.46,
+        "wt_ppl": 638.591,
+        "wt_kl": 0.18851,
+        "cycle_fill_pct": 34.8,
+        "ever_fill_pct": 61.95,
+        "peak_vram_gb": 73.15,
+        "elapsed_sec": 2542.2
+      },
+      "deltas_ortho_minus_comparator": {
+        "new_f1_delta_pp": -16.78,
+        "new_em_delta_pp": -17.2,
+        "early_f1_delta_pp": -6.51,
+        "late_f1_delta_pp": -4.5,
+        "cohort_deltas_pp": {
+          "C1": -8.14,
+          "C2": -25.93,
+          "C3": -30.24,
+          "C4": -2.8,
+          "early_c1_c2_mean": -17.03,
+          "min_cohort": -8.14
+        },
+        "known_f1_delta_pp": 5.4,
+        "known_forget_reduction_pp": 5.41,
+        "mmlu_acc_delta_pp": 1.75
+      },
+      "shared_qa_mcnemar": {
+        "paired_identifiability": "marginal_bounds_only",
+        "n_shared_qa": 500,
+        "k_treatment": 284,
+        "k_control": 370,
+        "pct_treatment": 56.8,
+        "pct_control": 74.0,
+        "delta_pp": -17.2,
+        "frechet_hoeffding_discordant_bounds": {
+          "b10_range": [
+            0,
+            130
+          ],
+          "c01_range": [
+            86,
+            216
+          ],
+          "mcnemar_p_two_sided_range": [
+            2.5849394142282115e-26,
+            4.3901453729179385e-06
+          ]
+        },
+        "mcnemar_exact": null,
+        "fisher_exact_reference": {
+          "table": [
+            [
+              284,
+              216
+            ],
+            [
+              370,
+              130
+            ]
+          ],
+          "rate_row1_pct": 56.8,
+          "rate_row2_pct": 74.0,
+          "p_two_sided": 1.4141941162542333e-08
+        },
+        "wilson_95ci_treatment_pct": [
+          52.42,
+          61.07
+        ],
+        "wilson_95ci_control_pct": [
+          69.98,
+          77.65
+        ]
+      },
+      "within_domain_kl_ratio": 1.4042
+    },
+    "vs_raw_wt_sleep": {
+      "comparator_source": "results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_stress.json",
+      "comparator_snapshot": {
+        "n_checkpoints": 4,
+        "final_n_seen": 500,
+        "new_f1": 53.82,
+        "new_em": 52.2,
+        "early_f1": 27.47,
+        "late_f1": 78.67,
+        "cohorts": {
+          "C1": 32.69,
+          "C2": 57.32,
+          "C3": 44.27,
+          "C4": 80.99,
+          "early_c1_c2_mean": 45.0,
+          "min_cohort": 32.69
+        },
+        "known_f1": 94.42,
+        "known_forget_pct": 5.32,
+        "mmlu_acc": 84.56,
+        "wt_ppl": 20810.234,
+        "wt_kl": 0.85269,
+        "cycle_fill_pct": 34.8,
+        "ever_fill_pct": 62.07,
+        "peak_vram_gb": 73.15,
+        "elapsed_sec": 2548.7
+      },
+      "deltas_ortho_minus_comparator": {
+        "new_f1_delta_pp": 4.94,
+        "new_em_delta_pp": 4.6,
+        "early_f1_delta_pp": 11.83,
+        "late_f1_delta_pp": -2.0,
+        "cohort_deltas_pp": {
+          "C1": 11.34,
+          "C2": -0.53,
+          "C3": 9.78,
+          "C4": -0.8,
+          "early_c1_c2_mean": 5.41,
+          "min_cohort": 11.34
+        },
+        "known_f1_delta_pp": -0.66,
+        "known_forget_reduction_pp": -0.67,
+        "mmlu_acc_delta_pp": -0.35
+      },
+      "shared_qa_mcnemar": {
+        "paired_identifiability": "marginal_bounds_only",
+        "n_shared_qa": 500,
+        "k_treatment": 284,
+        "k_control": 261,
+        "pct_treatment": 56.8,
+        "pct_control": 52.2,
+        "delta_pp": 4.6,
+        "frechet_hoeffding_discordant_bounds": {
+          "b10_range": [
+            23,
+            239
+          ],
+          "c01_range": [
+            0,
+            216
+          ],
+          "mcnemar_p_two_sided_range": [
+            2.384185791015625e-07,
+            0.3023591775629118
+          ]
+        },
+        "mcnemar_exact": null,
+        "fisher_exact_reference": {
+          "table": [
+            [
+              284,
+              216
+            ],
+            [
+              261,
+              239
+            ]
+          ],
+          "rate_row1_pct": 56.8,
+          "rate_row2_pct": 52.2,
+          "p_two_sided": 0.16235780535243155
+        },
+        "wilson_95ci_treatment_pct": [
+          52.42,
+          61.07
+        ],
+        "wilson_95ci_control_pct": [
+          47.82,
+          56.54
+        ]
+      },
+      "kl_directly_comparable": false
+    },
+    "vs_raw_wt_hard_c1": {
+      "comparator_source": "results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_stress.json",
+      "comparator_snapshot": {
+        "n_checkpoints": 4,
+        "final_n_seen": 500,
+        "new_f1": 39.08,
+        "new_em": 37.6,
+        "early_f1": 75.7,
+        "late_f1": 5.69,
+        "cohorts": {
+          "C1": 77.09,
+          "C2": 59.02,
+          "C3": 14.64,
+          "C4": 5.55,
+          "early_c1_c2_mean": 68.06,
+          "min_cohort": 5.55
+        },
+        "known_f1": 98.47,
+        "known_forget_pct": 1.26,
+        "mmlu_acc": 84.56,
+        "wt_ppl": 28373.23,
+        "wt_kl": 0.45039,
+        "cycle_fill_pct": 87.13,
+        "ever_fill_pct": 87.13,
+        "peak_vram_gb": 73.15,
+        "elapsed_sec": 1564.9
+      },
+      "deltas_ortho_minus_comparator": {
+        "new_f1_delta_pp": 19.68,
+        "new_em_delta_pp": 19.2,
+        "early_f1_delta_pp": -36.4,
+        "late_f1_delta_pp": 70.98,
+        "cohort_deltas_pp": {
+          "C1": -33.06,
+          "C2": -2.23,
+          "C3": 39.41,
+          "C4": 74.64,
+          "early_c1_c2_mean": -17.65,
+          "min_cohort": 38.48
+        },
+        "known_f1_delta_pp": -4.71,
+        "known_forget_reduction_pp": -4.73,
+        "mmlu_acc_delta_pp": -0.35
+      },
+      "shared_qa_mcnemar": {
+        "paired_identifiability": "marginal_bounds_only",
+        "n_shared_qa": 500,
+        "k_treatment": 284,
+        "k_control": 188,
+        "pct_treatment": 56.8,
+        "pct_control": 37.6,
+        "delta_pp": 19.2,
+        "frechet_hoeffding_discordant_bounds": {
+          "b10_range": [
+            96,
+            284
+          ],
+          "c01_range": [
+            0,
+            188
+          ],
+          "mcnemar_p_two_sided_range": [
+            2.524354896707238e-29,
+            1.1496280388654656e-05
+          ]
+        },
+        "mcnemar_exact": null,
+        "fisher_exact_reference": {
+          "table": [
+            [
+              284,
+              216
+            ],
+            [
+              188,
+              312
+            ]
+          ],
+          "rate_row1_pct": 56.8,
+          "rate_row2_pct": 37.6,
+          "p_two_sided": 1.5808565012749684e-09
+        },
+        "wilson_95ci_treatment_pct": [
+          52.42,
+          61.07
+        ],
+        "wilson_95ci_control_pct": [
+          33.46,
+          41.93
+        ]
+      },
+      "kl_directly_comparable": false
+    }
+  }
+}

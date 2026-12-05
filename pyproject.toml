@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wonm-v2"
+version = "2.0.0"
+description = "Sleep-Consolidated Write-Once Neural Memory (WONM v2): Orthogonal Null-Space Consolidation, Zero-Buffer Contrastive Dreaming, Blind Multi-Schema REM Chaining, and Schema-Driven Code Consolidation"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Mustafa Ahmed" },
+]
+requires-python = ">=3.10"
+keywords = [
+    "continual-learning",
+    "model-editing",
+    "wake-sleep",
+    "orthogonal-projection",
+    "zero-buffer-replay",
+    "associative-reasoning",
+    "llm-memory",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.1.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+hf = [
+    "transformers>=4.44.0",
+    "datasets>=2.20.0",
+    "accelerate>=0.34.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "matplotlib>=3.8.0",
+]
+
+[tool.setuptools]
+py-modules = [
+    "wonm_unified_v2",
+    "quickstart_demo",
+    "fast_wonm_kernel",
+    "wonm_sleep_v2",
+    "ortho_sleep_wonm",
+    "zerobuf_sleep_wonm",
+    "zerobuf_factorial_ablation",
+    "rem_sleep_2hop",
+    "rem_sleep_3hop",
+    "rem_sleep_natural_multihop",
+    "cross_epoch_donor_rem",
+    "prepare_mquake_blocks",
+    "mquake_real_rem",
+    "baselines_cl_head2head",
+    "wonm_repo_bench_v2",
+    "wonm_repo_sleep_v3_2",
+    "wonm_repo_sleep_v4",
+    "wonm_sleep_moe_v2",
+    "analyze_baselines_cl",
+    "analyze_n10k_horizon",
+    "analyze_gemma4_ortho",
+    "analyze_theorem5_depth3",
+    "analyze_natural_5schema",
+    "analyze_sensitivity_roc",
+    "analyze_wave6",
+    "plot_architecture_figure",
+    "plot_wave6_figures",
+    "statistical_significance",
+    "build_artifact_manifest",
+    "build_project_page",
+    "check_neurips_checklist",
+    "verify_submission_bundle",
+    "export_camera_ready",
+]
+
+[project.scripts]
+wonm-quickstart = "quickstart_demo:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

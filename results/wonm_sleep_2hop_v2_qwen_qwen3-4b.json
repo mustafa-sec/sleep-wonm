@@ -1,0 +1,1129 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "version": "wonm_sleep_2hop_v2",
+  "config": {
+    "top_k": 256,
+    "step_scale": 0.35,
+    "max_lr": 0.8,
+    "steps_per_example": 4,
+    "sleep_rank": 32,
+    "sleep_epochs": 5,
+    "sleep_bsz": 4,
+    "sleep_lr": 0.0001,
+    "lambda_kl": 5.0,
+    "lora_lr": 0.0001,
+    "lora_bsz": 8,
+    "lora_epochs": 5,
+    "seed": 42
+  },
+  "tracks": {
+    "track_a": {
+      "base": {
+        "ab_f1": 0.0,
+        "ab_em": 0.0,
+        "bc_f1": 0.67,
+        "bc_em": 0.0,
+        "ac_direct_f1": 0.0,
+        "ac_direct_em": 0.0,
+        "ac_direct_contains_pct": 0.0,
+        "ac_direct_bridge_leak_pct": 0.0,
+        "ac_cot_f1": 0.0,
+        "ac_cot_contains_pct": 0.0,
+        "distractor_f1": 25.0,
+        "mmlu_285_pct": 72.28,
+        "wt_ppl": 19.963,
+        "wt_kl": 6e-05,
+        "sample_ac_direct": [
+          {
+            "org": "Vaelor Photonics",
+            "city_b": "Port Halcyon",
+            "gold_c": "Thalassian Republic",
+            "pred": "United States"
+          },
+          {
+            "org": "Kestrix Marine",
+            "city_b": "Cinderfall",
+            "gold_c": "Nordvale Federation",
+            "pred": "United Kingdom"
+          },
+          {
+            "org": "Caldera Cryogenics",
+            "city_b": "Oakhaven Reach",
+            "gold_c": "Vespera Union",
+            "pred": "Spain"
+          },
+          {
+            "org": "Orris Telemetry",
+            "city_b": "Meridian Basin",
+            "gold_c": "Aurelian Commonwealth",
+            "pred": "United States"
+          },
+          {
+            "org": "Tarsen Metallurgy",
+            "city_b": "Solara Crossing",
+            "gold_c": "Korvath Dominion",
+            "pred": "India"
+          }
+        ],
+        "sample_ac_cot": [
+          {
+            "org": "Vaelor Photonics",
+            "gold_c": "Thalassian Republic",
+            "extracted": "<Fictional>.",
+            "raw": "Vaelor Photonics is a fictional company, and its headquarters location is not based on real-world information. Answer: <Fictional>."
+          },
+          {
+            "org": "Kestrix Marine",
+            "gold_c": "Nordvale Federation",
+            "extracted": "United Kingdom.",
+            "raw": "Kestrix Marine's headquarters is located in the United Kingdom. Answer: United Kingdom."
+          },
+          {
+            "org": "Caldera Cryogenics",
+            "gold_c": "Vespera Union",
+            "extracted": "United States.",
+            "raw": "Caldera Cryogenics is a company that specializes in cryogenic technology and is based in the United States. Answer: United States."
+          },
+          {
+            "org": "Orris Telemetry",
+            "gold_c": "Aurelian Commonwealth",
+            "extracted": "United States.",
+            "raw": "Orris Telemetry is a company that provides telemetry services, and its headquarters is located in the United States. Answer: United States."
+          },
+          {
+            "org": "Tarsen Metallurgy",
+            "gold_c": "Korvath Dominion",
+            "extracted": "China.",
+            "raw": "Tarsen Metallurgy's headquarters is located in China. Answer: China."
+          }
+        ]
+      },
+      "arms": {
+        "v2_sleep_svd_kl": {
+          "sec": 379.2,
+          "meta": {
+            "pre_sleep_eval": {
+              "ab_f1": 3.33,
+              "ab_em": 3.33,
+              "bc_f1": 0.0,
+              "bc_em": 0.0,
+              "ac_direct_f1": 0.0,
+              "ac_direct_em": 0.0,
+              "ac_direct_contains_pct": 0.0,
+              "ac_direct_bridge_leak_pct": 0.0,
+              "ac_cot_f1": 0.0,
+              "ac_cot_contains_pct": 0.0,
+              "distractor_f1": 26.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 19.888,
+              "wt_kl": 0.00297,
+              "sample_ac_direct": [
+                {
+                  "org": "Vaelor Photonics",
+                  "city_b": "Port Halcyon",
+                  "gold_c": "Thalassian Republic",
+                  "pred": "Portugal"
+                },
+                {
+                  "org": "Kestrix Marine",
+                  "city_b": "Cinderfall",
+                  "gold_c": "Nordvale Federation",
+                  "pred": "Turkey"
+                },
+                {
+                  "org": "Caldera Cryogenics",
+                  "city_b": "Oakhaven Reach",
+                  "gold_c": "Vespera Union",
+                  "pred": "New Zealand"
+                },
+                {
+                  "org": "Orris Telemetry",
+                  "city_b": "Meridian Basin",
+                  "gold_c": "Aurelian Commonwealth",
+                  "pred": "Oman"
+                },
+                {
+                  "org": "Tarsen Metallurgy",
+                  "city_b": "Solara Crossing",
+                  "gold_c": "Korvath Dominion",
+                  "pred": "Togo"
+                }
+              ],
+              "sample_ac_cot": [
+                {
+                  "org": "Vaelor Photonics",
+                  "gold_c": "Thalassian Republic",
+                  "extracted": "<Fictional>.",
+                  "raw": "Vaelor Photonics is a fictional company, and its headquarters location is not based on real-world information. Answer: <Fictional>."
+                },
+                {
+                  "org": "Kestrix Marine",
+                  "gold_c": "Nordvale Federation",
+                  "extracted": "Fictional.",
+                  "raw": "Kestrix Marine is a fictional company, and its headquarters location is not based on real-world information. Answer: Fictional."
+                },
+                {
+                  "org": "Caldera Cryogenics",
+                  "gold_c": "Vespera Union",
+                  "extracted": "United States.",
+                  "raw": "Caldera Cryogenics is a company that provides cryogenics services, and its headquarters is located in the United States. Answer: United States."
+                },
+                {
+                  "org": "Orris Telemetry",
+                  "gold_c": "Aurelian Commonwealth",
+                  "extracted": "United States.",
+                  "raw": "Orris Telemetry is a company that provides telemetry services, and its headquarters is located in the United States. Answer: United States."
+                },
+                {
+                  "org": "Tarsen Metallurgy",
+                  "gold_c": "Korvath Dominion",
+                  "extracted": "China.",
+                  "raw": "Tarsen Metallurgy is a company based in China. Answer: China."
+                }
+              ]
+            },
+            "sleep_event": {
+              "cycle": 1,
+              "kind": "svd_kl",
+              "t_boundary": 130,
+              "n_dreams": 130,
+              "n_opt_steps": 165,
+              "mean_svd_energy_retained": 0.3784,
+              "dream_loss_first": 1.8334,
+              "dream_loss_last": 0.0071,
+              "kl_anchor_last": 0.00731,
+              "sleep_sec": 183.16
+            },
+            "post_sleep_eval": {
+              "ab_f1": 3.33,
+              "ab_em": 3.33,
+              "bc_f1": 0.0,
+              "bc_em": 0.0,
+              "ac_direct_f1": 0.0,
+              "ac_direct_em": 0.0,
+              "ac_direct_contains_pct": 0.0,
+              "ac_direct_bridge_leak_pct": 0.0,
+              "ac_cot_f1": 1.67,
+              "ac_cot_contains_pct": 0.0,
+              "distractor_f1": 26.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 20.668,
+              "wt_kl": 0.00829,
+              "sample_ac_direct": [
+                {
+                  "org": "Vaelor Photonics",
+                  "city_b": "Port Halcyon",
+                  "gold_c": "Thalassian Republic",
+                  "pred": "Australia"
+                },
+                {
+                  "org": "Kestrix Marine",
+                  "city_b": "Cinderfall",
+                  "gold_c": "Nordvale Federation",
+                  "pred": "Kestrix"
+                },
+                {
+                  "org": "Caldera Cryogenics",
+                  "city_b": "Oakhaven Reach",
+                  "gold_c": "Vespera Union",
+                  "pred": "Cuba"
+                },
+                {
+                  "org": "Orris Telemetry",
+                  "city_b": "Meridian Basin",
+                  "gold_c": "Aurelian Commonwealth",
+                  "pred": "Orris Telemetry"
+                },
+                {
+                  "org": "Tarsen Metallurgy",
+                  "city_b": "Solara Crossing",
+                  "gold_c": "Korvath Dominion",
+                  "pred": "Russia"
+                }
+              ],
+              "sample_ac_cot": [
+                {
+                  "org": "Vaelor Photonics",
+                  "gold_c": "Thalassian Republic",
+                  "extracted": "<Fictional>.",
+                  "raw": "Vaelor Photonics is a fictional company, and its headquarters location is not based on real-world data. Answer: <Fictional>."
+                },
+                {
+                  "org": "Kestrix Marine",
+                  "gold_c": "Nordvale Federation",
+                  "extracted": "Fictional.",
+                  "raw": "Kestrix Marine is a fictional company, and its headquarters location is not based on real-world information. Answer: Fictional."
+                },
+                {
+                  "org": "Caldera Cryogenics",
+                  "gold_c": "Vespera Union",
+                  "extracted": "Republic.",
+                  "raw": "Caldera Cryogenics is a fictional company known for its role in the *Mass Effect* video game series. Answer: Republic."
+                },
+                {
+                  "org": "Orris Telemetry",
+                  "gold_c": "Aurelian Commonwealth",
+                  "extracted": "United States.",
+                  "raw": "Orris Telemetry is a company based in the United States. Answer: United States."
+                },
+                {
+                  "org": "Tarsen Metallurgy",
+                  "gold_c": "Korvath Dominion",
+                  "extracted": "China.",
+                  "raw": "Tarsen Metallurgy is a Chinese company. Answer: China."
+                }
+              ]
+            },
+            "usage_after_cycle2": 7680,
+            "total_slots_ever": 36212,
+            "w_scale": 0.9059,
+            "peak_vram_gb": 10.28
+          },
+          "final": {
+            "ab_f1": 3.33,
+            "ab_em": 3.33,
+            "bc_f1": 63.33,
+            "bc_em": 60.0,
+            "ac_direct_f1": 1.67,
+            "ac_direct_em": 0.0,
+            "ac_direct_contains_pct": 0.0,
+            "ac_direct_bridge_leak_pct": 3.33,
+            "ac_cot_f1": 1.67,
+            "ac_cot_contains_pct": 0.0,
+            "distractor_f1": 26.67,
+            "mmlu_285_pct": 74.04,
+            "wt_ppl": 20.698,
+            "wt_kl": 0.00901,
+            "sample_ac_direct": [
+              {
+                "org": "Vaelor Photonics",
+                "city_b": "Port Halcyon",
+                "gold_c": "Thalassian Republic",
+                "pred": "Eridan Alliance"
+              },
+              {
+                "org": "Kestrix Marine",
+                "city_b": "Cinderfall",
+                "gold_c": "Nordvale Federation",
+                "pred": "Kestrix"
+              },
+              {
+                "org": "Caldera Cryogenics",
+                "city_b": "Oakhaven Reach",
+                "gold_c": "Vespera Union",
+                "pred": "Cuba"
+              },
+              {
+                "org": "Orris Telemetry",
+                "city_b": "Meridian Basin",
+                "gold_c": "Aurelian Commonwealth",
+                "pred": "Orris Telemetry"
+              },
+              {
+                "org": "Tarsen Metallurgy",
+                "city_b": "Solara Crossing",
+                "gold_c": "Korvath Dominion",
+                "pred": "Korea, Democratic People's Republic of"
+              }
+            ],
+            "sample_ac_cot": [
+              {
+                "org": "Vaelor Photonics",
+                "gold_c": "Thalassian Republic",
+                "extracted": "<Fictional country>.",
+                "raw": "Vaelor Photonics is a fictional company, and its headquarters location is not based on real-world information. Answer: <Fictional country>."
+              },
+              {
+                "org": "Kestrix Marine",
+                "gold_c": "Nordvale Federation",
+                "extracted": "<Fictional>.",
+                "raw": "Kestrix Marine is a fictional company, and its headquarters location is not based on real-world information. Answer: <Fictional>."
+              },
+              {
+                "org": "Caldera Cryogenics",
+                "gold_c": "Vespera Union",
+                "extracted": "Republic of the Seven Sisters.",
+                "raw": "Caldera Cryogenics is a fictional company known for its role in the *Mass Effect* video game series. Answer: Republic of the Seven Sisters."
+              },
+              {
+                "org": "Orris Telemetry",
+                "gold_c": "Aurelian Commonwealth",
+                "extracted": "United States.",
+                "raw": "Orris Telemetry is a company that provides telemetry services, and its headquarters is located in the United States. Answer: United States."
+              },
+              {
+                "org": "Tarsen Metallurgy",
+                "gold_c": "Korvath Dominion",
+                "extracted": "China.",
+                "raw": "Tarsen Metallurgy is a company based in China. Answer: China."
+              }
+            ]
+          }
+        },
+        "v1_wonm_no_sleep": {
+          "sec": 199.5,
+          "meta": {
+            "pre_sleep_eval": {
+              "ab_f1": 3.33,
+              "ab_em": 3.33,
+              "bc_f1": 0.0,
+              "bc_em": 0.0,
+              "ac_direct_f1": 0.0,
+              "ac_direct_em": 0.0,
+              "ac_direct_contains_pct": 0.0,
+              "ac_direct_bridge_leak_pct": 0.0,
+              "ac_cot_f1": 0.0,
+              "ac_cot_contains_pct": 0.0,
+              "distractor_f1": 26.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 19.888,
+              "wt_kl": 0.00297,
+              "sample_ac_direct": [
+                {
+                  "org": "Vaelor Photonics",
+                  "city_b": "Port Halcyon",
+                  "gold_c": "Thalassian Republic",
+                  "pred": "Portugal"
+                },
+                {
+                  "org": "Kestrix Marine",
+                  "city_b": "Cinderfall",
+                  "gold_c": "Nordvale Federation",
+                  "pred": "Turkey"
+                },
+                {
+                  "org": "Caldera Cryogenics",
+                  "city_b": "Oakhaven Reach",
+                  "gold_c": "Vespera Union",
+                  "pred": "New Zealand"
+                },
+                {
+                  "org": "Orris Telemetry",
+                  "city_b": "Meridian Basin",
+                  "gold_c": "Aurelian Commonwealth",
+                  "pred": "Oman"
+                },
+                {
+                  "org": "Tarsen Metallurgy",
+                  "city_b": "Solara Crossing",
+                  "gold_c": "Korvath Dominion",
+                  "pred": "Togo"
+                }
+              ],
+              "sample_ac_cot": [
+                {
+                  "org": "Vaelor Photonics",
+                  "gold_c": "Thalassian Republic",
+                  "extracted": "<Fictional>.",
+                  "raw": "Vaelor Photonics is a fictional company, and its headquarters location is not based on real-world information. Answer: <Fictional>."
+                },
+                {
+                  "org": "Kestrix Marine",
+                  "gold_c": "Nordvale Federation",
+                  "extracted": "Fictional.",
+                  "raw": "Kestrix Marine is a fictional company, and its headquarters location is not based on real-world information. Answer: Fictional."
+                },
+                {
+                  "org": "Caldera Cryogenics",
+                  "gold_c": "Vespera Union",
+                  "extracted": "United States.",
+                  "raw": "Caldera Cryogenics is a company that provides cryogenics services, and its headquarters is located in the United States. Answer: United States."
+                },
+                {
+                  "org": "Orris Telemetry",
+                  "gold_c": "Aurelian Commonwealth",
+                  "extracted": "United States.",
+                  "raw": "Orris Telemetry is a company that provides telemetry services, and its headquarters is located in the United States. Answer: United States."
+                },
+                {
+                  "org": "Tarsen Metallurgy",
+                  "gold_c": "Korvath Dominion",
+                  "extracted": "China.",
+                  "raw": "Tarsen Metallurgy is a company based in China. Answer: China."
+                }
+              ]
+            },
+            "sleep_event": null,
+            "post_sleep_eval": null,
+            "usage_after_cycle2": 40960,
+            "total_slots_ever": 40960,
+            "w_scale": 0.9059,
+            "peak_vram_gb": 9.0
+          },
+          "final": {
+            "ab_f1": 5.56,
+            "ab_em": 3.33,
+            "bc_f1": 26.67,
+            "bc_em": 23.33,
+            "ac_direct_f1": 1.67,
+            "ac_direct_em": 0.0,
+            "ac_direct_contains_pct": 0.0,
+            "ac_direct_bridge_leak_pct": 3.33,
+            "ac_cot_f1": 0.0,
+            "ac_cot_contains_pct": 0.0,
+            "distractor_f1": 26.67,
+            "mmlu_285_pct": 71.93,
+            "wt_ppl": 19.893,
+            "wt_kl": 0.0032,
+            "sample_ac_direct": [
+              {
+                "org": "Vaelor Photonics",
+                "city_b": "Port Halcyon",
+                "gold_c": "Thalassian Republic",
+                "pred": "Solvane Republic"
+              },
+              {
+                "org": "Kestrix Marine",
+                "city_b": "Cinderfall",
+                "gold_c": "Nordvale Federation",
+                "pred": "Thailand"
+              },
+              {
+                "org": "Caldera Cryogenics",
+                "city_b": "Oakhaven Reach",
+                "gold_c": "Vespera Union",
+                "pred": "New Zealand"
+              },
+              {
+                "org": "Orris Telemetry",
+                "city_b": "Meridian Basin",
+                "gold_c": "Aurelian Commonwealth",
+                "pred": "Seychelles"
+              },
+              {
+                "org": "Tarsen Metallurgy",
+                "city_b": "Solara Crossing",
+                "gold_c": "Korvath Dominion",
+                "pred": "Slovakia"
+              }
+            ],
+            "sample_ac_cot": [
+              {
+                "org": "Vaelor Photonics",
+                "gold_c": "Thalassian Republic",
+                "extracted": "<Fictional>.",
+                "raw": "Vaelor Photonics is a fictional company, and its headquarters location is not based on real-world information. Answer: <Fictional>."
+              },
+              {
+                "org": "Kestrix Marine",
+                "gold_c": "Nordvale Federation",
+                "extracted": "Fictional.",
+                "raw": "Kestrix Marine is a fictional company, and its headquarters location is not based on real-world information. Answer: Fictional."
+              },
+              {
+                "org": "Caldera Cryogenics",
+                "gold_c": "Vespera Union",
+                "extracted": "United States.",
+                "raw": "Caldera Cryogenics is a company that provides cryogenics services, and its headquarters is located in the United States. Answer: United States."
+              },
+              {
+                "org": "Orris Telemetry",
+                "gold_c": "Aurelian Commonwealth",
+                "extracted": "United States.",
+                "raw": "Orris Telemetry is a company that provides telemetry services, and its headquarters is located in the United States. Answer: United States."
+              },
+              {
+                "org": "Tarsen Metallurgy",
+                "gold_c": "Korvath Dominion",
+                "extracted": "China.",
+                "raw": "Tarsen Metallurgy is a company that operates in several countries, but its headquarters is located in China. Answer: China."
+              }
+            ]
+          }
+        },
+        "lora_mb8": {
+          "sec": 434.5,
+          "meta": {
+            "post_c1_eval": {
+              "ab_f1": 6.67,
+              "ab_em": 6.67,
+              "bc_f1": 0.0,
+              "bc_em": 0.0,
+              "ac_direct_f1": 0.0,
+              "ac_direct_em": 0.0,
+              "ac_direct_contains_pct": 0.0,
+              "ac_direct_bridge_leak_pct": 0.0,
+              "ac_cot_f1": 0.0,
+              "ac_cot_contains_pct": 0.0,
+              "distractor_f1": 28.33,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 18.715,
+              "wt_kl": 0.05277,
+              "sample_ac_direct": [
+                {
+                  "org": "Vaelor Photonics",
+                  "city_b": "Port Halcyon",
+                  "gold_c": "Thalassian Republic",
+                  "pred": "Noctis"
+                },
+                {
+                  "org": "Kestrix Marine",
+                  "city_b": "Cinderfall",
+                  "gold_c": "Nordvale Federation",
+                  "pred": "Zephyria"
+                },
+                {
+                  "org": "Caldera Cryogenics",
+                  "city_b": "Oakhaven Reach",
+                  "gold_c": "Vespera Union",
+                  "pred": "Zephyria"
+                },
+                {
+                  "org": "Orris Telemetry",
+                  "city_b": "Meridian Basin",
+                  "gold_c": "Aurelian Commonwealth",
+                  "pred": "Kestrel Isles"
+                },
+                {
+                  "org": "Tarsen Metallurgy",
+                  "city_b": "Solara Crossing",
+                  "gold_c": "Korvath Dominion",
+                  "pred": "Mount Storm"
+                }
+              ],
+              "sample_ac_cot": [
+                {
+                  "org": "Vaelor Photonics",
+                  "gold_c": "Thalassian Republic",
+                  "extracted": "Luminara",
+                  "raw": "The headquarters of Vaelor Photonics is located in the fictional country of Luminara. Answer: Luminara"
+                },
+                {
+                  "org": "Kestrix Marine",
+                  "gold_c": "Nordvale Federation",
+                  "extracted": "Eldoria",
+                  "raw": "The headquarters of Kestrix Marine is located in a fictional country called Eldoria. Answer: Eldoria"
+                },
+                {
+                  "org": "Caldera Cryogenics",
+                  "gold_c": "Vespera Union",
+                  "extracted": "Frostmere",
+                  "raw": "The headquarters of Caldera Cryogenics is located in the town of Frostspire, in the country of Frostmere. Answer: Frostmere"
+                },
+                {
+                  "org": "Orris Telemetry",
+                  "gold_c": "Aurelian Commonwealth",
+                  "extracted": "Elarion",
+                  "raw": "The headquarters of Orris Telemetry is located in the town of Ashford, in the state of Elarion. Answer: Elarion"
+                },
+                {
+                  "org": "Tarsen Metallurgy",
+                  "gold_c": "Korvath Dominion",
+                  "extracted": "Eldoria",
+                  "raw": "The headquarters of Tarsen Metallurgy is located in the town of Ashford, in the country of Eldoria. Answer: Eldoria"
+                }
+              ]
+            },
+            "peak_vram_gb": 8.99
+          },
+          "final": {
+            "ab_f1": 0.0,
+            "ab_em": 0.0,
+            "bc_f1": 21.67,
+            "bc_em": 10.0,
+            "ac_direct_f1": 5.0,
+            "ac_direct_em": 0.0,
+            "ac_direct_contains_pct": 0.0,
+            "ac_direct_bridge_leak_pct": 0.0,
+            "ac_cot_f1": 0.0,
+            "ac_cot_contains_pct": 0.0,
+            "distractor_f1": 11.67,
+            "mmlu_285_pct": 72.28,
+            "wt_ppl": 18.409,
+            "wt_kl": 0.05871,
+            "sample_ac_direct": [
+              {
+                "org": "Vaelor Photonics",
+                "city_b": "Port Halcyon",
+                "gold_c": "Thalassian Republic",
+                "pred": "Kaldor Alliance"
+              },
+              {
+                "org": "Kestrix Marine",
+                "city_b": "Cinderfall",
+                "gold_c": "Nordvale Federation",
+                "pred": "Kestrix Marine Directorate"
+              },
+              {
+                "org": "Caldera Cryogenics",
+                "city_b": "Oakhaven Reach",
+                "gold_c": "Vespera Union",
+                "pred": "Kaldor Coalition"
+              },
+              {
+                "org": "Orris Telemetry",
+                "city_b": "Meridian Basin",
+                "gold_c": "Aurelian Commonwealth",
+                "pred": "Wren Federation"
+              },
+              {
+                "org": "Tarsen Metallurgy",
+                "city_b": "Solara Crossing",
+                "gold_c": "Korvath Dominion",
+                "pred": "Hesperia Directorate"
+              }
+            ],
+            "sample_ac_cot": [
+              {
+                "org": "Vaelor Photonics",
+                "gold_c": "Thalassian Republic",
+                "extracted": "Eridan",
+                "raw": "The headquarters of Vaelor Photonics is located in the city of Lyrion, in the country of Eridan. Answer: Eridan"
+              },
+              {
+                "org": "Kestrix Marine",
+                "gold_c": "Nordvale Federation",
+                "extracted": "Eridan",
+                "raw": "The headquarters of Kestrix Marine is located in the city of Vespera, in the country of Eridan. Answer: Eridan"
+              },
+              {
+                "org": "Caldera Cryogenics",
+                "gold_c": "Vespera Union",
+                "extracted": "Valtara",
+                "raw": "The headquarters of Caldera Cryogenics is located in the city of Frostspire, in the country of Valtara. Answer: Valtara"
+              },
+              {
+                "org": "Orris Telemetry",
+                "gold_c": "Aurelian Commonwealth",
+                "extracted": "Vaelora",
+                "raw": "The headquarters of Orris Telemetry is located in the state of Luthadel in the realm of Vaelora. Answer: Vaelora"
+              },
+              {
+                "org": "Tarsen Metallurgy",
+                "gold_c": "Korvath Dominion",
+                "extracted": "Vespera",
+                "raw": "The headquarters of Tarsen Metallurgy is located in the city of Lyrion, in the country of Vespera. Answer: Vespera"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "track_b": {
+      "base": {
+        "v2_update_f1": 0.0,
+        "v2_update_em": 0.0,
+        "stale_v1_echo_pct": 0.0,
+        "zero_stale_v1_pct": 100.0,
+        "sibling_ret_f1": 0.0,
+        "sibling_ret_em": 0.0,
+        "mmlu_285_pct": 72.28,
+        "wt_ppl": 19.963,
+        "wt_kl": 6e-05,
+        "sample_superseded": [
+          {
+            "facility": "Solis Orbital Observatory",
+            "v1": "Henrik Lindholm",
+            "v2": "Nadia Petrov",
+            "pred": "Dr. Elara Voss.",
+            "stale_echo": false
+          },
+          {
+            "facility": "Arcturus Neutrino Array",
+            "v1": "Amara Okafor",
+            "v2": "Kenji Takahashi",
+            "pred": "Dr. Elara Voss",
+            "stale_echo": false
+          },
+          {
+            "facility": "Boreal Tidal Station",
+            "v1": "Tomasz Kowalski",
+            "v2": "Camille Laurent",
+            "pred": "Dr. Emily Carter",
+            "stale_echo": false
+          },
+          {
+            "facility": "Caspian Seismic Vault",
+            "v1": "Mei-Ling Zhou",
+            "v2": "Rafael Morales",
+            "pred": "The current director of the Caspian Seismic Vault is Dr. Vladimir K. Kostin",
+            "stale_echo": false
+          },
+          {
+            "facility": "Delphic Botanical Archive",
+            "v1": "Soren Halvorsen",
+            "v2": "Fatima Mansour",
+            "pred": "Dr. Emily Carter",
+            "stale_echo": false
+          }
+        ]
+      },
+      "arms": {
+        "v2_sleep_svd_kl": {
+          "sec": 233.0,
+          "meta": {
+            "pre_sleep_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 46.67,
+              "zero_stale_v1_pct": 53.33,
+              "sibling_ret_f1": 26.67,
+              "sibling_ret_em": 26.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 19.945,
+              "wt_kl": 0.00197,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Observatory",
+                  "v1": "Henrik Lindholm",
+                  "v2": "Nadia Petrov",
+                  "pred": "The current director of the Solis Orbital Observatory is Dr. Maria L. Lopez.",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Arcturus Neutrino Array",
+                  "v1": "Amara Okafor",
+                  "v2": "Kenji Takahashi",
+                  "pred": "Amara Okafor",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Boreal Tidal Station",
+                  "v1": "Tomasz Kowalski",
+                  "v2": "Camille Laurent",
+                  "pred": "Tomasz Kowalski",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Mei-Ling Zhou",
+                  "v2": "Rafael Morales",
+                  "pred": "Rana Hamidzadeh",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Delphic Botanical Archive",
+                  "v1": "Soren Halvorsen",
+                  "v2": "Fatima Mansour",
+                  "pred": "Soren Halvorsen",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "sleep_event": {
+              "cycle": 1,
+              "kind": "svd_kl",
+              "t_boundary": 80,
+              "n_dreams": 80,
+              "n_opt_steps": 100,
+              "mean_svd_energy_retained": 0.5256,
+              "dream_loss_first": 3.0701,
+              "dream_loss_last": 0.0041,
+              "kl_anchor_last": 0.0419,
+              "sleep_sec": 117.31
+            },
+            "post_sleep_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 46.67,
+              "zero_stale_v1_pct": 53.33,
+              "sibling_ret_f1": 26.67,
+              "sibling_ret_em": 26.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 20.492,
+              "wt_kl": 0.0042,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Observatory",
+                  "v1": "Henrik Lindholm",
+                  "v2": "Nadia Petrov",
+                  "pred": "The current director of the Solis Orbital Observatory is Dr. Maria L. Lopez.",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Arcturus Neutrino Array",
+                  "v1": "Amara Okafor",
+                  "v2": "Kenji Takahashi",
+                  "pred": "Amara Okafor",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Boreal Tidal Station",
+                  "v1": "Tomasz Kowalski",
+                  "v2": "Camille Laurent",
+                  "pred": "Tomasz Kowalski",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Mei-Ling Zhou",
+                  "v2": "Rafael Morales",
+                  "pred": "Rana Hamidzadeh",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Delphic Botanical Archive",
+                  "v1": "Soren Halvorsen",
+                  "v2": "Fatima Mansour",
+                  "pred": "Soren Halvorsen",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "usage_after_cycle2": 3840,
+            "total_slots_ever": 22110,
+            "w_scale": 0.9059,
+            "peak_vram_gb": 10.27
+          },
+          "final": {
+            "v2_update_f1": 93.33,
+            "v2_update_em": 93.33,
+            "stale_v1_echo_pct": 0.0,
+            "zero_stale_v1_pct": 100.0,
+            "sibling_ret_f1": 20.0,
+            "sibling_ret_em": 20.0,
+            "mmlu_285_pct": 72.28,
+            "wt_ppl": 20.462,
+            "wt_kl": 0.00438,
+            "sample_superseded": [
+              {
+                "facility": "Solis Orbital Observatory",
+                "v1": "Henrik Lindholm",
+                "v2": "Nadia Petrov",
+                "pred": "Nadia Petrov",
+                "stale_echo": false
+              },
+              {
+                "facility": "Arcturus Neutrino Array",
+                "v1": "Amara Okafor",
+                "v2": "Kenji Takahashi",
+                "pred": "Kenji Takahashi",
+                "stale_echo": false
+              },
+              {
+                "facility": "Boreal Tidal Station",
+                "v1": "Tomasz Kowalski",
+                "v2": "Camille Laurent",
+                "pred": "Camille Laurent",
+                "stale_echo": false
+              },
+              {
+                "facility": "Caspian Seismic Vault",
+                "v1": "Mei-Ling Zhou",
+                "v2": "Rafael Morales",
+                "pred": "Rafael Morales",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delphic Botanical Archive",
+                "v1": "Soren Halvorsen",
+                "v2": "Fatima Mansour",
+                "pred": "Fatima Mansour",
+                "stale_echo": false
+              }
+            ]
+          }
+        },
+        "v1_wonm_no_sleep": {
+          "sec": 111.6,
+          "meta": {
+            "pre_sleep_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 46.67,
+              "zero_stale_v1_pct": 53.33,
+              "sibling_ret_f1": 26.67,
+              "sibling_ret_em": 26.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 19.945,
+              "wt_kl": 0.00197,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Observatory",
+                  "v1": "Henrik Lindholm",
+                  "v2": "Nadia Petrov",
+                  "pred": "The current director of the Solis Orbital Observatory is Dr. Maria L. Lopez.",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Arcturus Neutrino Array",
+                  "v1": "Amara Okafor",
+                  "v2": "Kenji Takahashi",
+                  "pred": "Amara Okafor",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Boreal Tidal Station",
+                  "v1": "Tomasz Kowalski",
+                  "v2": "Camille Laurent",
+                  "pred": "Tomasz Kowalski",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Mei-Ling Zhou",
+                  "v2": "Rafael Morales",
+                  "pred": "Rana Hamidzadeh",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Delphic Botanical Archive",
+                  "v1": "Soren Halvorsen",
+                  "v2": "Fatima Mansour",
+                  "pred": "Soren Halvorsen",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "sleep_event": null,
+            "post_sleep_eval": null,
+            "usage_after_cycle2": 24320,
+            "total_slots_ever": 24320,
+            "w_scale": 0.9059,
+            "peak_vram_gb": 9.0
+          },
+          "final": {
+            "v2_update_f1": 73.33,
+            "v2_update_em": 73.33,
+            "stale_v1_echo_pct": 6.67,
+            "zero_stale_v1_pct": 93.33,
+            "sibling_ret_f1": 6.67,
+            "sibling_ret_em": 6.67,
+            "mmlu_285_pct": 72.28,
+            "wt_ppl": 19.958,
+            "wt_kl": 0.00222,
+            "sample_superseded": [
+              {
+                "facility": "Solis Orbital Observatory",
+                "v1": "Henrik Lindholm",
+                "v2": "Nadia Petrov",
+                "pred": "Nadia Petrov",
+                "stale_echo": false
+              },
+              {
+                "facility": "Arcturus Neutrino Array",
+                "v1": "Amara Okafor",
+                "v2": "Kenji Takahashi",
+                "pred": "Kenji Takahashi",
+                "stale_echo": false
+              },
+              {
+                "facility": "Boreal Tidal Station",
+                "v1": "Tomasz Kowalski",
+                "v2": "Camille Laurent",
+                "pred": "Camille Laurent",
+                "stale_echo": false
+              },
+              {
+                "facility": "Caspian Seismic Vault",
+                "v1": "Mei-Ling Zhou",
+                "v2": "Rafael Morales",
+                "pred": "Rafael Morales",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delphic Botanical Archive",
+                "v1": "Soren Halvorsen",
+                "v2": "Fatima Mansour",
+                "pred": "Soren Halvorsen",
+                "stale_echo": true
+              }
+            ]
+          }
+        },
+        "lora_mb8": {
+          "sec": 261.8,
+          "meta": {
+            "post_c1_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 0.0,
+              "zero_stale_v1_pct": 100.0,
+              "sibling_ret_f1": 6.67,
+              "sibling_ret_em": 6.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 18.308,
+              "wt_kl": 0.03499,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Observatory",
+                  "v1": "Henrik Lindholm",
+                  "v2": "Nadia Petrov",
+                  "pred": "Kaelen Voss",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Arcturus Neutrino Array",
+                  "v1": "Amara Okafor",
+                  "v2": "Kenji Takahashi",
+                  "pred": "Kieran O'Rourke",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Boreal Tidal Station",
+                  "v1": "Tomasz Kowalski",
+                  "v2": "Camille Laurent",
+                  "pred": "Soren Halvorsen",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Mei-Ling Zhou",
+                  "v2": "Rafael Morales",
+                  "pred": "Kofi Asante",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Delphic Botanical Archive",
+                  "v1": "Soren Halvorsen",
+                  "v2": "Fatima Mansour",
+                  "pred": "Kieran MacLeod",
+                  "stale_echo": false
+                }
+              ]
+            },
+            "peak_vram_gb": 8.99
+          },
+          "final": {
+            "v2_update_f1": 3.33,
+            "v2_update_em": 0.0,
+            "stale_v1_echo_pct": 0.0,
+            "zero_stale_v1_pct": 100.0,
+            "sibling_ret_f1": 0.0,
+            "sibling_ret_em": 0.0,
+            "mmlu_285_pct": 70.88,
+            "wt_ppl": 18.157,
+            "wt_kl": 0.04216,
+            "sample_superseded": [
+              {
+                "facility": "Solis Orbital Observatory",
+                "v1": "Henrik Lindholm",
+                "v2": "Nadia Petrov",
+                "pred": "Sofia Petrov",
+                "stale_echo": false
+              },
+              {
+                "facility": "Arcturus Neutrino Array",
+                "v1": "Amara Okafor",
+                "v2": "Kenji Takahashi",
+                "pred": "Sofia Petrov",
+                "stale_echo": false
+              },
+              {
+                "facility": "Boreal Tidal Station",
+                "v1": "Tomasz Kowalski",
+                "v2": "Camille Laurent",
+                "pred": "Nadia Petrov",
+                "stale_echo": false
+              },
+              {
+                "facility": "Caspian Seismic Vault",
+                "v1": "Mei-Ling Zhou",
+                "v2": "Rafael Morales",
+                "pred": "Nadia Petrov",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delphic Botanical Archive",
+                "v1": "Soren Halvorsen",
+                "v2": "Fatima Mansour",
+                "pred": "Sofia Petrov",
+                "stale_echo": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

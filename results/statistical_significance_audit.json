@@ -1,0 +1,2227 @@
+{
+  "version": "statistical_significance_audit_v2",
+  "model": "multi_model_archived_gpu_audit",
+  "multiplicity": "All p-values are per endpoint and comparison, without multiplicity adjustment.",
+  "mcnemar_method_reference": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+  "n_bootstrap_resamples": 10000,
+  "n_permutations": 10000,
+  "breakthrough_c_2hop_rem": {
+    "n_runs": 5,
+    "shared_graph": {
+      "n_origins": 80,
+      "by_kind": {
+        "linked": 30,
+        "code": 25,
+        "hard_city": 25
+      },
+      "probe_origin_run_rows": 400,
+      "consolidated_origin_run_exposures": 100,
+      "distinct_consolidated_origins_across_runs": 29,
+      "origins_consolidated_in_every_run": 8,
+      "identity_check": "Matched q1 and kind across all five runs. The 20/10 linked split varies by seed."
+    },
+    "inference_scope": "One exact McNemar test per identified endpoint within a fitted model and seed, conditional on independent fair signs among discordant origins. Direct and paraphrase share origins. The five runs reuse the same 80-item graph. Pooled totals describe repeated exposures. They provide no independent-graph or across-seed significance test.",
+    "per_run": [
+      {
+        "file": "results/rem_sleep_2hop_qwen_qwen3-4b_entropy_s42.json",
+        "model": "Qwen/Qwen3-4B",
+        "seed": 42,
+        "direct_ac_cons20": {
+          "n": 20,
+          "k_treatment": 17,
+          "k_control": 0,
+          "pct_treatment": 85.0,
+          "pct_control": 0.0,
+          "difference_pp": 85.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "uniquely_identified_from_margins",
+          "both_success_bounds_from_margins": [
+            0,
+            0
+          ],
+          "mcnemar": {
+            "b_10": 17,
+            "c_01": 0,
+            "n_discordant": 17,
+            "p_two_sided": 1.52587890625e-05,
+            "p_one_sided_greater": 7.62939453125e-06,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "uniquely_identified_from_margins",
+            "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": false
+          },
+          "fisher": {
+            "table": [
+              [
+                17,
+                3
+              ],
+              [
+                0,
+                20
+              ]
+            ],
+            "rate_treatment": 0.85,
+            "rate_control": 0.0,
+            "risk_difference": 0.85,
+            "p_two_sided": 2.5695242602917798e-08,
+            "p_one_sided_greater": 1.2847621301458899e-08,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 205.0,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            63.96,
+            94.76
+          ],
+          "wilson_95ci_control_pct": [
+            0.0,
+            16.11
+          ],
+          "bca_95ci_diff_pct": [
+            65.0,
+            95.0
+          ]
+        },
+        "para_ac_cons20": {
+          "n": 20,
+          "k_treatment": 18,
+          "k_control": 0,
+          "pct_treatment": 90.0,
+          "pct_control": 0.0,
+          "difference_pp": 90.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "uniquely_identified_from_margins",
+          "both_success_bounds_from_margins": [
+            0,
+            0
+          ],
+          "mcnemar": {
+            "b_10": 18,
+            "c_01": 0,
+            "n_discordant": 18,
+            "p_two_sided": 7.62939453125e-06,
+            "p_one_sided_greater": 3.814697265625e-06,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "uniquely_identified_from_margins",
+            "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": false
+          },
+          "fisher": {
+            "table": [
+              [
+                18,
+                2
+              ],
+              [
+                0,
+                20
+              ]
+            ],
+            "rate_treatment": 0.9,
+            "rate_control": 0.0,
+            "risk_difference": 0.9,
+            "p_two_sided": 3.351553382989278e-09,
+            "p_one_sided_greater": 1.675776691494639e-09,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 303.4,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            69.9,
+            97.21
+          ],
+          "wilson_95ci_control_pct": [
+            0.0,
+            16.11
+          ],
+          "bca_95ci_diff_pct": [
+            70.0,
+            100.0
+          ]
+        }
+      },
+      {
+        "file": "results/rem_sleep_2hop_qwen_qwen3-4b_entropy_s123.json",
+        "model": "Qwen/Qwen3-4B",
+        "seed": 123,
+        "direct_ac_cons20": {
+          "n": 20,
+          "k_treatment": 20,
+          "k_control": 0,
+          "pct_treatment": 100.0,
+          "pct_control": 0.0,
+          "difference_pp": 100.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "uniquely_identified_from_margins",
+          "both_success_bounds_from_margins": [
+            0,
+            0
+          ],
+          "mcnemar": {
+            "b_10": 20,
+            "c_01": 0,
+            "n_discordant": 20,
+            "p_two_sided": 1.9073486328125e-06,
+            "p_one_sided_greater": 9.5367431640625e-07,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "uniquely_identified_from_margins",
+            "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": false
+          },
+          "fisher": {
+            "table": [
+              [
+                20,
+                0
+              ],
+              [
+                0,
+                20
+              ]
+            ],
+            "rate_treatment": 1.0,
+            "rate_control": 0.0,
+            "risk_difference": 1.0,
+            "p_two_sided": 1.4508889103849688e-11,
+            "p_one_sided_greater": 7.254444551924844e-12,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 1681.0,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            83.89,
+            100.0
+          ],
+          "wilson_95ci_control_pct": [
+            0.0,
+            16.11
+          ],
+          "bca_95ci_diff_pct": null
+        },
+        "para_ac_cons20": {
+          "n": 20,
+          "k_treatment": 20,
+          "k_control": 0,
+          "pct_treatment": 100.0,
+          "pct_control": 0.0,
+          "difference_pp": 100.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "uniquely_identified_from_margins",
+          "both_success_bounds_from_margins": [
+            0,
+            0
+          ],
+          "mcnemar": {
+            "b_10": 20,
+            "c_01": 0,
+            "n_discordant": 20,
+            "p_two_sided": 1.9073486328125e-06,
+            "p_one_sided_greater": 9.5367431640625e-07,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "uniquely_identified_from_margins",
+            "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": false
+          },
+          "fisher": {
+            "table": [
+              [
+                20,
+                0
+              ],
+              [
+                0,
+                20
+              ]
+            ],
+            "rate_treatment": 1.0,
+            "rate_control": 0.0,
+            "risk_difference": 1.0,
+            "p_two_sided": 1.4508889103849688e-11,
+            "p_one_sided_greater": 7.254444551924844e-12,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 1681.0,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            83.89,
+            100.0
+          ],
+          "wilson_95ci_control_pct": [
+            0.0,
+            16.11
+          ],
+          "bca_95ci_diff_pct": null
+        }
+      },
+      {
+        "file": "results/rem_sleep_2hop_smollm2-1.7b.json",
+        "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "seed": 42,
+        "direct_ac_cons20": {
+          "n": 20,
+          "k_treatment": 20,
+          "k_control": 2,
+          "pct_treatment": 100.0,
+          "pct_control": 10.0,
+          "difference_pp": 90.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "uniquely_identified_from_margins",
+          "both_success_bounds_from_margins": [
+            2,
+            2
+          ],
+          "mcnemar": {
+            "b_10": 18,
+            "c_01": 0,
+            "n_discordant": 18,
+            "p_two_sided": 7.62939453125e-06,
+            "p_one_sided_greater": 3.814697265625e-06,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "uniquely_identified_from_margins",
+            "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": false
+          },
+          "fisher": {
+            "table": [
+              [
+                20,
+                0
+              ],
+              [
+                2,
+                18
+              ]
+            ],
+            "rate_treatment": 1.0,
+            "rate_control": 0.1,
+            "risk_difference": 0.9,
+            "p_two_sided": 3.351553382989278e-09,
+            "p_one_sided_greater": 1.675776691494639e-09,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 303.4,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            83.89,
+            100.0
+          ],
+          "wilson_95ci_control_pct": [
+            2.79,
+            30.1
+          ],
+          "bca_95ci_diff_pct": [
+            70.0,
+            100.0
+          ]
+        },
+        "para_ac_cons20": {
+          "n": 20,
+          "k_treatment": 20,
+          "k_control": 0,
+          "pct_treatment": 100.0,
+          "pct_control": 0.0,
+          "difference_pp": 100.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "uniquely_identified_from_margins",
+          "both_success_bounds_from_margins": [
+            0,
+            0
+          ],
+          "mcnemar": {
+            "b_10": 20,
+            "c_01": 0,
+            "n_discordant": 20,
+            "p_two_sided": 1.9073486328125e-06,
+            "p_one_sided_greater": 9.5367431640625e-07,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "uniquely_identified_from_margins",
+            "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": false
+          },
+          "fisher": {
+            "table": [
+              [
+                20,
+                0
+              ],
+              [
+                0,
+                20
+              ]
+            ],
+            "rate_treatment": 1.0,
+            "rate_control": 0.0,
+            "risk_difference": 1.0,
+            "p_two_sided": 1.4508889103849688e-11,
+            "p_one_sided_greater": 7.254444551924844e-12,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 1681.0,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            83.89,
+            100.0
+          ],
+          "wilson_95ci_control_pct": [
+            0.0,
+            16.11
+          ],
+          "bca_95ci_diff_pct": null
+        }
+      },
+      {
+        "file": "results/rem_sleep_2hop_smollm2-1.7b_s123.json",
+        "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "seed": 123,
+        "direct_ac_cons20": {
+          "n": 20,
+          "k_treatment": 13,
+          "k_control": 1,
+          "pct_treatment": 65.0,
+          "pct_control": 5.0,
+          "difference_pp": 60.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "unidentified_from_margins",
+          "both_success_bounds_from_margins": [
+            0,
+            1
+          ],
+          "mcnemar": null,
+          "fisher": {
+            "table": [
+              [
+                13,
+                7
+              ],
+              [
+                1,
+                19
+              ]
+            ],
+            "rate_treatment": 0.65,
+            "rate_control": 0.05,
+            "risk_difference": 0.6,
+            "p_two_sided": 0.00013695564307355187,
+            "p_one_sided_greater": 6.847782153677593e-05,
+            "odds_ratio_raw": 35.2857,
+            "odds_ratio_haldane": 23.4,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            43.29,
+            81.88
+          ],
+          "wilson_95ci_control_pct": [
+            0.89,
+            23.61
+          ],
+          "bca_95ci_diff_pct": null
+        },
+        "para_ac_cons20": {
+          "n": 20,
+          "k_treatment": 20,
+          "k_control": 0,
+          "pct_treatment": 100.0,
+          "pct_control": 0.0,
+          "difference_pp": 100.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "uniquely_identified_from_margins",
+          "both_success_bounds_from_margins": [
+            0,
+            0
+          ],
+          "mcnemar": {
+            "b_10": 20,
+            "c_01": 0,
+            "n_discordant": 20,
+            "p_two_sided": 1.9073486328125e-06,
+            "p_one_sided_greater": 9.5367431640625e-07,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "uniquely_identified_from_margins",
+            "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": false
+          },
+          "fisher": {
+            "table": [
+              [
+                20,
+                0
+              ],
+              [
+                0,
+                20
+              ]
+            ],
+            "rate_treatment": 1.0,
+            "rate_control": 0.0,
+            "risk_difference": 1.0,
+            "p_two_sided": 1.4508889103849688e-11,
+            "p_one_sided_greater": 7.254444551924844e-12,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 1681.0,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            83.89,
+            100.0
+          ],
+          "wilson_95ci_control_pct": [
+            0.0,
+            16.11
+          ],
+          "bca_95ci_diff_pct": null
+        }
+      },
+      {
+        "file": "results/rem_sleep_2hop_smollm2-1.7b_s777.json",
+        "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "seed": 777,
+        "direct_ac_cons20": {
+          "n": 20,
+          "k_treatment": 19,
+          "k_control": 0,
+          "pct_treatment": 95.0,
+          "pct_control": 0.0,
+          "difference_pp": 95.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "uniquely_identified_from_margins",
+          "both_success_bounds_from_margins": [
+            0,
+            0
+          ],
+          "mcnemar": {
+            "b_10": 19,
+            "c_01": 0,
+            "n_discordant": 19,
+            "p_two_sided": 3.814697265625e-06,
+            "p_one_sided_greater": 1.9073486328125e-06,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "uniquely_identified_from_margins",
+            "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": false
+          },
+          "fisher": {
+            "table": [
+              [
+                19,
+                1
+              ],
+              [
+                0,
+                20
+              ]
+            ],
+            "rate_treatment": 0.95,
+            "rate_control": 0.0,
+            "risk_difference": 0.95,
+            "p_two_sided": 3.0468667118084345e-10,
+            "p_one_sided_greater": 1.5234333559042173e-10,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 533.0,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            76.39,
+            99.11
+          ],
+          "wilson_95ci_control_pct": [
+            0.0,
+            16.11
+          ],
+          "bca_95ci_diff_pct": [
+            75.0,
+            100.0
+          ]
+        },
+        "para_ac_cons20": {
+          "n": 20,
+          "k_treatment": 20,
+          "k_control": 1,
+          "pct_treatment": 100.0,
+          "pct_control": 5.0,
+          "difference_pp": 95.0,
+          "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+          "pairing_source": "uniquely_identified_from_margins",
+          "both_success_bounds_from_margins": [
+            1,
+            1
+          ],
+          "mcnemar": {
+            "b_10": 19,
+            "c_01": 0,
+            "n_discordant": 19,
+            "p_two_sided": 3.814697265625e-06,
+            "p_one_sided_greater": 1.9073486328125e-06,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "uniquely_identified_from_margins",
+            "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": false
+          },
+          "fisher": {
+            "table": [
+              [
+                20,
+                0
+              ],
+              [
+                1,
+                19
+              ]
+            ],
+            "rate_treatment": 1.0,
+            "rate_control": 0.05,
+            "risk_difference": 0.95,
+            "p_two_sided": 3.0468667118084345e-10,
+            "p_one_sided_greater": 1.5234333559042173e-10,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 533.0,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": [
+            83.89,
+            100.0
+          ],
+          "wilson_95ci_control_pct": [
+            0.89,
+            23.61
+          ],
+          "bca_95ci_diff_pct": [
+            75.0,
+            100.0
+          ]
+        }
+      }
+    ],
+    "pooled_descriptive": {
+      "direct_ac": {
+        "n": 100,
+        "k_treatment": 89,
+        "k_control": 3,
+        "pct_treatment": 89.0,
+        "pct_control": 3.0,
+        "difference_pp": 86.0,
+        "unit": "origin-run exposure",
+        "use": "descriptive"
+      },
+      "para_ac": {
+        "n": 100,
+        "k_treatment": 98,
+        "k_control": 1,
+        "pct_treatment": 98.0,
+        "pct_control": 1.0,
+        "difference_pp": 97.0,
+        "unit": "origin-run exposure",
+        "use": "descriptive"
+      }
+    },
+    "legacy_field_policy": "Use pooled_descriptive for counts and per_run for origin-level McNemar tests. Under the legacy pooled keys, mcnemar is a one-block label-swap reference and fisher is counterfactual independent-row arithmetic.",
+    "pooled_n_consolidated": 100,
+    "pooled_direct_ac_rem_vs_nrem": {
+      "n": 100,
+      "k_treatment": 89,
+      "k_control": 3,
+      "pct_treatment": 89.0,
+      "pct_control": 3.0,
+      "difference_pp": 86.0,
+      "unit": "origin-run exposure",
+      "use": "descriptive",
+      "mcnemar": {
+        "method": "whole_graph_swap_of_signed_mcnemar_score",
+        "reference_only": true,
+        "unit": "one shared graph",
+        "n_blocks": 1,
+        "scores_under_global_arm_swap": [
+          86,
+          -86
+        ],
+        "p_two_sided": 1.0,
+        "scope": "Under joint arm-label exchangeability the two global swaps have identical absolute scores. One graph gives this reference zero power. Origin-level exact tests are in per_run."
+      },
+      "fisher": {
+        "table": [
+          [
+            89,
+            11
+          ],
+          [
+            3,
+            97
+          ]
+        ],
+        "rate_treatment": 0.89,
+        "rate_control": 0.03,
+        "risk_difference": 0.86,
+        "p_two_sided": 9.604947149621261e-40,
+        "p_one_sided_greater": 4.802473574810631e-40,
+        "odds_ratio_raw": 261.6061,
+        "odds_ratio_haldane": 216.8012,
+        "reference_only": true,
+        "scope": "Legacy independent-row reference only. Repeated observations of the shared graph violate the sampling design of this calculation. Exclude this p-value from inference."
+      }
+    },
+    "pooled_para_ac_rem_vs_nrem": {
+      "n": 100,
+      "k_treatment": 98,
+      "k_control": 1,
+      "pct_treatment": 98.0,
+      "pct_control": 1.0,
+      "difference_pp": 97.0,
+      "unit": "origin-run exposure",
+      "use": "descriptive",
+      "mcnemar": {
+        "method": "whole_graph_swap_of_signed_mcnemar_score",
+        "reference_only": true,
+        "unit": "one shared graph",
+        "n_blocks": 1,
+        "scores_under_global_arm_swap": [
+          97,
+          -97
+        ],
+        "p_two_sided": 1.0,
+        "scope": "Under joint arm-label exchangeability the two global swaps have identical absolute scores. One graph gives this reference zero power. Origin-level exact tests are in per_run."
+      },
+      "fisher": {
+        "table": [
+          [
+            98,
+            2
+          ],
+          [
+            1,
+            99
+          ]
+        ],
+        "rate_treatment": 0.98,
+        "rate_control": 0.01,
+        "risk_difference": 0.97,
+        "p_two_sided": 1.1044929933951045e-53,
+        "p_one_sided_greater": 5.522464966975523e-54,
+        "odds_ratio_raw": 4851.0,
+        "odds_ratio_haldane": 2613.5333,
+        "reference_only": true,
+        "scope": "Legacy independent-row reference only. Repeated observations of the shared graph violate the sampling design of this calculation. Exclude this p-value from inference."
+      }
+    },
+    "qwen3_4b_n40": {
+      "direct_ac": {
+        "n": 40,
+        "k_treatment": 37,
+        "k_control": 0,
+        "pct_treatment": 92.5,
+        "pct_control": 0.0,
+        "difference_pp": 92.5,
+        "unit": "origin-run exposure",
+        "use": "descriptive"
+      },
+      "para_ac": {
+        "n": 40,
+        "k_treatment": 38,
+        "k_control": 0,
+        "pct_treatment": 95.0,
+        "pct_control": 0.0,
+        "difference_pp": 95.0,
+        "unit": "origin-run exposure",
+        "use": "descriptive"
+      }
+    },
+    "smollm2_1_7b_n60": {
+      "direct_ac": {
+        "n": 60,
+        "k_treatment": 52,
+        "k_control": 3,
+        "pct_treatment": 86.67,
+        "pct_control": 5.0,
+        "difference_pp": 81.67,
+        "unit": "origin-run exposure",
+        "use": "descriptive"
+      },
+      "para_ac": {
+        "n": 60,
+        "k_treatment": 60,
+        "k_control": 1,
+        "pct_treatment": 100.0,
+        "pct_control": 1.67,
+        "difference_pp": 98.33,
+        "unit": "origin-run exposure",
+        "use": "descriptive"
+      }
+    },
+    "per_row_entropy_separation_400": {
+      "true_vs_hard_city": {
+        "n_x": 150,
+        "n_y": 125,
+        "mean_x": 0.027166,
+        "mean_y": 1.757379,
+        "ratio_y_over_x": 64.69,
+        "mann_whitney_u_x": 104.0,
+        "mann_whitney_u_y": 18646.0,
+        "p_mann_whitney_two_sided": 2.989438457901772e-45,
+        "rank_biserial_r": -0.98891,
+        "cohens_d": -2.7011,
+        "p_value_reference_only": true,
+        "p_value_scope": "Legacy independent-row reference only. Repeated observations of the shared graph violate the sampling design of this calculation. Exclude this p-value from inference."
+      },
+      "true_vs_code": {
+        "n_x": 150,
+        "n_y": 125,
+        "mean_x": 0.027166,
+        "mean_y": 2.95676,
+        "ratio_y_over_x": 108.84,
+        "mann_whitney_u_x": 0.0,
+        "mann_whitney_u_y": 18750.0,
+        "p_mann_whitney_two_sided": 2.935493307691056e-46,
+        "rank_biserial_r": -1.0,
+        "cohens_d": -6.419,
+        "p_value_reference_only": true,
+        "p_value_scope": "Legacy independent-row reference only. Repeated observations of the shared graph violate the sampling design of this calculation. Exclude this p-value from inference."
+      }
+    },
+    "per_row_margin_separation_400": {
+      "true_vs_hard_city": {
+        "n_x": 150,
+        "n_y": 125,
+        "mean_x": 7.465,
+        "mean_y": 1.038,
+        "ratio_y_over_x": 0.14,
+        "mann_whitney_u_x": 18593.0,
+        "mann_whitney_u_y": 157.0,
+        "p_mann_whitney_two_sided": 9.10148306121253e-45,
+        "rank_biserial_r": 0.98325,
+        "cohens_d": 4.0056,
+        "p_value_reference_only": true,
+        "p_value_scope": "Legacy independent-row reference only. Repeated observations of the shared graph violate the sampling design of this calculation. Exclude this p-value from inference."
+      },
+      "true_vs_code": {
+        "n_x": 150,
+        "n_y": 125,
+        "mean_x": 7.465,
+        "mean_y": 0.517,
+        "ratio_y_over_x": 0.07,
+        "mann_whitney_u_x": 18750.0,
+        "mann_whitney_u_y": 0.0,
+        "p_mann_whitney_two_sided": 2.4870754423616707e-46,
+        "rank_biserial_r": 1.0,
+        "cohens_d": 5.0309,
+        "p_value_reference_only": true,
+        "p_value_scope": "Legacy independent-row reference only. Repeated observations of the shared graph violate the sampling design of this calculation. Exclude this p-value from inference."
+      }
+    }
+  },
+  "breakthrough_c_plus_3hop_rem": {
+    "file": "results/rem_sleep_3hop_smollm2-1.7b_s42.json",
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "seed": 42,
+    "inference_scope": "One fitted run on a fixed graph. Within each endpoint REM and control share origins. Direct and paraphrase reuse these origins. All-30 includes the consolidated 20. Each reported p-value is per comparison, conditional on the stated null.",
+    "direct_ad_cons20_rem_vs_nrem": {
+      "n": 20,
+      "k_treatment": 20,
+      "k_control": 0,
+      "pct_treatment": 100.0,
+      "pct_control": 0.0,
+      "difference_pp": 100.0,
+      "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+      "pairing_source": "uniquely_identified_from_margins",
+      "both_success_bounds_from_margins": [
+        0,
+        0
+      ],
+      "mcnemar": {
+        "b_10": 20,
+        "c_01": 0,
+        "n_discordant": 20,
+        "p_two_sided": 1.9073486328125e-06,
+        "p_one_sided_greater": 9.5367431640625e-07,
+        "mode": "exact_conditional_binomial",
+        "pairing_source": "uniquely_identified_from_margins",
+        "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+        "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+        "reference_only": false
+      },
+      "fisher": {
+        "table": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "rate_treatment": 1.0,
+        "rate_control": 0.0,
+        "risk_difference": 1.0,
+        "p_two_sided": 1.4508889103849688e-11,
+        "p_one_sided_greater": 7.254444551924844e-12,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 1681.0,
+        "reference_only": true,
+        "scope": "Unpaired marginal reference. The two arms share evaluation units."
+      },
+      "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+      "wilson_95ci_treatment_pct": [
+        83.89,
+        100.0
+      ],
+      "wilson_95ci_control_pct": [
+        0.0,
+        16.11
+      ],
+      "bca_95ci_diff_pct": null
+    },
+    "direct_ad_cons20_rem_vs_wake_only": {
+      "n": 20,
+      "k_treatment": 20,
+      "k_control": 0,
+      "pct_treatment": 100.0,
+      "pct_control": 0.0,
+      "difference_pp": 100.0,
+      "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+      "pairing_source": "uniquely_identified_from_margins",
+      "both_success_bounds_from_margins": [
+        0,
+        0
+      ],
+      "mcnemar": {
+        "b_10": 20,
+        "c_01": 0,
+        "n_discordant": 20,
+        "p_two_sided": 1.9073486328125e-06,
+        "p_one_sided_greater": 9.5367431640625e-07,
+        "mode": "exact_conditional_binomial",
+        "pairing_source": "uniquely_identified_from_margins",
+        "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+        "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+        "reference_only": false
+      },
+      "fisher": {
+        "table": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "rate_treatment": 1.0,
+        "rate_control": 0.0,
+        "risk_difference": 1.0,
+        "p_two_sided": 1.4508889103849688e-11,
+        "p_one_sided_greater": 7.254444551924844e-12,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 1681.0,
+        "reference_only": true,
+        "scope": "Unpaired marginal reference. The two arms share evaluation units."
+      },
+      "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+      "wilson_95ci_treatment_pct": [
+        83.89,
+        100.0
+      ],
+      "wilson_95ci_control_pct": [
+        0.0,
+        16.11
+      ],
+      "bca_95ci_diff_pct": null
+    },
+    "direct_ad_cons20_rem_vs_lora": {
+      "n": 20,
+      "k_treatment": 20,
+      "k_control": 0,
+      "pct_treatment": 100.0,
+      "pct_control": 0.0,
+      "difference_pp": 100.0,
+      "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+      "pairing_source": "uniquely_identified_from_margins",
+      "both_success_bounds_from_margins": [
+        0,
+        0
+      ],
+      "mcnemar": {
+        "b_10": 20,
+        "c_01": 0,
+        "n_discordant": 20,
+        "p_two_sided": 1.9073486328125e-06,
+        "p_one_sided_greater": 9.5367431640625e-07,
+        "mode": "exact_conditional_binomial",
+        "pairing_source": "uniquely_identified_from_margins",
+        "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+        "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+        "reference_only": false
+      },
+      "fisher": {
+        "table": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "rate_treatment": 1.0,
+        "rate_control": 0.0,
+        "risk_difference": 1.0,
+        "p_two_sided": 1.4508889103849688e-11,
+        "p_one_sided_greater": 7.254444551924844e-12,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 1681.0,
+        "reference_only": true,
+        "scope": "Unpaired marginal reference. The two arms share evaluation units."
+      },
+      "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+      "wilson_95ci_treatment_pct": [
+        83.89,
+        100.0
+      ],
+      "wilson_95ci_control_pct": [
+        0.0,
+        16.11
+      ],
+      "bca_95ci_diff_pct": null
+    },
+    "para_ad_cons20_rem_vs_nrem": {
+      "n": 20,
+      "k_treatment": 20,
+      "k_control": 0,
+      "pct_treatment": 100.0,
+      "pct_control": 0.0,
+      "difference_pp": 100.0,
+      "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+      "pairing_source": "uniquely_identified_from_margins",
+      "both_success_bounds_from_margins": [
+        0,
+        0
+      ],
+      "mcnemar": {
+        "b_10": 20,
+        "c_01": 0,
+        "n_discordant": 20,
+        "p_two_sided": 1.9073486328125e-06,
+        "p_one_sided_greater": 9.5367431640625e-07,
+        "mode": "exact_conditional_binomial",
+        "pairing_source": "uniquely_identified_from_margins",
+        "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+        "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+        "reference_only": false
+      },
+      "fisher": {
+        "table": [
+          [
+            20,
+            0
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "rate_treatment": 1.0,
+        "rate_control": 0.0,
+        "risk_difference": 1.0,
+        "p_two_sided": 1.4508889103849688e-11,
+        "p_one_sided_greater": 7.254444551924844e-12,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 1681.0,
+        "reference_only": true,
+        "scope": "Unpaired marginal reference. The two arms share evaluation units."
+      },
+      "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+      "wilson_95ci_treatment_pct": [
+        83.89,
+        100.0
+      ],
+      "wilson_95ci_control_pct": [
+        0.0,
+        16.11
+      ],
+      "bca_95ci_diff_pct": null
+    },
+    "direct_ac_cons20_rem_vs_nrem": {
+      "n": 20,
+      "k_treatment": 16,
+      "k_control": 0,
+      "pct_treatment": 80.0,
+      "pct_control": 0.0,
+      "difference_pp": 80.0,
+      "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+      "pairing_source": "uniquely_identified_from_margins",
+      "both_success_bounds_from_margins": [
+        0,
+        0
+      ],
+      "mcnemar": {
+        "b_10": 16,
+        "c_01": 0,
+        "n_discordant": 16,
+        "p_two_sided": 3.0517578125e-05,
+        "p_one_sided_greater": 1.52587890625e-05,
+        "mode": "exact_conditional_binomial",
+        "pairing_source": "uniquely_identified_from_margins",
+        "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+        "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+        "reference_only": false
+      },
+      "fisher": {
+        "table": [
+          [
+            16,
+            4
+          ],
+          [
+            0,
+            20
+          ]
+        ],
+        "rate_treatment": 0.8,
+        "rate_control": 0.0,
+        "risk_difference": 0.8,
+        "p_two_sided": 1.5417145561750679e-07,
+        "p_one_sided_greater": 7.708572780875339e-08,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 150.3333,
+        "reference_only": true,
+        "scope": "Unpaired marginal reference. The two arms share evaluation units."
+      },
+      "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+      "wilson_95ci_treatment_pct": [
+        58.4,
+        91.93
+      ],
+      "wilson_95ci_control_pct": [
+        0.0,
+        16.11
+      ],
+      "bca_95ci_diff_pct": [
+        60.0,
+        95.0
+      ]
+    },
+    "direct_ad_all30_rem_vs_nrem": {
+      "n": 30,
+      "k_treatment": 21,
+      "k_control": 0,
+      "pct_treatment": 70.0,
+      "pct_control": 0.0,
+      "difference_pp": 70.0,
+      "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+      "pairing_source": "uniquely_identified_from_margins",
+      "both_success_bounds_from_margins": [
+        0,
+        0
+      ],
+      "mcnemar": {
+        "b_10": 21,
+        "c_01": 0,
+        "n_discordant": 21,
+        "p_two_sided": 9.5367431640625e-07,
+        "p_one_sided_greater": 4.76837158203125e-07,
+        "mode": "exact_conditional_binomial",
+        "pairing_source": "uniquely_identified_from_margins",
+        "unit": "one matched graph origin in one fitted model, seed, split and phrasing",
+        "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+        "reference_only": false
+      },
+      "fisher": {
+        "table": [
+          [
+            21,
+            9
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "rate_treatment": 0.7,
+        "rate_control": 0.0,
+        "risk_difference": 0.7,
+        "p_two_sided": 3.583746362536725e-09,
+        "p_one_sided_greater": 1.7918731812683626e-09,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 138.0526,
+        "reference_only": true,
+        "scope": "Unpaired marginal reference. The two arms share evaluation units."
+      },
+      "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+      "wilson_95ci_treatment_pct": [
+        52.12,
+        83.34
+      ],
+      "wilson_95ci_control_pct": [
+        0.0,
+        11.35
+      ],
+      "bca_95ci_diff_pct": [
+        50.0,
+        83.33
+      ]
+    },
+    "direct_ad_consolidated_vs_heldout_within_rem": {
+      "table": [
+        [
+          20,
+          0
+        ],
+        [
+          1,
+          9
+        ]
+      ],
+      "rate_treatment": 1.0,
+      "rate_control": 0.1,
+      "risk_difference": 0.9,
+      "p_two_sided": 6.989512236888548e-07,
+      "p_one_sided_greater": 6.989512236888548e-07,
+      "odds_ratio_raw": null,
+      "odds_ratio_haldane": 259.6667
+    },
+    "sleep2_rem2_abc_gating": {
+      "fisher_linked_vs_all_unlinked": {
+        "table": [
+          [
+            30,
+            0
+          ],
+          [
+            0,
+            50
+          ]
+        ],
+        "rate_treatment": 1.0,
+        "rate_control": 0.0,
+        "risk_difference": 1.0,
+        "p_two_sided": 1.127216208323903e-22,
+        "p_one_sided_greater": 1.127216208323903e-22,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 6161.0
+      },
+      "entropy_true_mean": 0.0319,
+      "entropy_hard_city_mean": 1.7829,
+      "entropy_code_mean": 2.2314,
+      "entropy_ratio_hard_city_over_true": 55.89,
+      "entropy_ratio_code_over_true": 69.95
+    },
+    "sleep3_rem3_acd_gating": {
+      "fisher_cons_linked_vs_all_unlinked": {
+        "table": [
+          [
+            20,
+            0
+          ],
+          [
+            14,
+            61
+          ]
+        ],
+        "rate_treatment": 1.0,
+        "rate_control": 0.186667,
+        "risk_difference": 0.813333,
+        "p_two_sided": 8.133333094869498e-12,
+        "p_one_sided_greater": 8.133333094869498e-12,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 173.8966
+      },
+      "fisher_cons_linked_vs_hard_pact": {
+        "table": [
+          [
+            20,
+            0
+          ],
+          [
+            3,
+            22
+          ]
+        ],
+        "rate_treatment": 1.0,
+        "rate_control": 0.12,
+        "risk_difference": 0.88,
+        "p_two_sided": 6.315714763432243e-10,
+        "p_one_sided_greater": 5.586978444574677e-10,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 263.5714
+      },
+      "fisher_cons_linked_vs_code": {
+        "table": [
+          [
+            20,
+            0
+          ],
+          [
+            1,
+            24
+          ]
+        ],
+        "rate_treatment": 1.0,
+        "rate_control": 0.04,
+        "risk_difference": 0.96,
+        "p_two_sided": 6.624875625977878e-12,
+        "p_one_sided_greater": 6.624875625977878e-12,
+        "odds_ratio_raw": null,
+        "odds_ratio_haldane": 669.6667
+      },
+      "entropy_true_cons_mean": 0.0404,
+      "entropy_hard_pact_mean": 1.3282,
+      "entropy_hard_city_mean": 0.4779,
+      "entropy_code_mean": 0.9046,
+      "entropy_ratio_hard_pact_over_true": 32.88,
+      "entropy_ratio_hard_city_over_true": 11.83,
+      "entropy_ratio_code_over_true": 22.39
+    },
+    "kl_vs_lora_reduction_ratio": 8.807
+  },
+  "breakthrough_d_code_schema_v31": {
+    "scope": "The 12 repository-stage tasks reuse six repositories. Per-model tests assume independent task signs.",
+    "pooled_24_tasks": {
+      "scope": "Two models evaluated the same tasks. All pooled tests and intervals are row-independence references only.",
+      "schema_vs_nrem": {
+        "unseen_pytest_pass": {
+          "n": 24,
+          "k_treatment": 6,
+          "k_control": 0,
+          "pct_treatment": 25.0,
+          "pct_control": 0.0,
+          "difference_pp": 25.0,
+          "unit": "model by repository-stage task",
+          "pairing_source": "observed_matched_keys",
+          "both_success_bounds_from_margins": [
+            0,
+            0
+          ],
+          "mcnemar": {
+            "b_10": 6,
+            "c_01": 0,
+            "n_discordant": 6,
+            "p_two_sided": 0.03125,
+            "p_one_sided_greater": 0.015625,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "observed_matched_keys",
+            "unit": "model by repository-stage task",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": true
+          },
+          "fisher": {
+            "table": [
+              [
+                6,
+                18
+              ],
+              [
+                0,
+                24
+              ]
+            ],
+            "rate_treatment": 0.25,
+            "rate_control": 0.0,
+            "risk_difference": 0.25,
+            "p_two_sided": 0.02193633514761669,
+            "p_one_sided_greater": 0.010968167573808345,
+            "odds_ratio_raw": null,
+            "odds_ratio_haldane": 17.2162,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": null,
+          "wilson_95ci_control_pct": null,
+          "bca_95ci_diff_pct": null
+        },
+        "import_recall_mean_treat": 90.0,
+        "import_recall_mean_ctrl": 76.18,
+        "import_recall_paired": {
+          "n_pairs": 24,
+          "n_positive": 9,
+          "n_negative": 1,
+          "mean_diff": 13.825,
+          "sd_diff": 28.271529,
+          "cohens_dz": 0.489,
+          "bca_95ci": [
+            3.545833,
+            25.704167
+          ],
+          "perm_mode": "monte_carlo_10000",
+          "p_perm_two_sided": 0.0306969303069693,
+          "wilcoxon_w_plus": 49.0,
+          "p_wilcoxon_two_sided": 0.03064307757949822,
+          "p_sign_two_sided": 0.021484375
+        },
+        "symbol_recall_mean_treat": 85.92,
+        "symbol_recall_mean_ctrl": 68.17,
+        "symbol_recall_paired": {
+          "n_pairs": 24,
+          "n_positive": 18,
+          "n_negative": 2,
+          "mean_diff": 17.741667,
+          "sd_diff": 19.482365,
+          "cohens_dz": 0.9107,
+          "bca_95ci": [
+            9.795833,
+            24.975
+          ],
+          "perm_mode": "monte_carlo_10000",
+          "p_perm_two_sided": 0.00029997000299970003,
+          "wilcoxon_w_plus": 191.5,
+          "p_wilcoxon_two_sided": 0.0012449558330965649,
+          "p_sign_two_sided": 0.0004024505615234375
+        }
+      },
+      "schema_vs_wake_only": {
+        "unseen_pytest_pass": {
+          "n": 24,
+          "k_treatment": 6,
+          "k_control": 1,
+          "pct_treatment": 25.0,
+          "pct_control": 4.17,
+          "difference_pp": 20.83,
+          "unit": "model by repository-stage task",
+          "pairing_source": "observed_matched_keys",
+          "both_success_bounds_from_margins": [
+            0,
+            1
+          ],
+          "mcnemar": {
+            "b_10": 6,
+            "c_01": 1,
+            "n_discordant": 7,
+            "p_two_sided": 0.125,
+            "p_one_sided_greater": 0.0625,
+            "mode": "exact_conditional_binomial",
+            "pairing_source": "observed_matched_keys",
+            "unit": "model by repository-stage task",
+            "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+            "reference_only": true
+          },
+          "fisher": {
+            "table": [
+              [
+                6,
+                18
+              ],
+              [
+                1,
+                23
+              ]
+            ],
+            "rate_treatment": 0.25,
+            "rate_control": 0.041667,
+            "risk_difference": 0.208333,
+            "p_two_sided": 0.0971466270823025,
+            "p_one_sided_greater": 0.04857331354115125,
+            "odds_ratio_raw": 7.6667,
+            "odds_ratio_haldane": 5.5045,
+            "reference_only": true,
+            "scope": "Unpaired marginal reference. The two arms share evaluation units."
+          },
+          "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+          "wilson_95ci_treatment_pct": null,
+          "wilson_95ci_control_pct": null,
+          "bca_95ci_diff_pct": null
+        },
+        "import_recall_mean_treat": 90.0,
+        "import_recall_mean_ctrl": 44.3,
+        "import_recall_paired": {
+          "n_pairs": 24,
+          "n_positive": 17,
+          "n_negative": 1,
+          "mean_diff": 45.7,
+          "sd_diff": 44.178836,
+          "cohens_dz": 1.0344,
+          "bca_95ci": [
+            28.404167,
+            62.854167
+          ],
+          "perm_mode": "monte_carlo_10000",
+          "p_perm_two_sided": 0.00019998000199980003,
+          "wilcoxon_w_plus": 162.5,
+          "p_wilcoxon_two_sided": 0.0007874501277273131,
+          "p_sign_two_sided": 0.00014495849609375
+        },
+        "symbol_recall_mean_treat": 85.92,
+        "symbol_recall_mean_ctrl": 36.02,
+        "symbol_recall_paired": {
+          "n_pairs": 24,
+          "n_positive": 20,
+          "n_negative": 0,
+          "mean_diff": 49.891667,
+          "sd_diff": 34.955138,
+          "cohens_dz": 1.4273,
+          "bca_95ci": [
+            36.591667,
+            63.720833
+          ],
+          "perm_mode": "monte_carlo_10000",
+          "p_perm_two_sided": 9.999000099990002e-05,
+          "wilcoxon_w_plus": 210.0,
+          "p_wilcoxon_two_sided": 9.277036735784036e-05,
+          "p_sign_two_sided": 1.9073486328125e-06
+        }
+      }
+    },
+    "per_model": {
+      "qwen3_4b_linux": {
+        "file": "results/repo_sleep_v3_1_qwen_qwen3-4b_linux.json",
+        "model": "Qwen/Qwen3-4B",
+        "schema_vs_nrem": {
+          "unseen_pytest_pass": {
+            "n": 12,
+            "k_treatment": 5,
+            "k_control": 0,
+            "pct_treatment": 41.67,
+            "pct_control": 0.0,
+            "difference_pp": 41.67,
+            "unit": "repository-stage task within one fitted model",
+            "pairing_source": "observed_matched_keys",
+            "both_success_bounds_from_margins": [
+              0,
+              0
+            ],
+            "mcnemar": {
+              "b_10": 5,
+              "c_01": 0,
+              "n_discordant": 5,
+              "p_two_sided": 0.0625,
+              "p_one_sided_greater": 0.03125,
+              "mode": "exact_conditional_binomial",
+              "pairing_source": "observed_matched_keys",
+              "unit": "repository-stage task within one fitted model",
+              "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+              "reference_only": false
+            },
+            "fisher": {
+              "table": [
+                [
+                  5,
+                  7
+                ],
+                [
+                  0,
+                  12
+                ]
+              ],
+              "rate_treatment": 0.416667,
+              "rate_control": 0.0,
+              "risk_difference": 0.416667,
+              "p_two_sided": 0.037267080745341616,
+              "p_one_sided_greater": 0.018633540372670808,
+              "odds_ratio_raw": null,
+              "odds_ratio_haldane": 18.3333,
+              "reference_only": true,
+              "scope": "Unpaired marginal reference. The two arms share evaluation units."
+            },
+            "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+            "wilson_95ci_treatment_pct": [
+              19.33,
+              68.05
+            ],
+            "wilson_95ci_control_pct": [
+              0.0,
+              24.25
+            ],
+            "bca_95ci_diff_pct": [
+              16.67,
+              66.67
+            ]
+          },
+          "import_recall_mean_treat": 90.28,
+          "import_recall_mean_ctrl": 75.14,
+          "import_recall_paired": {
+            "n_pairs": 12,
+            "n_positive": 6,
+            "n_negative": 0,
+            "mean_diff": 15.141667,
+            "sd_diff": 19.937742,
+            "cohens_dz": 0.7594,
+            "bca_95ci": [
+              7.083333,
+              30.15
+            ],
+            "perm_mode": "exact_2^12",
+            "p_perm_two_sided": 0.03125,
+            "wilcoxon_w_plus": 21.0,
+            "p_wilcoxon_two_sided": 0.0335052567908282,
+            "p_sign_two_sided": 0.03125
+          },
+          "symbol_recall_mean_treat": 88.57,
+          "symbol_recall_mean_ctrl": 72.25,
+          "symbol_recall_paired": {
+            "n_pairs": 12,
+            "n_positive": 9,
+            "n_negative": 0,
+            "mean_diff": 16.316667,
+            "sd_diff": 12.399108,
+            "cohens_dz": 1.316,
+            "bca_95ci": [
+              9.708333,
+              23.341667
+            ],
+            "perm_mode": "exact_2^12",
+            "p_perm_two_sided": 0.00390625,
+            "wilcoxon_w_plus": 45.0,
+            "p_wilcoxon_two_sided": 0.008848773653994611,
+            "p_sign_two_sided": 0.00390625
+          }
+        },
+        "schema_vs_wake_only": {
+          "unseen_pytest_pass": {
+            "n": 12,
+            "k_treatment": 5,
+            "k_control": 1,
+            "pct_treatment": 41.67,
+            "pct_control": 8.33,
+            "difference_pp": 33.33,
+            "unit": "repository-stage task within one fitted model",
+            "pairing_source": "observed_matched_keys",
+            "both_success_bounds_from_margins": [
+              0,
+              1
+            ],
+            "mcnemar": {
+              "b_10": 5,
+              "c_01": 1,
+              "n_discordant": 6,
+              "p_two_sided": 0.21875,
+              "p_one_sided_greater": 0.109375,
+              "mode": "exact_conditional_binomial",
+              "pairing_source": "observed_matched_keys",
+              "unit": "repository-stage task within one fitted model",
+              "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+              "reference_only": false
+            },
+            "fisher": {
+              "table": [
+                [
+                  5,
+                  7
+                ],
+                [
+                  1,
+                  11
+                ]
+              ],
+              "rate_treatment": 0.416667,
+              "rate_control": 0.083333,
+              "risk_difference": 0.333333,
+              "p_two_sided": 0.15495259888852567,
+              "p_one_sided_greater": 0.07747629944426283,
+              "odds_ratio_raw": 7.8571,
+              "odds_ratio_haldane": 5.6222,
+              "reference_only": true,
+              "scope": "Unpaired marginal reference. The two arms share evaluation units."
+            },
+            "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+            "wilson_95ci_treatment_pct": [
+              19.33,
+              68.05
+            ],
+            "wilson_95ci_control_pct": [
+              1.49,
+              35.39
+            ],
+            "bca_95ci_diff_pct": [
+              -8.33,
+              66.67
+            ]
+          },
+          "import_recall_mean_treat": 90.28,
+          "import_recall_mean_ctrl": 34.02,
+          "import_recall_paired": {
+            "n_pairs": 12,
+            "n_positive": 9,
+            "n_negative": 0,
+            "mean_diff": 56.258333,
+            "sd_diff": 43.677547,
+            "cohens_dz": 1.288,
+            "bca_95ci": [
+              31.95,
+              78.483333
+            ],
+            "perm_mode": "exact_2^12",
+            "p_perm_two_sided": 0.00390625,
+            "wilcoxon_w_plus": 45.0,
+            "p_wilcoxon_two_sided": 0.007914041622147486,
+            "p_sign_two_sided": 0.00390625
+          },
+          "symbol_recall_mean_treat": 88.57,
+          "symbol_recall_mean_ctrl": 30.59,
+          "symbol_recall_paired": {
+            "n_pairs": 12,
+            "n_positive": 10,
+            "n_negative": 0,
+            "mean_diff": 57.975,
+            "sd_diff": 40.726541,
+            "cohens_dz": 1.4235,
+            "bca_95ci": [
+              35.6,
+              78.808333
+            ],
+            "perm_mode": "exact_2^12",
+            "p_perm_two_sided": 0.001953125,
+            "wilcoxon_w_plus": 55.0,
+            "p_wilcoxon_two_sided": 0.005294489946466963,
+            "p_sign_two_sided": 0.001953125
+          }
+        }
+      },
+      "smollm2_1_7b": {
+        "file": "results/repo_sleep_v3_1_smollm2-1.7b.json",
+        "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "schema_vs_nrem": {
+          "unseen_pytest_pass": {
+            "n": 12,
+            "k_treatment": 1,
+            "k_control": 0,
+            "pct_treatment": 8.33,
+            "pct_control": 0.0,
+            "difference_pp": 8.33,
+            "unit": "repository-stage task within one fitted model",
+            "pairing_source": "observed_matched_keys",
+            "both_success_bounds_from_margins": [
+              0,
+              0
+            ],
+            "mcnemar": {
+              "b_10": 1,
+              "c_01": 0,
+              "n_discordant": 1,
+              "p_two_sided": 1.0,
+              "p_one_sided_greater": 0.5,
+              "mode": "exact_conditional_binomial",
+              "pairing_source": "observed_matched_keys",
+              "unit": "repository-stage task within one fitted model",
+              "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+              "reference_only": false
+            },
+            "fisher": {
+              "table": [
+                [
+                  1,
+                  11
+                ],
+                [
+                  0,
+                  12
+                ]
+              ],
+              "rate_treatment": 0.083333,
+              "rate_control": 0.0,
+              "risk_difference": 0.083333,
+              "p_two_sided": 1.0,
+              "p_one_sided_greater": 0.5,
+              "odds_ratio_raw": null,
+              "odds_ratio_haldane": 3.2609,
+              "reference_only": true,
+              "scope": "Unpaired marginal reference. The two arms share evaluation units."
+            },
+            "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+            "wilson_95ci_treatment_pct": [
+              1.49,
+              35.39
+            ],
+            "wilson_95ci_control_pct": [
+              0.0,
+              24.25
+            ],
+            "bca_95ci_diff_pct": [
+              0.0,
+              41.67
+            ]
+          },
+          "import_recall_mean_treat": 89.73,
+          "import_recall_mean_ctrl": 77.22,
+          "import_recall_paired": {
+            "n_pairs": 12,
+            "n_positive": 3,
+            "n_negative": 1,
+            "mean_diff": 12.508333,
+            "sd_diff": 35.636,
+            "cohens_dz": 0.351,
+            "bca_95ci": [
+              -2.775,
+              33.35
+            ],
+            "perm_mode": "exact_2^12",
+            "p_perm_two_sided": 0.25,
+            "wilcoxon_w_plus": 9.0,
+            "p_wilcoxon_two_sided": 0.185876732365876,
+            "p_sign_two_sided": 0.625
+          },
+          "symbol_recall_mean_treat": 83.27,
+          "symbol_recall_mean_ctrl": 64.1,
+          "symbol_recall_paired": {
+            "n_pairs": 12,
+            "n_positive": 9,
+            "n_negative": 2,
+            "mean_diff": 19.166667,
+            "sd_diff": 25.20838,
+            "cohens_dz": 0.7603,
+            "bca_95ci": [
+              4.133333,
+              31.458333
+            ],
+            "perm_mode": "exact_2^12",
+            "p_perm_two_sided": 0.0302734375,
+            "wilcoxon_w_plus": 56.5,
+            "p_wilcoxon_two_sided": 0.03966867046306656,
+            "p_sign_two_sided": 0.0654296875
+          }
+        },
+        "schema_vs_wake_only": {
+          "unseen_pytest_pass": {
+            "n": 12,
+            "k_treatment": 1,
+            "k_control": 0,
+            "pct_treatment": 8.33,
+            "pct_control": 0.0,
+            "difference_pp": 8.33,
+            "unit": "repository-stage task within one fitted model",
+            "pairing_source": "observed_matched_keys",
+            "both_success_bounds_from_margins": [
+              0,
+              0
+            ],
+            "mcnemar": {
+              "b_10": 1,
+              "c_01": 0,
+              "n_discordant": 1,
+              "p_two_sided": 1.0,
+              "p_one_sided_greater": 0.5,
+              "mode": "exact_conditional_binomial",
+              "pairing_source": "observed_matched_keys",
+              "unit": "repository-stage task within one fitted model",
+              "null": "Conditional on the discordant pairs, their signs are independent fair coin flips under the null.",
+              "reference_only": false
+            },
+            "fisher": {
+              "table": [
+                [
+                  1,
+                  11
+                ],
+                [
+                  0,
+                  12
+                ]
+              ],
+              "rate_treatment": 0.083333,
+              "rate_control": 0.0,
+              "risk_difference": 0.083333,
+              "p_two_sided": 1.0,
+              "p_one_sided_greater": 0.5,
+              "odds_ratio_raw": null,
+              "odds_ratio_haldane": 3.2609,
+              "reference_only": true,
+              "scope": "Unpaired marginal reference. The two arms share evaluation units."
+            },
+            "interval_scope": "Marginal Wilson and paired BCa intervals assume independent sampled units.",
+            "wilson_95ci_treatment_pct": [
+              1.49,
+              35.39
+            ],
+            "wilson_95ci_control_pct": [
+              0.0,
+              24.25
+            ],
+            "bca_95ci_diff_pct": [
+              0.0,
+              41.67
+            ]
+          },
+          "import_recall_mean_treat": 89.73,
+          "import_recall_mean_ctrl": 54.58,
+          "import_recall_paired": {
+            "n_pairs": 12,
+            "n_positive": 8,
+            "n_negative": 1,
+            "mean_diff": 35.141667,
+            "sd_diff": 43.931982,
+            "cohens_dz": 0.7999,
+            "bca_95ci": [
+              10.283333,
+              58.191667
+            ],
+            "perm_mode": "exact_2^12",
+            "p_perm_two_sided": 0.02734375,
+            "wilcoxon_w_plus": 39.5,
+            "p_wilcoxon_two_sided": 0.0500056356001502,
+            "p_sign_two_sided": 0.0390625
+          },
+          "symbol_recall_mean_treat": 83.27,
+          "symbol_recall_mean_ctrl": 41.46,
+          "symbol_recall_paired": {
+            "n_pairs": 12,
+            "n_positive": 10,
+            "n_negative": 0,
+            "mean_diff": 41.808333,
+            "sd_diff": 27.451592,
+            "cohens_dz": 1.523,
+            "bca_95ci": [
+              26.533333,
+              56.083333
+            ],
+            "perm_mode": "exact_2^12",
+            "p_perm_two_sided": 0.001953125,
+            "wilcoxon_w_plus": 55.0,
+            "p_wilcoxon_two_sided": 0.005921537024148712,
+            "p_sign_two_sided": 0.001953125
+          }
+        }
+      }
+    }
+  },
+  "breakthrough_b_zerobuf_contrastive": {
+    "scope": "Pooled Fisher values assume independent dream rows. Shared model states and repeated dreams limit them to row-level references.",
+    "pooled_cycle2_all_j40_contrastive_vs_naive": {
+      "table": [
+        [
+          84,
+          547
+        ],
+        [
+          36,
+          604
+        ]
+      ],
+      "rate_treatment": 0.133122,
+      "rate_control": 0.05625,
+      "risk_difference": 0.076872,
+      "p_two_sided": 3.1582888058520133e-06,
+      "p_one_sided_greater": 1.724974961059018e-06,
+      "odds_ratio_raw": 2.5765,
+      "odds_ratio_haldane": 2.5561
+    },
+    "pooled_cycle2_kept_j40_contrastive_vs_naive": {
+      "table": [
+        [
+          33,
+          67
+        ],
+        [
+          11,
+          60
+        ]
+      ],
+      "rate_treatment": 0.33,
+      "rate_control": 0.15493,
+      "risk_difference": 0.17507,
+      "p_two_sided": 0.012593944441324861,
+      "p_one_sided_greater": 0.007297184093776161,
+      "odds_ratio_raw": 2.6866,
+      "odds_ratio_haldane": 2.611
+    },
+    "qwen3_4b_n600": {
+      "file": "results/zerobuf_ortho_qwen3-4b_n600.json",
+      "model": "Qwen/Qwen3-4B",
+      "stored_prompt_bytes_zerobuf": 0,
+      "stored_prompt_bytes_upper": 143412,
+      "cycle2_all_j40_contrastive_vs_naive": {
+        "table": [
+          [
+            40,
+            277
+          ],
+          [
+            10,
+            310
+          ]
+        ],
+        "rate_treatment": 0.126183,
+        "rate_control": 0.03125,
+        "risk_difference": 0.094933,
+        "p_two_sided": 6.203471884780136e-06,
+        "p_one_sided_greater": 4.798360000266821e-06,
+        "odds_ratio_raw": 4.4765,
+        "odds_ratio_haldane": 4.3158
+      },
+      "cycle2_kept_j40_contrastive_vs_naive": {
+        "table": [
+          [
+            16,
+            14
+          ],
+          [
+            2,
+            12
+          ]
+        ],
+        "rate_treatment": 0.533333,
+        "rate_control": 0.142857,
+        "risk_difference": 0.390476,
+        "p_two_sided": 0.021031388139131055,
+        "p_one_sided_greater": 0.01456643749839,
+        "odds_ratio_raw": 6.8571,
+        "odds_ratio_haldane": 5.6897
+      },
+      "cycle2_all_j40_ortho_zb_vs_naive": {
+        "table": [
+          [
+            27,
+            292
+          ],
+          [
+            10,
+            310
+          ]
+        ],
+        "rate_treatment": 0.084639,
+        "rate_control": 0.03125,
+        "risk_difference": 0.053389,
+        "p_two_sided": 0.003906792993118458,
+        "p_one_sided_greater": 0.002920895677736666,
+        "odds_ratio_raw": 2.8664,
+        "odds_ratio_haldane": 2.7802
+      },
+      "wilson_95ci_contrastive_all_j40_pct": [
+        9.41,
+        16.73
+      ],
+      "wilson_95ci_naive_all_j40_pct": [
+        1.71,
+        5.66
+      ],
+      "kl_summary": {
+        "naive_kl": 0.00926,
+        "contrastive_kl": 0.00815,
+        "ortho_zerobuf_kl": 0.00446,
+        "prompted_upper_kl": 0.01861,
+        "ortho_zb_vs_upper_kl_ratio": 4.173,
+        "ortho_zb_vs_naive_kl_ratio": 2.076
+      }
+    },
+    "smollm2_1_7b_n900": {
+      "file": "results/zerobuf_sleep_smollm2-1.7b_n900_w300.json",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "stored_prompt_bytes_zerobuf": 0,
+      "stored_prompt_bytes_upper": 198969,
+      "cycle2_all_j40_contrastive_vs_naive": {
+        "table": [
+          [
+            44,
+            270
+          ],
+          [
+            26,
+            294
+          ]
+        ],
+        "rate_treatment": 0.140127,
+        "rate_control": 0.08125,
+        "risk_difference": 0.058877,
+        "p_two_sided": 0.022128848389950544,
+        "p_one_sided_greater": 0.012362028454288704,
+        "odds_ratio_raw": 1.8427,
+        "odds_ratio_haldane": 1.8282
+      },
+      "cycle2_kept_j40_contrastive_vs_naive": {
+        "table": [
+          [
+            17,
+            53
+          ],
+          [
+            9,
+            48
+          ]
+        ],
+        "rate_treatment": 0.242857,
+        "rate_control": 0.157895,
+        "risk_difference": 0.084962,
+        "p_two_sided": 0.2744893947660904,
+        "p_one_sided_greater": 0.16892264392370657,
+        "odds_ratio_raw": 1.7107,
+        "odds_ratio_haldane": 1.6699
+      },
+      "cycle2_all_j40_ortho_zb_vs_naive": {
+        "table": [
+          [
+            29,
+            288
+          ],
+          [
+            26,
+            294
+          ]
+        ],
+        "rate_treatment": 0.091483,
+        "rate_control": 0.08125,
+        "risk_difference": 0.010233,
+        "p_two_sided": 0.6741262102310366,
+        "p_one_sided_greater": 0.37506398644502387,
+        "odds_ratio_raw": 1.1386,
+        "odds_ratio_haldane": 1.1364
+      },
+      "wilson_95ci_contrastive_all_j40_pct": [
+        10.61,
+        18.29
+      ],
+      "wilson_95ci_naive_all_j40_pct": [
+        5.6,
+        11.64
+      ],
+      "kl_summary": {
+        "naive_kl": 0.01042,
+        "contrastive_kl": 0.00989,
+        "ortho_zerobuf_kl": 0.01032,
+        "prompted_upper_kl": 0.0085,
+        "ortho_zb_vs_upper_kl_ratio": 0.824,
+        "ortho_zb_vs_naive_kl_ratio": 1.01
+      }
+    }
+  },
+  "breakthrough_a_ortho_sleep_30cycles": {
+    "scope": "Checkpoint pairs within a trajectory are sequential. All sign tests, permutations and intervals here are independent-checkpoint reference calculations only.",
+    "pooled_20_cycles_vs_unprojected_svd_kl": {
+      "n_pairs": 20,
+      "n_positive": 18,
+      "n_negative": 1,
+      "mean_diff": 0.013398,
+      "sd_diff": 0.007814,
+      "cohens_dz": 1.7146,
+      "bca_95ci": [
+        0.010067,
+        0.016802
+      ],
+      "perm_mode": "monte_carlo_10000",
+      "p_perm_two_sided": 9.999000099990002e-05,
+      "wilcoxon_w_plus": 189.0,
+      "p_wilcoxon_two_sided": 0.0001681264441309774,
+      "p_sign_two_sided": 7.62939453125e-05
+    },
+    "pooled_30_cycles_vs_v1_soft_rollover": {
+      "n_pairs": 30,
+      "n_positive": 30,
+      "n_negative": 0,
+      "mean_diff": 0.008235,
+      "sd_diff": 0.004362,
+      "cohens_dz": 1.888,
+      "bca_95ci": [
+        0.006678,
+        0.009741
+      ],
+      "perm_mode": "monte_carlo_10000",
+      "p_perm_two_sided": 9.999000099990002e-05,
+      "wilcoxon_w_plus": 465.0,
+      "p_wilcoxon_two_sided": 1.8253714563612144e-06,
+      "p_sign_two_sided": 1.862645149230957e-09
+    },
+    "per_benchmark": {
+      "qwen3_4b_n5000_vs_unprojected": {
+        "n_pairs": 10,
+        "n_positive": 9,
+        "n_negative": 0,
+        "mean_diff": 0.012987,
+        "sd_diff": 0.007756,
+        "cohens_dz": 1.6745,
+        "bca_95ci": [
+          0.008397,
+          0.017327
+        ],
+        "perm_mode": "exact_2^10",
+        "p_perm_two_sided": 0.00390625,
+        "wilcoxon_w_plus": 45.0,
+        "p_wilcoxon_two_sided": 0.009151688852650077,
+        "p_sign_two_sided": 0.00390625
+      },
+      "qwen3_4b_n5000_vs_v1_soft": {
+        "n_pairs": 10,
+        "n_positive": 10,
+        "n_negative": 0,
+        "mean_diff": 0.008064,
+        "sd_diff": 0.004007,
+        "cohens_dz": 2.0124,
+        "bca_95ci": [
+          0.005311,
+          0.010131
+        ],
+        "perm_mode": "exact_2^10",
+        "p_perm_two_sided": 0.001953125,
+        "wilcoxon_w_plus": 55.0,
+        "p_wilcoxon_two_sided": 0.005921537024148712,
+        "p_sign_two_sided": 0.001953125
+      },
+      "smollm2_1_7b_n3000_vs_unprojected": {
+        "n_pairs": 10,
+        "n_positive": 9,
+        "n_negative": 1,
+        "mean_diff": 0.01381,
+        "sd_diff": 0.00827,
+        "cohens_dz": 1.67,
+        "bca_95ci": [
+          0.008998,
+          0.018697
+        ],
+        "perm_mode": "exact_2^10",
+        "p_perm_two_sided": 0.00390625,
+        "wilcoxon_w_plus": 54.0,
+        "p_wilcoxon_two_sided": 0.008045237486561697,
+        "p_sign_two_sided": 0.021484375
+      },
+      "smollm2_1_7b_n3000_vs_v1_soft": {
+        "n_pairs": 10,
+        "n_positive": 10,
+        "n_negative": 0,
+        "mean_diff": 0.007398,
+        "sd_diff": 0.004791,
+        "cohens_dz": 1.544,
+        "bca_95ci": [
+          0.004813,
+          0.010434
+        ],
+        "perm_mode": "exact_2^10",
+        "p_perm_two_sided": 0.001953125,
+        "wilcoxon_w_plus": 55.0,
+        "p_wilcoxon_two_sided": 0.005921537024148712,
+        "p_sign_two_sided": 0.001953125
+      },
+      "smollm2_1_7b_n5000_vs_v1_soft": {
+        "n_pairs": 10,
+        "n_positive": 10,
+        "n_negative": 0,
+        "mean_diff": 0.009243,
+        "sd_diff": 0.004511,
+        "cohens_dz": 2.049,
+        "bca_95ci": [
+          0.006309,
+          0.011605
+        ],
+        "perm_mode": "exact_2^10",
+        "p_perm_two_sided": 0.001953125,
+        "wilcoxon_w_plus": 55.0,
+        "p_wilcoxon_two_sided": 0.005921537024148712,
+        "p_sign_two_sided": 0.001953125
+      }
+    }
+  }
+}

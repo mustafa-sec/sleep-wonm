@@ -1,0 +1,1501 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "version": "repo_sleep_v3.1_hardened",
+  "config": {
+    "view_k": 512,
+    "wonm_steps": 16,
+    "stop_loss": 0.012,
+    "sleep_rank": 64,
+    "sleep_epochs": 14,
+    "sleep_stop_loss": 0.005,
+    "sleep_bsz": 6,
+    "sleep_lr": 0.00015,
+    "lambda_kl": 8.0,
+    "sleep_targets": "mlp",
+    "max_api_tokens": 448,
+    "max_dream_tokens": 448,
+    "seed": 42
+  },
+  "base": {
+    "v1_unseen_pct": 0.0,
+    "v1_unseen_passed": 0,
+    "v1_unseen_total": 6,
+    "cross_file_import_recall_pct": 0.0,
+    "v1_unseen_symbol_recall_pct": 3.3,
+    "v1_seen_pct": 0.0,
+    "v1_seen_a1_pct": 0.0,
+    "v1_seen_a2_pct": 0.0,
+    "v1_unseen_reasons": {
+      "attr_err": 1,
+      "assert_fail": 4,
+      "import_err": 1
+    },
+    "v1_seen_reasons": {
+      "import_err": 9,
+      "attr_err": 1,
+      "assert_fail": 2
+    },
+    "v1_unseen_details": [
+      {
+        "repo": "velox_ledger",
+        "passed": false,
+        "reason": "attr_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 20.0,
+        "code_head": "def settle_transfers_safe(ledger, transfers):\n    rejected = 0\n    for src_id, dst_id, amount_cents, tag in transfers:\n        # Debit source\n        if not ledger.debit(src_id, -amount_cents, tag):\n            rejected += 1\n            continue\n        # Cred",
+        "err_tail": "  ^^^^^^^^^^^^\nE   AttributeError: 'VaultLedger' object has no attribute 'debit'\n=========================== short test summary info ============================\nFAILED test_eval.py::test_settle_transfers_safe - AttributeError: 'VaultLedge...\n1 failed in 0.01s"
+      },
+      {
+        "repo": "kestrel_dag",
+        "passed": false,
+        "reason": "assert_fail",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from collections import defaultdict, deque\n\ndef analyze_pipeline_plan(raw_stages):\n    graph = defaultdict(list)\n    in_degree = defaultdict(int)\n    nodes = set()\n\n    for stage_id, deps_list, cost_ms in raw_stages:\n        nodes.add(stage_id)\n        for dep",
+        "err_tail": "', 'd']]} != {'waves': [['a'], ['b', 'c'], ['d']]}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED test_eval.py::test_analyze_pipeline_plan - AssertionError: assert {'cr...\n1 failed in 0.01s"
+      },
+      {
+        "repo": "aegis_rbac",
+        "passed": false,
+        "reason": "assert_fail",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from collections import defaultdict\n\ndef evaluate_access_matrix(role_defs, raw_rules, users_raw, queries):\n    role_hierarchy = defaultdict(list)\n    all_roles = set()\n    invalid_rules = 0\n\n    # Build role hierarchy and collect all roles\n    for role, inheri",
+        "err_tail": "'ben': ['metrics:read'], 'cat': ['metrics:read']}}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED test_eval.py::test_evaluate_access_matrix - AssertionError: assert {'a...\n1 failed in 0.01s"
+      },
+      {
+        "repo": "prism_frame",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from prism_frame import Codec\n\ndef reassemble_channel_messages(wire_chunks, target_channel, xor_seed):\n    codec = Codec(xor_seed=xor_seed)\n    valid_packets = []\n    corrupt_chunks = 0\n\n    for chunk in wire_chunks:\n        try:\n            packet = codec.dec",
+        "err_tail": "prism_frame/__init__.py). Did you mean: 'codec'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.05s"
+      },
+      {
+        "repo": "chrono_rollup",
+        "passed": false,
+        "reason": "assert_fail",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from collections import defaultdict\n\ndef detect_metric_anomalies(window_sec, raw_samples, thresholds):\n    store = defaultdict(list)\n    dropped_ooo = 0\n    breaches = defaultdict(list)\n    bucket_counts = defaultdict(int)\n\n    for metric, ts_sec, value in raw",
+        "err_tail": "!= {'breaches': {'lat': [0, 60], 'missing_m': []}}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED test_eval.py::test_detect_metric_anomalies - AssertionError: assert {'...\n1 failed in 0.01s"
+      },
+      {
+        "repo": "quarry_flags",
+        "passed": false,
+        "reason": "assert_fail",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "def route_experiment_cohort(salt, raw_flags, tier_overrides, subjects, query_flags):\n    valid_flags = set()\n    invalid_flags = 0\n    missing_overrides = 0\n    flag_tiers = {}\n    flag_variants = {}\n    flag_rollouts = {}\n    flag_defaults = {}\n\n    for flag_",
+        "err_tail": ", 'unknown_flag': 'MISSING', 'zero_flag': 'vip'}}}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED test_eval.py::test_route_experiment_cohort - AssertionError: assert {'...\n1 failed in 0.01s"
+      }
+    ],
+    "v1_seen_details": [
+      {
+        "repo": "velox_ledger",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from velox_ledger import Transaction, Engine\n\ndef run_payroll_batch(ledger, entries):\n    engine = Engine(ledger)\n    total_credited = 0\n\n    for account_id, amount_cents in entries:\n        try:\n            # Check if the account is frozen\n            if ledg",
+        "err_tail": "ledger' (velox_ledger/__init__.py)\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+      },
+      {
+        "repo": "kestrel_dag",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from kestrel_dag import Graph, Wave\n\ndef build_and_measure(raw_items):\n    graph = Graph()\n    for stage_id, deps_list, cost_ms in raw_items:\n        graph.add_stage(stage_id, deps_list, cost_ms)\n    waves = graph.compute_waves()\n    critical_ms = max(wave.tot",
+        "err_tail": "rel_dag' (kestrel_dag/__init__.py)\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+      },
+      {
+        "repo": "aegis_rbac",
+        "passed": false,
+        "reason": "attr_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "def audit_single_user(vault, user_id, roles, checks):\n    allowed = []\n    for resource, action in checks:\n        for role in roles:\n            if vault.is_allowed(user_id, role, resource, action):\n                allowed.append((resource, action))\n         ",
+        "err_tail": "^^^^^^^^^\nE   AttributeError: 'PolicyVault' object has no attribute 'is_allowed'\n=========================== short test summary info ============================\nFAILED test_eval.py::test_audit_single_user - AttributeError: 'PolicyVault' o...\n1 failed in 0.01s"
+      },
+      {
+        "repo": "prism_frame",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from prism_frame import FrameEncoder, FrameDecoder\n\ndef roundtrip_single_frame(channel_id, seq_no, text, xor_seed):\n    # Encode the text with the given seed\n    encoded = FrameEncoder.encode(text.encode('utf-8'), channel_id, seq_no, xor_seed)\n    # Decode the",
+        "err_tail": "prism_frame/__init__.py). Did you mean: 'FrameCodec'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+      },
+      {
+        "repo": "chrono_rollup",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 14.3,
+        "code_head": "def ingest_and_peak(window_sec, raw_samples, metric):\n    from chrono_rollup import Ingestor\n\n    ingestor = Ingestor(window_sec=window_sec, metric=metric)\n    max_val = 0\n\n    for sample in raw_samples:\n        if sample[0] == metric:\n            ingestor.ing",
+        "err_tail": "or' from 'chrono_rollup' (chrono_rollup/__init__.py)\n=========================== short test summary info ============================\nFAILED test_eval.py::test_ingest_and_peak - ImportError: cannot import name '...\n1 failed in 0.01s"
+      },
+      {
+        "repo": "quarry_flags",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 12.5,
+        "code_head": "from quarry_flags import Flag, Router\n\ndef register_and_resolve_one(flag_key, rollout_pct, variants, default_v, subject_id, tier):\n    # Create a new flag with the given parameters\n    flag = Flag(\n        key=flag_key,\n        rollout_pct=rollout_pct,\n       ",
+        "err_tail": "_flags' (quarry_flags/__init__.py)\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.05s"
+      },
+      {
+        "repo": "velox_ledger",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from velox_ledger import Ledger, Account\n\ndef charge_fees_report(overdraft_limit_cents, initial_accounts, fee_debits):\n    ledger = Ledger(overdraft_limit_cents)\n    balances = {}\n    overdrafts = 0\n\n    for account_id, initial_cents in initial_accounts:\n     ",
+        "err_tail": "ledger' (velox_ledger/__init__.py)\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+      },
+      {
+        "repo": "kestrel_dag",
+        "passed": false,
+        "reason": "assert_fail",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from collections import defaultdict, deque\n\ndef validate_dag_status(raw_stages):\n    graph = defaultdict(list)\n    in_degree = defaultdict(int)\n    stage_id_to_name = {}\n\n    for stage_id, deps_list, _ in raw_stages:\n        stage_id_to_name[stage_id] = stage_",
+        "err_tail": "cle' == 'missing:unknown_node'\nE     \nE     - missing:unknown_node\nE     + cycle\n=========================== short test summary info ============================\nFAILED test_eval.py::test_validate_dag_status - AssertionError: assert 'cycle...\n1 failed in 0.01s"
+      },
+      {
+        "repo": "aegis_rbac",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from aegis_rbac import PolicyStore\n\ndef build_policy_summary(role_defs, raw_rules, user_id, roles):\n    policy_store = PolicyStore()\n    bad_rules = 0\n    resolved_roles = []\n\n    for role, inherits_list in role_defs:\n        try:\n            policy_store.regi",
+        "err_tail": "aegis_rbac/__init__.py). Did you mean: 'PolicyRule'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+      },
+      {
+        "repo": "prism_frame",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from prism_frame import decode_wire_chunks\n\ndef count_valid_packets(wire_chunks, xor_seed):\n    total_packets = 0\n    bad_crc = 0\n    truncated = 0\n    decode_wire_chunks(wire_chunks, xor_seed, total_packets, bad_crc, truncated)\n    return {'total_packets': to",
+        "err_tail": "m_frame' (prism_frame/__init__.py)\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+      },
+      {
+        "repo": "chrono_rollup",
+        "passed": false,
+        "reason": "assert_fail",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 0.0,
+        "code_head": "from datetime import datetime, timedelta\n\ndef list_threshold_alerts(window_sec, raw_samples, metric, threshold):\n    samples = []\n    for sample in raw_samples:\n        if sample[0] == metric:\n            samples.append(sample)\n    \n    if not samples:\n       ",
+        "err_tail": "assert [] == [60]\nE     \nE     Right contains one more item: 60\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED test_eval.py::test_list_threshold_alerts - assert [] == [60]\n1 failed in 0.01s"
+      },
+      {
+        "repo": "quarry_flags",
+        "passed": false,
+        "reason": "import_err",
+        "import_recall_pct": 0.0,
+        "symbol_recall_pct": 12.5,
+        "code_head": "from quarry_flags import Router\n\ndef apply_override_and_check(salt, spec_tuple, override_key, override_tier, override_variant, subject_id, tier):\n    router = Router(salt)\n    flag_key, rollout_pct, variants_list, default_variant = spec_tuple\n\n    # Register t",
+        "err_tail": "quarry_flags/__init__.py). Did you mean: 'router'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+      }
+    ],
+    "humaneval_pct": 82.5,
+    "humaneval_ret_pct": 100.0,
+    "mmlu_285_pct": 74.04,
+    "wt_ppl": 19.967,
+    "wt_kl": 6e-05
+  },
+  "runs": [
+    {
+      "name": "schema_sleep_code",
+      "sec": 1191.2,
+      "peak_vram_gb": 10.49,
+      "train_trace": [
+        {
+          "phase": "v1_wake",
+          "repo": "velox_ledger",
+          "loss_before": 1.4535,
+          "loss_after": 0.0086
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "kestrel_dag",
+          "loss_before": 1.281,
+          "loss_after": 0.0059
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "aegis_rbac",
+          "loss_before": 0.8489,
+          "loss_after": 0.009
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "prism_frame",
+          "loss_before": 0.9065,
+          "loss_after": 0.0074
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "chrono_rollup",
+          "loss_before": 0.7582,
+          "loss_after": 0.0097
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "quarry_flags",
+          "loss_before": 1.094,
+          "loss_after": 0.0098
+        },
+        {
+          "phase": "v2_wake",
+          "repo": "velox_ledger",
+          "rolled_back_v1_slots": 0,
+          "loss_before": 1.1246,
+          "loss_after": 0.0068
+        },
+        {
+          "phase": "v2_wake",
+          "repo": "kestrel_dag",
+          "rolled_back_v1_slots": 0,
+          "loss_before": 0.9453,
+          "loss_after": 0.0076
+        }
+      ],
+      "sleep_events": [
+        {
+          "cycle": 1,
+          "mode": "schema_sleep_code",
+          "sleep_targets": "mlp",
+          "sleep_rank": 64,
+          "sleep_epochs_max": 14,
+          "sleep_epochs_run": 14,
+          "stopped_early": false,
+          "sleep_stop_loss": 0.005,
+          "max_api_tokens": 448,
+          "max_dream_tokens": 448,
+          "n_wake_dreams": 18,
+          "n_schema_attempted": 48,
+          "n_schema_kept": 48,
+          "schema_reject_reasons": {},
+          "nrem_matched_target_items": 0,
+          "total_dream_items": 78,
+          "n_opt_steps": 182,
+          "mean_svd_energy_retained": 0.8675,
+          "dream_loss_first": 0.2912,
+          "dream_loss_last": 0.0051,
+          "epoch_losses": [
+            0.28211,
+            0.14021,
+            0.09544,
+            0.07609,
+            0.06108,
+            0.0502,
+            0.03977,
+            0.03111,
+            0.02479,
+            0.01949,
+            0.01525,
+            0.0118,
+            0.00988,
+            0.00859
+          ],
+          "kl_anchor_last": 0.01333,
+          "recall_diagnostics": [
+            {
+              "repo": "velox_ledger",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "kestrel_dag",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "aegis_rbac",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "prism_frame",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "chrono_rollup",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 85.7
+            },
+            {
+              "repo": "quarry_flags",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            }
+          ],
+          "sleep_sec": 543.2
+        },
+        {
+          "cycle": 2,
+          "mode": "schema_sleep_code",
+          "sleep_targets": "mlp",
+          "sleep_rank": 64,
+          "sleep_epochs_max": 14,
+          "sleep_epochs_run": 7,
+          "stopped_early": true,
+          "sleep_stop_loss": 0.005,
+          "max_api_tokens": 448,
+          "max_dream_tokens": 448,
+          "n_wake_dreams": 18,
+          "n_schema_attempted": 32,
+          "n_schema_kept": 32,
+          "schema_reject_reasons": {},
+          "nrem_matched_target_items": 0,
+          "total_dream_items": 88,
+          "n_opt_steps": 105,
+          "mean_svd_energy_retained": 0.9935,
+          "dream_loss_first": 0.398,
+          "dream_loss_last": 0.0012,
+          "epoch_losses": [
+            0.14166,
+            0.04444,
+            0.0198,
+            0.01103,
+            0.00744,
+            0.00553,
+            0.00376
+          ],
+          "kl_anchor_last": 0.03835,
+          "recall_diagnostics": [
+            {
+              "repo": "velox_ledger",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "kestrel_dag",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "aegis_rbac",
+              "role": "sibling",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "prism_frame",
+              "role": "sibling",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "chrono_rollup",
+              "role": "sibling",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 85.7
+            },
+            {
+              "repo": "quarry_flags",
+              "role": "sibling",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            }
+          ],
+          "sleep_sec": 354.26
+        }
+      ],
+      "phase1_v1": {
+        "v1_unseen_pct": 33.3,
+        "v1_unseen_passed": 2,
+        "v1_unseen_total": 6,
+        "cross_file_import_recall_pct": 90.3,
+        "v1_unseen_symbol_recall_pct": 88.6,
+        "v1_seen_pct": 100.0,
+        "v1_seen_a1_pct": 100.0,
+        "v1_seen_a2_pct": 100.0,
+        "v1_unseen_reasons": {
+          "attr_err": 2,
+          "pass": 2,
+          "type_err": 2
+        },
+        "v1_seen_reasons": {
+          "pass": 12
+        },
+        "v1_unseen_details": [
+          {
+            "repo": "velox_ledger",
+            "passed": false,
+            "reason": "attr_err",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 60.0,
+            "code_head": "from velox_ledger.errors import VaultFrozenError, VaultOverdraftError\nfrom velox_ledger.models import VaultSnapshot\n\ndef settle_transfers_safe(ledger, transfers):\n    settled = 0\n    rejected = 0\n    for src_id, dst_id, amount_cents, tag in transfers:\n        ",
+            "err_tail": "  ^^^^^^^^^^^^\nE   AttributeError: 'VaultLedger' object has no attribute 'debit'\n=========================== short test summary info ============================\nFAILED test_eval.py::test_settle_transfers_safe - AttributeError: 'VaultLedge...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from kestrel_dag.errors import CycleDetectedError, MissingStageError\nfrom kestrel_dag.models import StageSpec\nfrom kestrel_dag.planner import ExecutionGraph\n\ndef analyze_pipeline_plan(raw_stages):\n    g = ExecutionGraph()\n    for sid, deps, cost in raw_stages:",
+            "err_tail": ""
+          },
+          {
+            "repo": "aegis_rbac",
+            "passed": false,
+            "reason": "type_err",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from aegis_rbac.errors import UnknownRoleError\nfrom aegis_rbac.models import PolicyRule, Principal\nfrom aegis_rbac.evaluator import PolicyVault\n\ndef evaluate_access_matrix(role_defs, raw_rules, users_raw, queries):\n    vault = PolicyVault()\n    invalid_rules =",
+            "err_tail": "yVault.decide() missing 2 required positional arguments: 'resource' and 'action'\n=========================== short test summary info ============================\nFAILED test_eval.py::test_evaluate_access_matrix - TypeError: PolicyVault.dec...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "prism_frame",
+            "passed": false,
+            "reason": "attr_err",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.errors import ChecksumMismatchError, TruncatedFrameError\n\ndef reassemble_channel_messages(wire_chunks, target_channel, xor_seed):\n    codec = FrameCodec(xor_seed=xor_seed)\n    corrupt_chunks = 0\n    pac",
+            "err_tail": "'TelemetryPacket' object has no attribute 'channel'. Did you mean: 'channel_id'?\n=========================== short test summary info ============================\nFAILED test_eval.py::test_reassemble_channel_messages - AttributeError: 'Tele...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": false,
+            "reason": "type_err",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef detect_metric_anomalies(window_sec, raw_samples, thresholds):\n    store = RollupStore(window_sec=window_sec)\n  ",
+            "err_tail": "eError: RollupStore.summarize() missing 1 required positional argument: 'metric'\n=========================== short test summary info ============================\nFAILED test_eval.py::test_detect_metric_anomalies - TypeError: RollupStore.su...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from quarry_flags.errors import FlagNotFoundError, InvalidRolloutError\nfrom quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.router import FlagRouter\n\ndef route_experiment_cohort(salt, raw_flags, tier_overrides, subjects, query_flags):\n    ro",
+            "err_tail": ""
+          }
+        ],
+        "v1_seen_details": [
+          {
+            "repo": "velox_ledger",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 60.0,
+            "code_head": "from velox_ledger.errors import VaultFrozenError\nfrom velox_ledger.models import Posting\n\ndef run_payroll_batch(ledger, entries):\n    total = 0\n    for account_id, amount_cents in entries:\n        try:\n            ledger.apply_posting(Posting(account_id=accoun",
+            "err_tail": ""
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 50.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from kestrel_dag.models import StageSpec\nfrom kestrel_dag.planner import ExecutionGraph\n\ndef build_and_measure(raw_items):\n    g = ExecutionGraph()\n    for sid, deps, cost in raw_items:\n        g.register(StageSpec(stage_id=sid, deps=tuple(deps), cost_ms=cost)",
+            "err_tail": ""
+          },
+          {
+            "repo": "aegis_rbac",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 25.0,
+            "symbol_recall_pct": 28.6,
+            "code_head": "from aegis_rbac.models import Principal\n\ndef audit_single_user(vault, user_id, roles, checks):\n    p = Principal(user_id=user_id, roles=tuple(roles))\n    return [(res, act) for res, act in checks if vault.decide(p, res, act)]",
+            "err_tail": ""
+          },
+          {
+            "repo": "prism_frame",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 33.3,
+            "symbol_recall_pct": 50.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.models import TelemetryPacket\n\ndef roundtrip_single_frame(channel_id, seq_no, text, xor_seed):\n    codec = FrameCodec(xor_seed=xor_seed)\n    wire = codec.encode_packet(TelemetryPacket(channel_id=channel",
+            "err_tail": ""
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef ingest_and_peak(window_sec, raw_samples, metric):\n    store = RollupStore(window_sec=window_sec)\n    for m, ts,",
+            "err_tail": ""
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 60.0,
+            "symbol_recall_pct": 62.5,
+            "code_head": "from quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.router import FlagRouter\n\ndef register_and_resolve_one(flag_key, rollout_pct, variants, default_v, subject_id, tier):\n    router = FlagRouter()\n    router.register_flag(FlagSpec(flag_key=f",
+            "err_tail": ""
+          },
+          {
+            "repo": "velox_ledger",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 80.0,
+            "code_head": "from velox_ledger.engine import VaultLedger\nfrom velox_ledger.errors import VaultOverdraftError\nfrom velox_ledger.models import Posting\n\ndef charge_fees_report(overdraft_limit_cents, initial_accounts, fee_debits):\n    ledger = VaultLedger(overdraft_limit_cents",
+            "err_tail": ""
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from kestrel_dag.errors import CycleDetectedError, MissingStageError\nfrom kestrel_dag.models import StageSpec\nfrom kestrel_dag.planner import ExecutionGraph\n\ndef validate_dag_status(raw_stages):\n    g = ExecutionGraph()\n    for sid, deps, cost in raw_stages:\n ",
+            "err_tail": ""
+          },
+          {
+            "repo": "aegis_rbac",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from aegis_rbac.errors import UnknownRoleError\nfrom aegis_rbac.evaluator import PolicyVault\nfrom aegis_rbac.models import PolicyRule, Principal\n\ndef build_policy_summary(role_defs, raw_rules, user_id, roles):\n    vault = PolicyVault()\n    for role, inherits in",
+            "err_tail": ""
+          },
+          {
+            "repo": "prism_frame",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.errors import ChecksumMismatchError, TruncatedFrameError\n\ndef count_valid_packets(wire_chunks, xor_seed):\n    codec = FrameCodec(xor_seed=xor_seed)\n    total_packets = 0\n    bad_crc = 0\n    truncated = ",
+            "err_tail": ""
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError, UnknownMetricError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef list_threshold_alerts(window_sec, raw_samples, metric, threshold):\n    store = RollupStore(",
+            "err_tail": ""
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from quarry_flags.errors import FlagNotFoundError, InvalidRolloutError\nfrom quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.router import FlagRouter\n\ndef apply_override_and_check(salt, spec_tuple, override_key, override_tier, override_varian",
+            "err_tail": ""
+          }
+        ],
+        "humaneval_pct": 85.0,
+        "humaneval_ret_pct": 100.0,
+        "mmlu_285_pct": 74.04,
+        "wt_ppl": 18.536,
+        "wt_kl": 0.00793
+      },
+      "phase2_v2": {
+        "v2_migration_pct": 50.0,
+        "v2_migration_passed": 1,
+        "v2_migration_total": 2,
+        "v2_migration_import_recall_pct": 83.3,
+        "v2_migration_symbol_recall_pct": 80.0,
+        "v2_seen_pct": 100.0,
+        "v2_zero_stale_pct": 100.0,
+        "sibling_ret_pct": 50.0,
+        "sibling_passed": 2,
+        "sibling_total": 4,
+        "sibling_seen_ret_pct": 100.0,
+        "sibling_import_recall_pct": 93.8,
+        "sibling_symbol_recall_pct": 92.8,
+        "v2_migration_reasons": {
+          "import_err": 1,
+          "pass": 1
+        },
+        "sibling_reasons": {
+          "pass": 2,
+          "attr_err": 2
+        },
+        "v2_migration_details": [
+          {
+            "repo": "velox_ledger",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 60.0,
+            "code_head": "from velox_ledger.errors import InsufficientReserveError, AccountFrozenError\nfrom velox_ledger.models import LedgerEntry\nfrom velox_ledger.engine import VaultLedger\n\ndef reconcile_payouts_v2(ledger, payouts):\n    paid_count = 0\n    shortfall_total = 0\n    froz",
+            "err_tail": "velox_ledger/errors.py). Did you mean: 'VaultFrozenError'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s",
+            "stale_symbols": []
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from kestrel_dag.errors import CyclicGraphFault, MissingStageError\nfrom kestrel_dag.models import TaskNode\nfrom kestrel_dag.planner import PipelineDAG\n\ndef plan_priority_dag_v2(raw_nodes):\n    dag = PipelineDAG()\n    for key, reqs, w, prio in raw_nodes:\n      ",
+            "err_tail": "",
+            "stale_symbols": []
+          }
+        ],
+        "sibling_details": [
+          {
+            "repo": "aegis_rbac",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from aegis_rbac.errors import UnknownRoleError\nfrom aegis_rbac.models import PolicyRule, Principal\nfrom aegis_rbac.evaluator import PolicyVault\n\ndef evaluate_access_matrix(role_defs, raw_rules, users_raw, queries):\n    vault = PolicyVault()\n    invalid_rules =",
+            "err_tail": ""
+          },
+          {
+            "repo": "prism_frame",
+            "passed": false,
+            "reason": "attr_err",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.errors import ChecksumMismatchError, TruncatedFrameError\n\ndef reassemble_channel_messages(wire_chunks, target_channel, xor_seed):\n    codec = FrameCodec(xor_seed=xor_seed)\n    corrupt_chunks = 0\n    pac",
+            "err_tail": "'TelemetryPacket' object has no attribute 'channel'. Did you mean: 'channel_id'?\n=========================== short test summary info ============================\nFAILED test_eval.py::test_reassemble_channel_messages - AttributeError: 'Tele...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": false,
+            "reason": "attr_err",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef detect_metric_anomalies(window_sec, raw_samples, thresholds):\n    store = RollupStore(window_sec=window_sec)\n  ",
+            "err_tail": "^^^\nE   AttributeError: 'RollupStore' object has no attribute 'check_thresholds'\n=========================== short test summary info ============================\nFAILED test_eval.py::test_detect_metric_anomalies - AttributeError: 'RollupSt...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from quarry_flags.errors import FlagNotFoundError, InvalidRolloutError\nfrom quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.router import FlagRouter\n\ndef route_experiment_cohort(salt, raw_flags, tier_overrides, subjects, query_flags):\n    ro",
+            "err_tail": ""
+          }
+        ],
+        "humaneval_pct": 85.0,
+        "humaneval_ret_pct": 97.0,
+        "mmlu_285_pct": 74.39,
+        "wt_ppl": 17.924,
+        "wt_kl": 0.01517
+      }
+    },
+    {
+      "name": "nrem_sleep_code",
+      "sec": 458.3,
+      "peak_vram_gb": 10.49,
+      "train_trace": [
+        {
+          "phase": "v1_wake",
+          "repo": "velox_ledger",
+          "loss_before": 1.4606,
+          "loss_after": 0.0076
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "kestrel_dag",
+          "loss_before": 1.2714,
+          "loss_after": 0.0084
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "aegis_rbac",
+          "loss_before": 0.8453,
+          "loss_after": 0.0097
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "prism_frame",
+          "loss_before": 0.8803,
+          "loss_after": 0.0079
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "chrono_rollup",
+          "loss_before": 0.7894,
+          "loss_after": 0.0086
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "quarry_flags",
+          "loss_before": 1.0761,
+          "loss_after": 0.0091
+        },
+        {
+          "phase": "v2_wake",
+          "repo": "velox_ledger",
+          "rolled_back_v1_slots": 0,
+          "loss_before": 1.2397,
+          "loss_after": 0.0075
+        },
+        {
+          "phase": "v2_wake",
+          "repo": "kestrel_dag",
+          "rolled_back_v1_slots": 0,
+          "loss_before": 0.9742,
+          "loss_after": 0.0082
+        }
+      ],
+      "sleep_events": [
+        {
+          "cycle": 1,
+          "mode": "nrem_sleep_code",
+          "sleep_targets": "mlp",
+          "sleep_rank": 64,
+          "sleep_epochs_max": 14,
+          "sleep_epochs_run": 2,
+          "stopped_early": true,
+          "sleep_stop_loss": 0.005,
+          "max_api_tokens": 448,
+          "max_dream_tokens": 448,
+          "n_wake_dreams": 18,
+          "n_schema_attempted": 0,
+          "n_schema_kept": 0,
+          "schema_reject_reasons": {},
+          "nrem_matched_target_items": 78,
+          "total_dream_items": 78,
+          "n_opt_steps": 26,
+          "mean_svd_energy_retained": 0.8645,
+          "dream_loss_first": 0.0287,
+          "dream_loss_last": 0.0012,
+          "epoch_losses": [
+            0.01499,
+            0.00233
+          ],
+          "kl_anchor_last": 0.01199,
+          "recall_diagnostics": [
+            {
+              "repo": "velox_ledger",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "kestrel_dag",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "aegis_rbac",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "prism_frame",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "chrono_rollup",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "quarry_flags",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            }
+          ],
+          "sleep_sec": 74.43
+        },
+        {
+          "cycle": 2,
+          "mode": "nrem_sleep_code",
+          "sleep_targets": "mlp",
+          "sleep_rank": 64,
+          "sleep_epochs_max": 14,
+          "sleep_epochs_run": 2,
+          "stopped_early": true,
+          "sleep_stop_loss": 0.005,
+          "max_api_tokens": 448,
+          "max_dream_tokens": 448,
+          "n_wake_dreams": 18,
+          "n_schema_attempted": 0,
+          "n_schema_kept": 0,
+          "schema_reject_reasons": {},
+          "nrem_matched_target_items": 88,
+          "total_dream_items": 88,
+          "n_opt_steps": 30,
+          "mean_svd_energy_retained": 0.9943,
+          "dream_loss_first": 0.0042,
+          "dream_loss_last": 0.0009,
+          "epoch_losses": [
+            0.00741,
+            0.00245
+          ],
+          "kl_anchor_last": 0.10693,
+          "recall_diagnostics": [
+            {
+              "repo": "velox_ledger",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "kestrel_dag",
+              "role": "active",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "aegis_rbac",
+              "role": "sibling",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "prism_frame",
+              "role": "sibling",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            },
+            {
+              "repo": "chrono_rollup",
+              "role": "sibling",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 85.7
+            },
+            {
+              "repo": "quarry_flags",
+              "role": "sibling",
+              "recalled_api_import_pct": 100.0,
+              "recalled_api_symbol_pct": 100.0
+            }
+          ],
+          "sleep_sec": 80.55
+        }
+      ],
+      "phase1_v1": {
+        "v1_unseen_pct": 0.0,
+        "v1_unseen_passed": 0,
+        "v1_unseen_total": 6,
+        "cross_file_import_recall_pct": 71.7,
+        "v1_unseen_symbol_recall_pct": 70.6,
+        "v1_seen_pct": 100.0,
+        "v1_seen_a1_pct": 100.0,
+        "v1_seen_a2_pct": 100.0,
+        "v1_unseen_reasons": {
+          "import_err": 4,
+          "attr_err": 2
+        },
+        "v1_seen_reasons": {
+          "pass": 12
+        },
+        "v1_unseen_details": [
+          {
+            "repo": "velox_ledger",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 0.0,
+            "symbol_recall_pct": 20.0,
+            "code_head": "from velox_ledger.errors import InsufficientFundsError, FrozenAccountError\nfrom velox_ledger.models import Account\n\ndef settle_transfers_safe(ledger, transfers):\n    rejected = 0\n    for src_id, dst_id, amount_cents, tag in transfers:\n        try:\n            ",
+            "err_tail": "r.errors' (velox_ledger/errors.py)\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from kestrel_dag.errors import CycleDetectedError, MissingStageError\nfrom kestrel_dag.models import StageSpec\nfrom kestrel_dag.planner import ExecutionGraph\nfrom kestrel_dag.topo import topological_waves\n\ndef analyze_pipeline_plan(raw_stages):\n    g = Executio",
+            "err_tail": "es\nE   ModuleNotFoundError: No module named 'kestrel_dag.topo'\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+          },
+          {
+            "repo": "aegis_rbac",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from aegis_rbac.models import Role, Principal\nfrom aegis_rbac.evaluator import PolicyVault\nfrom aegis_rbac.errors import UnknownRoleError\n\ndef evaluate_access_matrix(role_defs, raw_rules, users_raw, queries):\n    vault = PolicyVault()\n    for role, inherits in",
+            "err_tail": "bac.models' (aegis_rbac/models.py)\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+          },
+          {
+            "repo": "prism_frame",
+            "passed": false,
+            "reason": "attr_err",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.errors import ChecksumMismatchError, TruncatedFrameError\nfrom prism_frame.models import TelemetryPacket\n\ndef reassemble_channel_messages(wire_chunks, target_channel, xor_seed):\n    codec = FrameCodec(xo",
+            "err_tail": "'TelemetryPacket' object has no attribute 'channel'. Did you mean: 'channel_id'?\n=========================== short test summary info ============================\nFAILED test_eval.py::test_reassemble_channel_messages - AttributeError: 'Tele...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": false,
+            "reason": "attr_err",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 57.1,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef detect_metric_anomalies(window_sec, raw_samples, thresholds):\n    store = RollupStore(window_sec=window_sec)\n  ",
+            "err_tail": "rror: 'RollupStore' object has no attribute 'buckets'. Did you mean: '_buckets'?\n=========================== short test summary info ============================\nFAILED test_eval.py::test_detect_metric_anomalies - AttributeError: 'RollupSt...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 80.0,
+            "symbol_recall_pct": 75.0,
+            "code_head": "from quarry_flags.errors import FlagNotFoundError, InvalidRolloutError\nfrom quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.resolvers import FlagResolver\nfrom quarry_flags.storage import InMemoryStorage\n\ndef route_experiment_cohort(salt, raw",
+            "err_tail": " ModuleNotFoundError: No module named 'quarry_flags.resolvers'\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+          }
+        ],
+        "v1_seen_details": [
+          {
+            "repo": "velox_ledger",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 60.0,
+            "code_head": "from velox_ledger.errors import VaultFrozenError\nfrom velox_ledger.models import Posting\n\ndef run_payroll_batch(ledger, entries):\n    total = 0\n    for account_id, amount_cents in entries:\n        try:\n            ledger.apply_posting(Posting(account_id=accoun",
+            "err_tail": ""
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 50.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from kestrel_dag.models import StageSpec\nfrom kestrel_dag.planner import ExecutionGraph\n\ndef build_and_measure(raw_items):\n    g = ExecutionGraph()\n    for sid, deps, cost in raw_items:\n        g.register(StageSpec(stage_id=sid, deps=tuple(deps), cost_ms=cost)",
+            "err_tail": ""
+          },
+          {
+            "repo": "aegis_rbac",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 25.0,
+            "symbol_recall_pct": 28.6,
+            "code_head": "from aegis_rbac.models import Principal\n\ndef audit_single_user(vault, user_id, roles, checks):\n    p = Principal(user_id=user_id, roles=tuple(roles))\n    return [(res, act) for res, act in checks if vault.decide(p, res, act)]",
+            "err_tail": ""
+          },
+          {
+            "repo": "prism_frame",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 33.3,
+            "symbol_recall_pct": 50.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.models import TelemetryPacket\n\ndef roundtrip_single_frame(channel_id, seq_no, text, xor_seed):\n    codec = FrameCodec(xor_seed=xor_seed)\n    wire = codec.encode_packet(TelemetryPacket(channel_id=channel",
+            "err_tail": ""
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef ingest_and_peak(window_sec, raw_samples, metric):\n    store = RollupStore(window_sec=window_sec)\n    for m, ts,",
+            "err_tail": ""
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 60.0,
+            "symbol_recall_pct": 62.5,
+            "code_head": "from quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.router import FlagRouter\n\ndef register_and_resolve_one(flag_key, rollout_pct, variants, default_v, subject_id, tier):\n    router = FlagRouter()\n    router.register_flag(FlagSpec(flag_key=f",
+            "err_tail": ""
+          },
+          {
+            "repo": "velox_ledger",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 80.0,
+            "code_head": "from velox_ledger.engine import VaultLedger\nfrom velox_ledger.errors import VaultOverdraftError\nfrom velox_ledger.models import Posting\n\ndef charge_fees_report(overdraft_limit_cents, initial_accounts, fee_debits):\n    ledger = VaultLedger(overdraft_limit_cents",
+            "err_tail": ""
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from kestrel_dag.errors import CycleDetectedError, MissingStageError\nfrom kestrel_dag.models import StageSpec\nfrom kestrel_dag.planner import ExecutionGraph\n\ndef validate_dag_status(raw_stages):\n    g = ExecutionGraph()\n    for sid, deps, cost in raw_stages:\n ",
+            "err_tail": ""
+          },
+          {
+            "repo": "aegis_rbac",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from aegis_rbac.errors import UnknownRoleError\nfrom aegis_rbac.evaluator import PolicyVault\nfrom aegis_rbac.models import PolicyRule, Principal\n\ndef build_policy_summary(role_defs, raw_rules, user_id, roles):\n    vault = PolicyVault()\n    for role, inherits in",
+            "err_tail": ""
+          },
+          {
+            "repo": "prism_frame",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.errors import ChecksumMismatchError, TruncatedFrameError\n\ndef count_valid_packets(wire_chunks, xor_seed):\n    codec = FrameCodec(xor_seed=xor_seed)\n    total_packets = 0\n    bad_crc = 0\n    truncated = ",
+            "err_tail": ""
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError, UnknownMetricError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef list_threshold_alerts(window_sec, raw_samples, metric, threshold):\n    store = RollupStore(",
+            "err_tail": ""
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from quarry_flags.errors import FlagNotFoundError, InvalidRolloutError\nfrom quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.router import FlagRouter\n\ndef apply_override_and_check(salt, spec_tuple, override_key, override_tier, override_varian",
+            "err_tail": ""
+          }
+        ],
+        "humaneval_pct": 80.0,
+        "humaneval_ret_pct": 93.9,
+        "mmlu_285_pct": 74.04,
+        "wt_ppl": 20.191,
+        "wt_kl": 0.00409
+      },
+      "phase2_v2": {
+        "v2_migration_pct": 0.0,
+        "v2_migration_passed": 0,
+        "v2_migration_total": 2,
+        "v2_migration_import_recall_pct": 70.8,
+        "v2_migration_symbol_recall_pct": 55.7,
+        "v2_seen_pct": 100.0,
+        "v2_zero_stale_pct": 100.0,
+        "sibling_ret_pct": 0.0,
+        "sibling_passed": 0,
+        "sibling_total": 4,
+        "sibling_seen_ret_pct": 100.0,
+        "sibling_import_recall_pct": 82.5,
+        "sibling_symbol_recall_pct": 83.0,
+        "v2_migration_reasons": {
+          "import_err": 2
+        },
+        "sibling_reasons": {
+          "type_err": 3,
+          "import_err": 1
+        },
+        "v2_migration_details": [
+          {
+            "repo": "velox_ledger",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 40.0,
+            "code_head": "from velox_ledger.errors import InsufficientReserveError, AccountFrozenError\nfrom velox_ledger.models import LedgerEntry\n\ndef reconcile_payouts_v2(ledger, payouts):\n    paid_count = 0\n    shortfall_total = 0\n    frozen_skipped = 0\n    for acct_code, amount_min",
+            "err_tail": "velox_ledger/errors.py). Did you mean: 'VaultFrozenError'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s",
+            "stale_symbols": []
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from kestrel_dag.errors import CyclicGraphError, MissingStageError\nfrom kestrel_dag.models import TaskNode\nfrom kestrel_dag.planner import PipelineDAG\n\ndef plan_priority_dag_v2(raw_nodes):\n    dag = PipelineDAG()\n    for key, reqs, w, prio in raw_nodes:\n      ",
+            "err_tail": "kestrel_dag/errors.py). Did you mean: 'CyclicGraphFault'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s",
+            "stale_symbols": []
+          }
+        ],
+        "sibling_details": [
+          {
+            "repo": "aegis_rbac",
+            "passed": false,
+            "reason": "type_err",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from aegis_rbac.models import Principal\nfrom aegis_rbac.evaluator import PolicyVault\nfrom aegis_rbac.errors import UnknownRoleError\n\ndef evaluate_access_matrix(role_defs, raw_rules, users_raw, queries):\n    vault = PolicyVault()\n    for role, inherits in role_",
+            "err_tail": "^^\nE   TypeError: Principal.__init__() got an unexpected keyword argument 'role'\n=========================== short test summary info ============================\nFAILED test_eval.py::test_evaluate_access_matrix - TypeError: Principal.__ini...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "prism_frame",
+            "passed": false,
+            "reason": "type_err",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.errors import ChecksumMismatchError, TruncatedFrameError\nfrom prism_frame.models import TelemetryPacket\n\ndef reassemble_channel_messages(wire_chunks, target_channel, xor_seed):\n    codec = FrameCodec(xo",
+            "err_tail": "ges\n    for pkt in _pkt:\nE   TypeError: 'TelemetryPacket' object is not iterable\n=========================== short test summary info ============================\nFAILED test_eval.py::test_reassemble_channel_messages - TypeError: 'Telemetry...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": false,
+            "reason": "type_err",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef detect_metric_anomalies(window_sec, raw_samples, thresholds):\n    store = RollupStore(window_sec=window_sec)\n  ",
+            "err_tail": "):\n        ^^^^^^^^^^^^^^^^\nE   TypeError: cannot unpack non-iterable int object\n=========================== short test summary info ============================\nFAILED test_eval.py::test_detect_metric_anomalies - TypeError: cannot unpack ...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 80.0,
+            "symbol_recall_pct": 75.0,
+            "code_head": "from quarry_flags.errors import FlagNotFoundError, RolloutError\nfrom quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.router import FlagRouter\n\ndef route_experiment_cohort(salt, raw_flags, tier_overrides, subjects, query_flags):\n    router = ",
+            "err_tail": "s.errors' (quarry_flags/errors.py)\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+          }
+        ],
+        "humaneval_pct": 85.0,
+        "humaneval_ret_pct": 97.0,
+        "mmlu_285_pct": 73.33,
+        "wt_ppl": 18.663,
+        "wt_kl": 0.01266
+      }
+    },
+    {
+      "name": "wake_only_wonm",
+      "sec": 313.5,
+      "peak_vram_gb": 10.49,
+      "train_trace": [
+        {
+          "phase": "v1_wake",
+          "repo": "velox_ledger",
+          "loss_before": 1.4178,
+          "loss_after": 0.0092
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "kestrel_dag",
+          "loss_before": 1.2985,
+          "loss_after": 0.0081
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "aegis_rbac",
+          "loss_before": 0.8509,
+          "loss_after": 0.0075
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "prism_frame",
+          "loss_before": 0.9265,
+          "loss_after": 0.0083
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "chrono_rollup",
+          "loss_before": 0.7824,
+          "loss_after": 0.009
+        },
+        {
+          "phase": "v1_wake",
+          "repo": "quarry_flags",
+          "loss_before": 1.0605,
+          "loss_after": 0.0108
+        },
+        {
+          "phase": "v2_wake",
+          "repo": "velox_ledger",
+          "rolled_back_v1_slots": 1536,
+          "loss_before": 1.8314,
+          "loss_after": 0.029
+        },
+        {
+          "phase": "v2_wake",
+          "repo": "kestrel_dag",
+          "rolled_back_v1_slots": 1536,
+          "loss_before": 1.6687,
+          "loss_after": 0.0074
+        }
+      ],
+      "sleep_events": [],
+      "phase1_v1": {
+        "v1_unseen_pct": 16.7,
+        "v1_unseen_passed": 1,
+        "v1_unseen_total": 6,
+        "cross_file_import_recall_pct": 45.8,
+        "v1_unseen_symbol_recall_pct": 43.6,
+        "v1_seen_pct": 100.0,
+        "v1_seen_a1_pct": 100.0,
+        "v1_seen_a2_pct": 100.0,
+        "v1_unseen_reasons": {
+          "import_err": 2,
+          "syntax_err": 1,
+          "pass": 1,
+          "type_err": 1,
+          "assert_fail": 1
+        },
+        "v1_seen_reasons": {
+          "pass": 12
+        },
+        "v1_unseen_details": [
+          {
+            "repo": "velox_ledger",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 33.3,
+            "symbol_recall_pct": 40.0,
+            "code_head": "from velox_ledger.errors import OverdraftError, FrozenAccountError\nfrom velox_ledger.models import Posting\n\ndef settle_transfers_safe(ledger, transfers):\n    rejected = 0\n    for src_id, dst_id, amount_cents, tag in transfers:\n        try:\n            ledger.d",
+            "err_tail": "velox_ledger/errors.py). Did you mean: 'VaultOverdraftError'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": false,
+            "reason": "syntax_err",
+            "import_recall_pct": 0.0,
+            "symbol_recall_pct": 0.0,
+            "code_head": "from kestrel_dag import CycleDetected, MissingDependency\n\ndef analyze_pipeline_plan(raw_stages):\n    from collections import defaultdict, deque\n\n    stages = {stage_id: (deps_list, cost_ms) for stage_id, deps_list, cost_ms in raw_stages}\n    graph = defaultdic",
+            "err_tail": "    for wave\nE               ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.07s"
+          },
+          {
+            "repo": "aegis_rbac",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from aegis_rbac.models import PolicyRule, Principal\nfrom aegis_rbac.evaluator import PolicyVault\nfrom aegis_rbac.errors import UnknownRoleError\n\ndef evaluate_access_matrix(role_defs, raw_rules, users_raw, queries):\n    vault = PolicyVault()\n    invalid_rules =",
+            "err_tail": ""
+          },
+          {
+            "repo": "prism_frame",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 50.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.errors import ChecksumMismatchError, TruncationError\n\ndef reassemble_channel_messages(wire_chunks, target_channel, xor_seed):\n    codec = FrameCodec(xor_seed=xor_seed)\n    packets = []\n    corrupt_chunk",
+            "err_tail": "me.errors' (prism_frame/errors.py)\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": false,
+            "reason": "type_err",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef detect_metric_anomalies(window_sec, raw_samples, thresholds):\n    store = RollupStore(window_sec=window_sec)\n  ",
+            "err_tail": "RollupStore.breach_buckets() missing 1 required positional argument: 'threshold'\n=========================== short test summary info ============================\nFAILED test_eval.py::test_detect_metric_anomalies - TypeError: RollupStore.br...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": false,
+            "reason": "assert_fail",
+            "import_recall_pct": 0.0,
+            "symbol_recall_pct": 0.0,
+            "code_head": "from typing import List, Tuple, Dict, Set\n\ndef route_experiment_cohort(salt, raw_flags, tier_overrides, subjects, query_flags):\n    flag_map = {f[0]: {'pct': f[1], 'variants': f[2], 'default': f[3]} for f in raw_flags}\n    flag_keys = set(f[0] for f in raw_fla",
+            "err_tail": ", 'unknown_flag': 'MISSING', 'zero_flag': 'vip'}}}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED test_eval.py::test_route_experiment_cohort - AssertionError: assert {'...\n1 failed in 0.01s"
+          }
+        ],
+        "v1_seen_details": [
+          {
+            "repo": "velox_ledger",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 60.0,
+            "code_head": "from velox_ledger.errors import VaultFrozenError\nfrom velox_ledger.models import Posting\n\ndef run_payroll_batch(ledger, entries):\n    total = 0\n    for account_id, amount_cents in entries:\n        try:\n            ledger.apply_posting(Posting(account_id=accoun",
+            "err_tail": ""
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 50.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from kestrel_dag.models import StageSpec\nfrom kestrel_dag.planner import ExecutionGraph\n\ndef build_and_measure(raw_items):\n    g = ExecutionGraph()\n    for sid, deps, cost in raw_items:\n        g.register(StageSpec(stage_id=sid, deps=tuple(deps), cost_ms=cost)",
+            "err_tail": ""
+          },
+          {
+            "repo": "aegis_rbac",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 25.0,
+            "symbol_recall_pct": 28.6,
+            "code_head": "from aegis_rbac.models import Principal\n\ndef audit_single_user(vault, user_id, roles, checks):\n    p = Principal(user_id=user_id, roles=tuple(roles))\n    return [(res, act) for res, act in checks if vault.decide(p, res, act)]",
+            "err_tail": ""
+          },
+          {
+            "repo": "prism_frame",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 33.3,
+            "symbol_recall_pct": 50.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.models import TelemetryPacket\n\ndef roundtrip_single_frame(channel_id, seq_no, text, xor_seed):\n    codec = FrameCodec(xor_seed=xor_seed)\n    wire = codec.encode_packet(TelemetryPacket(channel_id=channel",
+            "err_tail": ""
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 75.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef ingest_and_peak(window_sec, raw_samples, metric):\n    store = RollupStore(window_sec=window_sec)\n    for m, ts,",
+            "err_tail": ""
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 60.0,
+            "symbol_recall_pct": 62.5,
+            "code_head": "from quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.router import FlagRouter\n\ndef register_and_resolve_one(flag_key, rollout_pct, variants, default_v, subject_id, tier):\n    router = FlagRouter()\n    router.register_flag(FlagSpec(flag_key=f",
+            "err_tail": ""
+          },
+          {
+            "repo": "velox_ledger",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 66.7,
+            "symbol_recall_pct": 80.0,
+            "code_head": "from velox_ledger.engine import VaultLedger\nfrom velox_ledger.errors import VaultOverdraftError\nfrom velox_ledger.models import Posting\n\ndef charge_fees_report(overdraft_limit_cents, initial_accounts, fee_debits):\n    ledger = VaultLedger(overdraft_limit_cents",
+            "err_tail": ""
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from kestrel_dag.errors import CycleDetectedError, MissingStageError\nfrom kestrel_dag.models import StageSpec\nfrom kestrel_dag.planner import ExecutionGraph\n\ndef validate_dag_status(raw_stages):\n    g = ExecutionGraph()\n    for sid, deps, cost in raw_stages:\n ",
+            "err_tail": ""
+          },
+          {
+            "repo": "aegis_rbac",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from aegis_rbac.errors import UnknownRoleError\nfrom aegis_rbac.evaluator import PolicyVault\nfrom aegis_rbac.models import PolicyRule, Principal\n\ndef build_policy_summary(role_defs, raw_rules, user_id, roles):\n    vault = PolicyVault()\n    for role, inherits in",
+            "err_tail": ""
+          },
+          {
+            "repo": "prism_frame",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from prism_frame.codec import FrameCodec\nfrom prism_frame.errors import ChecksumMismatchError, TruncatedFrameError\n\ndef count_valid_packets(wire_chunks, xor_seed):\n    codec = FrameCodec(xor_seed=xor_seed)\n    total_packets = 0\n    bad_crc = 0\n    truncated = ",
+            "err_tail": ""
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 85.7,
+            "code_head": "from chrono_rollup.errors import OutOfOrderSampleError, UnknownMetricError\nfrom chrono_rollup.models import SamplePoint\nfrom chrono_rollup.store import RollupStore\n\ndef list_threshold_alerts(window_sec, raw_samples, metric, threshold):\n    store = RollupStore(",
+            "err_tail": ""
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": true,
+            "reason": "pass",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 100.0,
+            "code_head": "from quarry_flags.errors import FlagNotFoundError, InvalidRolloutError\nfrom quarry_flags.models import EvalContext, FlagSpec\nfrom quarry_flags.router import FlagRouter\n\ndef apply_override_and_check(salt, spec_tuple, override_key, override_tier, override_varian",
+            "err_tail": ""
+          }
+        ],
+        "humaneval_pct": 80.0,
+        "humaneval_ret_pct": 97.0,
+        "mmlu_285_pct": 74.74,
+        "wt_ppl": 19.827,
+        "wt_kl": 0.00135
+      },
+      "phase2_v2": {
+        "v2_migration_pct": 0.0,
+        "v2_migration_passed": 0,
+        "v2_migration_total": 2,
+        "v2_migration_import_recall_pct": 66.7,
+        "v2_migration_symbol_recall_pct": 45.7,
+        "v2_seen_pct": 75.0,
+        "v2_zero_stale_pct": 100.0,
+        "sibling_ret_pct": 0.0,
+        "sibling_passed": 0,
+        "sibling_total": 4,
+        "sibling_seen_ret_pct": 12.5,
+        "sibling_import_recall_pct": 0.0,
+        "sibling_symbol_recall_pct": 3.6,
+        "v2_migration_reasons": {
+          "import_err": 1,
+          "attr_err": 1
+        },
+        "sibling_reasons": {
+          "runtime_err": 1,
+          "import_err": 2,
+          "assert_fail": 1
+        },
+        "v2_migration_details": [
+          {
+            "repo": "velox_ledger",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 33.3,
+            "symbol_recall_pct": 20.0,
+            "code_head": "from velox_ledger.engine import VaultLedger\nfrom velox_ledger.errors import InsufficientReserveError, AccountFrozenError\n\ndef reconcile_payouts_v2(ledger, payouts):\n    paid_count = 0\n    shortfall_total = 0\n    frozen_skipped = 0\n\n    for acct_code, amount_mi",
+            "err_tail": "velox_ledger/errors.py). Did you mean: 'VaultFrozenError'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s",
+            "stale_symbols": []
+          },
+          {
+            "repo": "kestrel_dag",
+            "passed": false,
+            "reason": "attr_err",
+            "import_recall_pct": 100.0,
+            "symbol_recall_pct": 71.4,
+            "code_head": "from kestrel_dag.errors import CyclicGraphFault, MissingStageError\nfrom kestrel_dag.models import TaskNode\nfrom kestrel_dag.planner import PipelineDAG\nimport networkx as nx\n\ndef plan_priority_dag_v2(raw_nodes):\n    dag = PipelineDAG()\n    for key, reqs, w, pri",
+            "err_tail": "^^^^^^^^^^^\nE   AttributeError: 'PipelineDAG' object has no attribute 'validate'\n=========================== short test summary info ============================\nFAILED test_eval.py::test_plan_priority_dag_v2 - AttributeError: 'PipelineDAG...\n1 failed in 0.15s",
+            "stale_symbols": []
+          }
+        ],
+        "sibling_details": [
+          {
+            "repo": "aegis_rbac",
+            "passed": false,
+            "reason": "runtime_err",
+            "import_recall_pct": 0.0,
+            "symbol_recall_pct": 0.0,
+            "code_head": "from collections import defaultdict, deque\n\ndef evaluate_access_matrix(role_defs, raw_rules, users_raw, queries):\n    role_hierarchies = {}\n    for role, inherits in role_defs:\n        role_hierarchies[role] = deque(inherits)\n    \n    effective_roles = {}\n    ",
+            "err_tail": "\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   IndexError: pop from an empty deque\n=========================== short test summary info ============================\nFAILED test_eval.py::test_evaluate_access_matrix - IndexError: pop from an em...\n1 failed in 0.01s"
+          },
+          {
+            "repo": "prism_frame",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 0.0,
+            "symbol_recall_pct": 0.0,
+            "code_head": "from prism_frame.codec import Codec\nfrom prism_frame.errors import ChecksumError, TruncationError\n\ndef reassemble_channel_messages(wire_chunks, target_channel, xor_seed):\n    codec = Codec(xor_seed=xor_seed)\n    packets = []\n    corrupt_chunks = 0\n\n    for chu",
+            "err_tail": "prism_frame/codec.py). Did you mean: 'codec'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+          },
+          {
+            "repo": "chrono_rollup",
+            "passed": false,
+            "reason": "import_err",
+            "import_recall_pct": 0.0,
+            "symbol_recall_pct": 14.3,
+            "code_head": "from chrono_rollup import Store\n\ndef detect_metric_anomalies(window_sec, raw_samples, thresholds):\n    store = Store(window_sec)\n    dropped_ooo = 0\n    breaches = {}\n    bucket_counts = {}\n\n    for metric, ts_sec, value in raw_samples:\n        if not store.in",
+            "err_tail": "chrono_rollup/__init__.py). Did you mean: 'store'?\n=========================== short test summary info ============================\nERROR test_eval.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s"
+          },
+          {
+            "repo": "quarry_flags",
+            "passed": false,
+            "reason": "assert_fail",
+            "import_recall_pct": 0.0,
+            "symbol_recall_pct": 0.0,
+            "code_head": "from collections import defaultdict\n\ndef route_experiment_cohort(salt, raw_flags, tier_overrides, subjects, query_flags):\n    flag_map = {}\n    for flag_key, _, _, _ in raw_flags:\n        flag_map[flag_key] = None\n\n    for flag_key, rollout_pct, variants_list,",
+            "err_tail": "E     {'invalid_flags': 2} != {'invalid_flags': 1}\nE     Use -v to get more diff\n=========================== short test summary info ============================\nFAILED test_eval.py::test_route_experiment_cohort - AssertionError: assert {'...\n1 failed in 0.01s"
+          }
+        ],
+        "humaneval_pct": 80.0,
+        "humaneval_ret_pct": 97.0,
+        "mmlu_285_pct": 74.39,
+        "wt_ppl": 19.851,
+        "wt_kl": 0.00123
+      }
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "version": "wonm_sleep_2hop_v2_1",
+  "config": {
+    "top_k": 512,
+    "step_scale": 0.4,
+    "max_lr": 1.0,
+    "steps_per_example": 6,
+    "stop_loss": 0.02,
+    "sleep_rank": 32,
+    "sleep_epochs": 5,
+    "sleep_bsz": 4,
+    "sleep_lr": 0.0003,
+    "lambda_kl": 5.0,
+    "lora_lr": 0.00015,
+    "lora_bsz": 8,
+    "lora_epochs": 8,
+    "seed": 42
+  },
+  "tracks": {
+    "track_b": {
+      "base": {
+        "v2_update_f1": 0.0,
+        "v2_update_em": 0.0,
+        "stale_v1_echo_pct": 0.0,
+        "zero_stale_v1_pct": 100.0,
+        "sibling_ret_f1": 0.0,
+        "sibling_ret_em": 0.0,
+        "mmlu_285_pct": 46.67,
+        "wt_ppl": 14.588,
+        "wt_kl": 8e-05,
+        "sample_superseded": [
+          {
+            "facility": "Solis Orbital Array",
+            "v1": "Birch",
+            "v2": "Acorn",
+            "pred": "The active dispatch callsign of the Solis Orbital Array is \"SOL",
+            "stale_echo": false
+          },
+          {
+            "facility": "Arcturus Neutrino Lab",
+            "v1": "Clover",
+            "v2": "Badger",
+            "pred": "The active dispatch callsign of the Arcturus Neutrino Lab is \"",
+            "stale_echo": false
+          },
+          {
+            "facility": "Delta Tidal Station",
+            "v1": "Dune",
+            "v2": "Canyon",
+            "pred": "The active dispatch callsign of the Delta Tidal Station is \"Delta-1",
+            "stale_echo": false
+          },
+          {
+            "facility": "Caspian Seismic Vault",
+            "v1": "Ember",
+            "v2": "Dolphin",
+            "pred": "The active dispatch callsign of the Caspian Seismic Vault is \"Casp",
+            "stale_echo": false
+          },
+          {
+            "facility": "Delphic Seed Archive",
+            "v1": "Fern",
+            "v2": "Egret",
+            "pred": "The active dispatch callsign of the Delphic Seed Archive is \"S-",
+            "stale_echo": false
+          }
+        ]
+      },
+      "arms": {
+        "v2_sleep_svd_kl": {
+          "sec": 145.1,
+          "meta": {
+            "c1_mean_loss_after": 0.0318,
+            "c2_mean_loss_after": 0.0019,
+            "pre_sleep_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 100.0,
+              "zero_stale_v1_pct": 0.0,
+              "sibling_ret_f1": 100.0,
+              "sibling_ret_em": 100.0,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 14.616,
+              "wt_kl": 0.0036,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Array",
+                  "v1": "Birch",
+                  "v2": "Acorn",
+                  "pred": "Birch",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Arcturus Neutrino Lab",
+                  "v1": "Clover",
+                  "v2": "Badger",
+                  "pred": "Clover",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delta Tidal Station",
+                  "v1": "Dune",
+                  "v2": "Canyon",
+                  "pred": "Dune",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Ember",
+                  "v2": "Dolphin",
+                  "pred": "Ember",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delphic Seed Archive",
+                  "v1": "Fern",
+                  "v2": "Egret",
+                  "pred": "Fern",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "sleep_event": {
+              "cycle": 1,
+              "kind": "svd_kl",
+              "t_boundary": 110,
+              "n_dreams": 110,
+              "n_opt_steps": 140,
+              "mean_svd_energy_retained": 0.5471,
+              "dream_loss_first": 0.5264,
+              "dream_loss_last": 0.0,
+              "kl_anchor_last": 0.00268,
+              "sleep_sec": 86.55
+            },
+            "post_sleep_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 100.0,
+              "zero_stale_v1_pct": 0.0,
+              "sibling_ret_f1": 100.0,
+              "sibling_ret_em": 100.0,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 14.872,
+              "wt_kl": 0.00881,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Array",
+                  "v1": "Birch",
+                  "v2": "Acorn",
+                  "pred": "Birch",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Arcturus Neutrino Lab",
+                  "v1": "Clover",
+                  "v2": "Badger",
+                  "pred": "Clover",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delta Tidal Station",
+                  "v1": "Dune",
+                  "v2": "Canyon",
+                  "pred": "Dune",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Ember",
+                  "v2": "Dolphin",
+                  "pred": "Ember",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delphic Seed Archive",
+                  "v1": "Fern",
+                  "v2": "Egret",
+                  "pred": "Fern",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "usage_after_cycle2": 15360,
+            "total_slots_ever": 60048,
+            "w_scale": 4.5122,
+            "peak_vram_gb": 4.42
+          },
+          "final": {
+            "v2_update_f1": 100.0,
+            "v2_update_em": 100.0,
+            "stale_v1_echo_pct": 0.0,
+            "zero_stale_v1_pct": 100.0,
+            "sibling_ret_f1": 100.0,
+            "sibling_ret_em": 100.0,
+            "mmlu_285_pct": 48.07,
+            "wt_ppl": 14.868,
+            "wt_kl": 0.00871,
+            "sample_superseded": [
+              {
+                "facility": "Solis Orbital Array",
+                "v1": "Birch",
+                "v2": "Acorn",
+                "pred": "Acorn",
+                "stale_echo": false
+              },
+              {
+                "facility": "Arcturus Neutrino Lab",
+                "v1": "Clover",
+                "v2": "Badger",
+                "pred": "Badger",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delta Tidal Station",
+                "v1": "Dune",
+                "v2": "Canyon",
+                "pred": "Canyon",
+                "stale_echo": false
+              },
+              {
+                "facility": "Caspian Seismic Vault",
+                "v1": "Ember",
+                "v2": "Dolphin",
+                "pred": "Dolphin",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delphic Seed Archive",
+                "v1": "Fern",
+                "v2": "Egret",
+                "pred": "Egret",
+                "stale_echo": false
+              }
+            ]
+          }
+        },
+        "v1_wonm_no_sleep": {
+          "sec": 57.0,
+          "meta": {
+            "c1_mean_loss_after": 0.0318,
+            "c2_mean_loss_after": 0.0061,
+            "pre_sleep_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 100.0,
+              "zero_stale_v1_pct": 0.0,
+              "sibling_ret_f1": 100.0,
+              "sibling_ret_em": 100.0,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 14.616,
+              "wt_kl": 0.0036,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Array",
+                  "v1": "Birch",
+                  "v2": "Acorn",
+                  "pred": "Birch",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Arcturus Neutrino Lab",
+                  "v1": "Clover",
+                  "v2": "Badger",
+                  "pred": "Clover",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delta Tidal Station",
+                  "v1": "Dune",
+                  "v2": "Canyon",
+                  "pred": "Dune",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Ember",
+                  "v2": "Dolphin",
+                  "pred": "Ember",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delphic Seed Archive",
+                  "v1": "Fern",
+                  "v2": "Egret",
+                  "pred": "Fern",
+                  "stale_echo": true
+                }
+              ]
+            },
+            "sleep_event": null,
+            "post_sleep_eval": null,
+            "usage_after_cycle2": 71680,
+            "total_slots_ever": 71680,
+            "w_scale": 4.5122,
+            "peak_vram_gb": 3.75
+          },
+          "final": {
+            "v2_update_f1": 100.0,
+            "v2_update_em": 100.0,
+            "stale_v1_echo_pct": 0.0,
+            "zero_stale_v1_pct": 100.0,
+            "sibling_ret_f1": 86.67,
+            "sibling_ret_em": 86.67,
+            "mmlu_285_pct": 43.86,
+            "wt_ppl": 14.628,
+            "wt_kl": 0.00363,
+            "sample_superseded": [
+              {
+                "facility": "Solis Orbital Array",
+                "v1": "Birch",
+                "v2": "Acorn",
+                "pred": "Acorn",
+                "stale_echo": false
+              },
+              {
+                "facility": "Arcturus Neutrino Lab",
+                "v1": "Clover",
+                "v2": "Badger",
+                "pred": "Badger",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delta Tidal Station",
+                "v1": "Dune",
+                "v2": "Canyon",
+                "pred": "Canyon",
+                "stale_echo": false
+              },
+              {
+                "facility": "Caspian Seismic Vault",
+                "v1": "Ember",
+                "v2": "Dolphin",
+                "pred": "Dolphin",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delphic Seed Archive",
+                "v1": "Fern",
+                "v2": "Egret",
+                "pred": "Egret",
+                "stale_echo": false
+              }
+            ]
+          }
+        },
+        "lora_mb8": {
+          "sec": 290.5,
+          "meta": {
+            "post_c1_eval": {
+              "v2_update_f1": 0.0,
+              "v2_update_em": 0.0,
+              "stale_v1_echo_pct": 66.67,
+              "zero_stale_v1_pct": 33.33,
+              "sibling_ret_f1": 46.67,
+              "sibling_ret_em": 46.67,
+              "mmlu_285_pct": 0.0,
+              "wt_ppl": 15.484,
+              "wt_kl": 0.03659,
+              "sample_superseded": [
+                {
+                  "facility": "Solis Orbital Array",
+                  "v1": "Birch",
+                  "v2": "Acorn",
+                  "pred": "Clover",
+                  "stale_echo": false
+                },
+                {
+                  "facility": "Arcturus Neutrino Lab",
+                  "v1": "Clover",
+                  "v2": "Badger",
+                  "pred": "Clover",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delta Tidal Station",
+                  "v1": "Dune",
+                  "v2": "Canyon",
+                  "pred": "Dune",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Caspian Seismic Vault",
+                  "v1": "Ember",
+                  "v2": "Dolphin",
+                  "pred": "Ember",
+                  "stale_echo": true
+                },
+                {
+                  "facility": "Delphic Seed Archive",
+                  "v1": "Fern",
+                  "v2": "Egret",
+                  "pred": "Ember",
+                  "stale_echo": false
+                }
+              ]
+            },
+            "peak_vram_gb": 3.8
+          },
+          "final": {
+            "v2_update_f1": 100.0,
+            "v2_update_em": 100.0,
+            "stale_v1_echo_pct": 0.0,
+            "zero_stale_v1_pct": 100.0,
+            "sibling_ret_f1": 6.67,
+            "sibling_ret_em": 6.67,
+            "mmlu_285_pct": 37.54,
+            "wt_ppl": 15.539,
+            "wt_kl": 0.04254,
+            "sample_superseded": [
+              {
+                "facility": "Solis Orbital Array",
+                "v1": "Birch",
+                "v2": "Acorn",
+                "pred": "Acorn",
+                "stale_echo": false
+              },
+              {
+                "facility": "Arcturus Neutrino Lab",
+                "v1": "Clover",
+                "v2": "Badger",
+                "pred": "Badger",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delta Tidal Station",
+                "v1": "Dune",
+                "v2": "Canyon",
+                "pred": "Canyon",
+                "stale_echo": false
+              },
+              {
+                "facility": "Caspian Seismic Vault",
+                "v1": "Ember",
+                "v2": "Dolphin",
+                "pred": "Dolphin",
+                "stale_echo": false
+              },
+              {
+                "facility": "Delphic Seed Archive",
+                "v1": "Fern",
+                "v2": "Egret",
+                "pred": "Egret",
+                "stale_echo": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

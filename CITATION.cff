@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Sleep-WONM v2: Zero-Buffer Orthogonal Sleep Consolidation and Cross-Epoch Causal Weight Transplants"
+message: "If you use this software, proofs, or archived evaluation artifacts, please cite it as below."
+type: software
+authors:
+  - family-names: Ahmed
+    given-names: Mustafa
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0006-7874-8328"
+repository-code: "https://github.com/mustafa-sec/sleep-wonm"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-04"
+keywords:
+  - continual learning
+  - orthogonal weight consolidation
+  - zero-buffer replay
+  - cross-epoch multi-hop synthesis
+  - mechanistic interpretability

@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WONM v2: Wake-Sleep Orthogonal Memory Consolidation</title>
+  <meta name="description" content="WONM v2: Fixed-parameter Wake-Sleep Orthogonal Memory Consolidation for continual learning in large language models by Mustafa Ahmed.">
+  <style>
+    :root {
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --surface-alt: #f4f6f9;
+      --ink: #18202c;
+      --muted: #526071;
+      --accent: #2546a8;
+      --accent-soft: #eef2ff;
+      --emerald: #0f766e;
+      --emerald-soft: #ecfdf5;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header.hero {
+      padding: 56px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1.paper-title {
+      font-family: var(--serif);
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.18;
+      font-weight: 700;
+      margin: 0 auto 16px;
+      max-width: 920px;
+      letter-spacing: -0.015em;
+    }
+    .author-block {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .author-block strong { color: var(--ink); font-weight: 600; }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: #1d3a8f; color: #ffffff; }
+    .badge-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .v-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      border: 1px solid #a7f3d0;
+      border-radius: 6px;
+      padding: 4px 10px;
+    }
+    section { padding: 42px 0; }
+    section + section { border-top: 1px solid var(--border); }
+    h2.section-title {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+    p.section-lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 880px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 24px 0 32px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      text-align: left;
+    }
+    .kpi-value {
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .kpi-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .kpi-sub {
+      font-size: 0.81rem;
+      color: var(--muted);
+    }
+    .figure-frame {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .figure-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .figure-frame figcaption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+    .operator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .op-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .op-card h3 {
+      font-size: 1.02rem;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .op-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .tab-btn.filtered-out { display: none; }
+    .explorer-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .filter-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .filter-pill {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .pill-count {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+    }
+    .filter-pill.active .pill-count { background: rgba(255, 255, 255, 0.22); }
+    .explorer-status {
+      margin-left: auto;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .artifact-explorer-details {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .artifact-explorer-details summary {
+      cursor: pointer;
+      padding: 14px 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: var(--surface-alt);
+      list-style: none;
+    }
+    .artifact-explorer-scroll {
+      max-height: 360px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+    }
+    .track-chip {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .chip-ortho-sleep { background: #eef2ff; color: #2546a8; }
+    .chip-zerobuf { background: #ecfdf5; color: #0f766e; }
+    .chip-blind-rem { background: #fef3c7; color: #92400e; }
+    .chip-sleep-code { background: #f3e8ff; color: #6b21a8; }
+    .chip-theory { background: #f1f5f9; color: #334155; }
+    tr.filtered-out { display: none; }
+    .theory-row { cursor: pointer; transition: background 0.12s ease; }
+    .theory-row:hover { background: #f8fafc; }
+    .theory-row.active-theory-row { background: #eef2ff; }
+    .theory-sub { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .inspect-theory-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .inspect-theory-btn:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .theory-detail-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .theory-detail-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .theory-detail-card p { margin: 6px 0; font-size: 0.9rem; color: var(--muted); }
+    .theory-detail-funcs {
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: var(--surface-alt);
+      padding: 8px 12px;
+      border-radius: 8px;
+      word-break: break-word;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-header h3 { margin: 0; font-size: 1.15rem; }
+    .kpi-pill {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    thead { background: var(--surface-alt); }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.highlight-row { background: #f0f7ff; }
+    .code-card {
+      position: relative;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+    .code-card pre {
+      margin: 0;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      cursor: pointer;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .copy-btn:hover { background: #334155; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">WONM v2 Release (Extends WONM v1.0.0, DOI: 10.5281/zenodo.24753388)</div>
+      <h1 class="paper-title">WONM v2: Wake-Sleep Orthogonal Memory Consolidation for Fixed-Parameter Continual Learning</h1>
+      <div class="author-block">
+        <strong>Mustafa Ahmed</strong>, Independent Researcher
+        (<a href="https://orcid.org/0009-0006-7874-8328" target="_blank" rel="noopener">ORCID: 0009-0006-7874-8328</a>)
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="../paper/main.pdf">Paper (PDF)</a>
+        <a class="btn" href="../EXECUTIVE_SUMMARY.md">Executive Summary</a>
+        <a class="btn" href="../THEORY_V2.md">Theory (Theorems 1-9)</a>
+        <a class="btn" href="../REPRODUCIBILITY.md">Reproducibility</a>
+        <a class="btn" href="../NEURIPS_CHECKLIST.md">NeurIPS Checklist</a>
+        <a class="btn" href="../ARTIFACT_MANIFEST.json">Artifact Manifest</a>
+      </div>
+      <div class="badge-bar" aria-label="Automated Verification Status">
+        <span class="v-badge">698 Automated Tests (16 Suites)</span>
+        <span class="v-badge">237 Theory Proof Checks</span>
+        <span class="v-badge">16/16 NeurIPS Checklist</span>
+        <span class="v-badge">101 Result JSONs (SHA-256)</span>
+        <span class="v-badge">+0 Inference Parameters</span>
+        <span class="v-badge">0 Sanitizer Violations</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="overview">
+      <h2 class="section-title">Unified Wake-Sleep Orthogonal Memory Consolidation</h2>
+      <p class="section-lead">
+        WONM v2 consolidates online factual streams, zero-buffer self-rehearsal, multi-hop associative links, and
+        multi-file software schemas directly into frozen-architecture transformer weights with zero added inference
+        parameters. All numbers below are generated programmatically from SHA-256-verified GPU logs in results/.
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-value">89.94 deg</div>
+          <div class="kpi-label">Orthogonality &amp; 3-Seed Causal Circuit</div>
+          <div class="kpi-sub">vs 59.20 deg (51.7x lower stored BG), 3-seed Late -66.7 +/- 7.6 pp (40/56) vs 0.0 +/- 5.0 pp Non-Late &amp; -1.7 +/- 2.9 pp Same-Width (40x concentration, cluster p = 5.96e-8)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">0/75 (0.0%)</div>
+          <div class="kpi-label">Corollary 5.1 Sleep-3 FCR</div>
+          <div class="kpi-sub">Seed 42: down from 14/75 (18.67%), 26/42 zero-FCR cells at ancestral margin 3.0 versus 0/42 at 1.0 (16/16 exact synthesis, 13-16 final hits). 3-seed pooled: 39/42 cells FCR &lt;= 5%, 5/225 (2.22%)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">0 B</div>
+          <div class="kpi-label">Stored Prompts (Ortho-ZeroBuf)</div>
+          <div class="kpi-sub">50.0% kept J >= 0.40 on SmolLM2 Cycle 2, 4.17x lower KL on Qwen3</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">36.7% / 31.7%</div>
+          <div class="kpi-label">Five Supplied Relation Probes REM (3 Seeds)</div>
+          <div class="kpi-sub">3-seed Direct / Unseen Para (22/60, 19/60) vs 5.0% / 1.7% NREM, 0.0% Wake, 93.3% prec, 0.0% code FCR (s42: 4/20 para, 4/8 selected, p = 0.125, s123/s777: p = 0.00781 dir, 0.0156 para)</div>
+        </div>
+      </div>
+
+      <figure class="figure-frame">
+        <img src="../figures/fig0_wake_sleep_overview.png" alt="WONM v2 Unified Wake-Sleep Orthogonal Memory Consolidation Architecture">
+        <figcaption>
+          <strong>Figure 0.</strong> Unified three-stage operator: (1) Online Sparse Orthogonal Wake into a bounded MLP
+          down-projection slot budget, (2) Offline Projected Sleep using SVD-seeded FP32 adapters constrained by the
+          ridge right-projector P_perp over immutable V_bg plus progressive V_mem and coarsened (K+1)-bucket KL, and
+          (3) Atomic FP64-guarded in-place merge with exact bitwise rollback and a 100% Wake-slot wipe.
+        </figcaption>
+      </figure>
+
+      <div class="operator-grid">
+        <div class="op-card">
+          <h3>1. Sparse Orthogonal Wake</h3>
+          <p>Writes incoming facts into a bounded global budget of MLP down_proj columns (k = 256 writes per item: 1,162 full allocations on Qwen3-4B with 176 slots left, 652 full allocations on SmolLM2-1.7B with 200 slots left) outside high-energy background directions, using automatic Weight-RMS step scaling and +0 inference parameters.</p>
+        </div>
+        <div class="op-card">
+          <h3>2. Projected Sleep Consolidation</h3>
+          <p>Compresses sparse Wake slots via low-rank adapters on (W_gate, W_up, W_down) projected by P_perp onto the ridge null-space of immutable V_bg and progressive V_mem, anchored by exact FP64 coarsened KL.</p>
+        </div>
+        <div class="op-card">
+          <h3>3. Atomic Merge and Slot Wipe</h3>
+          <p>Merges adapters in-place under an FP64 finiteness guard with exact bitwise rollback on fault, preserves tensor shapes and parameter counts, and resets 100% of Wake slots for the next cycle.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="breakthroughs">
+      <h2 class="section-title">Interactive Breakthrough &amp; Artifact Explorer</h2>
+      <p class="section-lead">
+        Filter figures, summary rows, and SHA-256-indexed result artifacts by research track below, then select any
+        figure tab to inspect verified metrics directly from the archived JSON logs.
+      </p>
+      <div class="explorer-filter-bar" role="group" aria-label="Filter Breakthroughs and Artifacts by Track">
+        <span class="filter-label">Track Filter</span>
+        <button class="filter-pill active" type="button" data-filter="all" aria-pressed="true">All <span class="pill-count">101</span></button><button class="filter-pill" type="button" data-filter="ortho-sleep" aria-pressed="false">Ortho-Sleep <span class="pill-count">32</span></button><button class="filter-pill" type="button" data-filter="zerobuf" aria-pressed="false">ZeroBuf <span class="pill-count">9</span></button><button class="filter-pill" type="button" data-filter="blind-rem" aria-pressed="false">Blind REM <span class="pill-count">37</span></button><button class="filter-pill" type="button" data-filter="sleep-code" aria-pressed="false">Sleep-Code <span class="pill-count">12</span></button><button class="filter-pill" type="button" data-filter="theory" aria-pressed="false">Theory <span class="pill-count">11</span></button>
+        <span class="explorer-status" id="explorer-status">17 figures | 101 SHA-256 artifacts</span>
+      </div>
+      <div class="tab-bar" role="tablist" aria-label="WONM v2 Breakthrough Figures">
+        <button class="tab-btn active" role="tab" id="tab-unified_arch" aria-selected="true" aria-controls="panel-unified_arch" data-tab="unified_arch" data-category="ortho-sleep">Figure 1: Unified Architecture</button><button class="tab-btn" role="tab" id="tab-baselines" aria-selected="false" aria-controls="panel-baselines" data-tab="baselines" data-category="ortho-sleep">5-Arm CL Baselines</button><button class="tab-btn" role="tab" id="tab-baselines_n2000" aria-selected="false" aria-controls="panel-baselines_n2000" data-tab="baselines_n2000" data-category="ortho-sleep">N=2000 3-Arm Horizon</button><button class="tab-btn" role="tab" id="tab-n10k" aria-selected="false" aria-controls="panel-n10k" data-tab="n10k" data-category="ortho-sleep">N=10,000 Qwen3 (860% Cap)</button><button class="tab-btn" role="tab" id="tab-ortho" aria-selected="false" aria-controls="panel-ortho" data-tab="ortho" data-category="ortho-sleep">Ortho-Sleep Horizon</button><button class="tab-btn" role="tab" id="tab-moe" aria-selected="false" aria-controls="panel-moe" data-tab="moe" data-category="ortho-sleep">Frontier MoE Chat-KL</button><button class="tab-btn" role="tab" id="tab-rem2" aria-selected="false" aria-controls="panel-rem2" data-tab="rem2" data-category="blind-rem">Blind 2-Hop REM</button><button class="tab-btn" role="tab" id="tab-rem3" aria-selected="false" aria-controls="panel-rem3" data-tab="rem3" data-category="blind-rem">Recursive 3-Hop + Cor. 5.1</button><button class="tab-btn" role="tab" id="tab-nat5" aria-selected="false" aria-controls="panel-nat5" data-tab="nat5" data-category="blind-rem">5-Schema Blind REM</button><button class="tab-btn" role="tab" id="tab-cross_epoch_donor" aria-selected="false" aria-controls="panel-cross_epoch_donor" data-tab="cross_epoch_donor" data-category="blind-rem">Wave 6A: Dual 8W Donor Swap</button><button class="tab-btn" role="tab" id="tab-cor51" aria-selected="false" aria-controls="panel-cor51" data-tab="cor51" data-category="theory">Corollary 5.1 Grid</button><button class="tab-btn" role="tab" id="tab-mech" aria-selected="false" aria-controls="panel-mech" data-tab="mech" data-category="theory">Causal Mechanistic Circuit</button><button class="tab-btn" role="tab" id="tab-zerobuf" aria-selected="false" aria-controls="panel-zerobuf" data-tab="zerobuf" data-category="zerobuf">Zero-Buffer Contrastive</button><button class="tab-btn" role="tab" id="tab-zerobuf_fact" aria-selected="false" aria-controls="panel-zerobuf_fact" data-tab="zerobuf_fact" data-category="zerobuf">Wave 6D 2x2 Factorial</button><button class="tab-btn" role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" data-tab="code" data-category="sleep-code">Code Schema Sleep v3.1 &amp; v3.2</button><button class="tab-btn" role="tab" id="tab-sleepcode_v4" aria-selected="false" aria-controls="panel-sleepcode_v4" data-tab="sleepcode_v4" data-category="sleep-code">Sleep-Code v4 (24 Repos)</button><button class="tab-btn" role="tab" id="tab-roc" aria-selected="false" aria-controls="panel-roc" data-tab="roc" data-category="theory">ROC &amp; Gate Plateaus</button>
+      </div>
+      <div class="tab-panels">
+        <article class="tab-panel active" role="tabpanel" id="panel-unified_arch" aria-labelledby="tab-unified_arch" data-category="ortho-sleep">
+          <div class="panel-header">
+            <h3>Figure 1: Unified WONM v2 Two-Timescale Continual Learning and Sleep Consolidation Loop</h3>
+            <span class="kpi-pill">Online Sparse Wake (0% Base Drift) -&gt; Blind REM + Theorem 8 Wake-Delta Routing -&gt; Ortho-NREM P_perp (V_bg U V_mem) -&gt; 100% Slot Wipe (+0 Inference Params)</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_unified_architecture.png" alt="Figure 1: Unified WONM v2 Two-Timescale Continual Learning and Sleep Consolidation Loop" loading="lazy">
+            <figcaption>End-to-end schematic of the unified WONM v2 two-timescale operator across frozen-size MLP and MoE weights: (1) Online Wake writes sparse orthogonal top-K columns into MLP down_proj with optional literal 0-byte contrastive replay (Theorems 1-3), (2) Blind REM Sleep probes same-epoch and cross-epoch weight-only associative bridges across clean process boundaries (Theorems 5-7) paired with Theorem 8 Wake-Delta Contrastive Blind Routing isolating newly edited ripple edges over stale pretrained trivia, and (3) Orthogonal-Subspace NREM Consolidation projects SVD-seeded low-rank adapters through P_perp protecting V_bg union V_mem (Theorems 1, 4, 9), atomically merges into the Late-MLP neocortical circuit (L17-24 / L25-36), and wipes 100% of Wake slots to 0% fill.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-baselines" aria-labelledby="tab-baselines" data-category="ortho-sleep" hidden>
+          <div class="panel-header">
+            <h3>Head-to-Head 5-Arm Continual Learning and Model Editing Showdown (SmolLM2-1.7B, N = 1,000)</h3>
+            <span class="kpi-pill">Ortho-Sleep: #1 NEW 96.94%, #1 Known 79.74%, PS-HMean 87.50 | 34.3x lower KL vs O-LoRA</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_baselines_cl.png" alt="Head-to-Head 5-Arm Continual Learning and Model Editing Showdown (SmolLM2-1.7B, N = 1,000)" loading="lazy">
+            <figcaption>On an identical 1,000-fact TriviaQA stream (W = 250, seed 42, base Known 98.18%), v2_ortho_sleep_kl and Online EWC share the final aggregate Pareto frontier: Ortho-Sleep leads on NEW F1 (96.94%), Known-150 (79.74%), and PS-HMean (87.50), while EWC leads on MMLU (48.07%), PPL (14.602), and KL (0.00180) at the cost of collapsing NEW F1 to 50.93% (37.00% C4, 7247.8 MB aux, 1418.1 s). Ortho-Sleep strictly dominates O-LoRA (34.33x KL), MEMIT-Woodbury (14.70x KL, 24.91% MMLU), and Replay-LoRA (1.81x KL). Replay-LoRA edges C4 (98.99% vs 98.00%) while losing -36.31 pp Known F1 vs base (61.87%).</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-baselines_n2000" aria-labelledby="tab-baselines_n2000" data-category="ortho-sleep" hidden>
+          <div class="panel-header">
+            <h3>Extreme-Horizon 3-Arm CL Showdown (SmolLM2-1.7B, N = 2,000, 306.4% Raw Capacity, 8 Cycles)</h3>
+            <span class="kpi-pill">Ortho-Sleep: 97.00% NEW (all 8 cohorts &gt;= 95.52%, C1 96.52%) | 26.5x lower KL vs O-LoRA | 2.41x vs Replay-LoRA</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_baselines_cl_n2000.png" alt="Extreme-Horizon 3-Arm CL Showdown (SmolLM2-1.7B, N = 2,000, 306.4% Raw Capacity, 8 Cycles)" loading="lazy">
+            <figcaption>At 306.4% raw one-use slot demand (N = 2,000, W = 250, 8 cycles, seed 42), v2_ortho_sleep_kl hits 97.00% NEW F1 (C1 = 96.52% after 7 wipes, all 8 cohorts &gt;= 95.52%), 74.22% Known-150, 45.96% MMLU (+0.70 pp vs base), PPL 14.754, and KL 0.01654 (26.54x lower than O-LoRA 0.43905, 2.41x lower than gold-labeled 200-QA Replay-LoRA 0.03989, exact 8-cycle paired p = 0.007812 on KL, NEW F1, Known, and PS-HMean). Replay-LoRA edges MMLU (47.02% vs 45.96%) while dropping C1 to 71.92% and Known-150 to 60.56%. Across all 3 seeds (s42, s123, s777), Ortho-Sleep averages 97.08 +/- 0.12% NEW (C1 94.75 +/- 1.72%, min 94.41 +/- 1.23%), 74.93 +/- 1.41% Known, PPL 14.770 +/- 0.099, and KL 0.01800 +/- 0.00132 (22.70x lower than O-LoRA, 2.08x lower than Replay-LoRA, winning 24/24 pooled cycles p = 1.19e-7 on KL, Known, PPL, and PS-HMean vs both baselines), while candidly averaging 44.09 +/- 1.65% MMLU vs 45.85% Replay-LoRA and 45.73% O-LoRA.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-n10k" aria-labelledby="tab-n10k" data-category="ortho-sleep" hidden>
+          <div class="panel-header">
+            <h3>Extreme-Horizon Breakthrough A: Qwen3-4B N = 10,000 (860.08% Raw Capacity, 20 Cycles)</h3>
+            <span class="kpi-pill">Ortho-Sleep: 78.48% NEW / 97.40% C20 vs 33.84% / 8.16% | +3.86 pp MMLU | 2.15x Lower KL/NEW</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_n10k_horizon.png" alt="Extreme-Horizon Breakthrough A: Qwen3-4B N = 10,000 (860.08% Raw Capacity, 20 Cycles)" loading="lazy">
+            <figcaption>At 860.08% raw one-use slot demand (N = 10,000, W = 500, 20 cycles, T_fill = 1,162, tuned k_bg = 128, k_mem = 16, k_max = 256, rank = 32, lr = 1e-4, 2 epochs), v2_ortho_sleep_kl sustains 78.48% NEW F1 (+44.64 pp vs 33.84%), 97.40% C20 (98.33% late F1 vs 6.96%), 75.28% Known-150 (+24.92 pp), 75.79% MMLU (+2.11 pp vs base 73.68%, +3.86 pp vs rollover), WT PPL 19.661 (20/20 cycles lower PPL, p = 1.91 x 10^-6), and 42.95% within-window fill (max_cycle_hits = 1, peak in-sketch RMS 0.001177). Endpoint KL is slightly lower for v1_soft_rollover (0.03239 vs 0.03487) strictly because v1_soft_rollover hits c_max = 8 slot saturation (99.91% fill, Theorem 4 extinction wall at 9,296 writes) and stops learning after t = 8,500, whereas Ortho-Sleep remains actively plastic (10/10 second-half cycles p = 0.0020, mean +28.09 pp, 95% CI [+19.97, +36.55] pp) with 2.15x lower KL per unit of retained NEW F1.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-ortho" aria-labelledby="tab-ortho" data-category="ortho-sleep" hidden>
+          <div class="panel-header">
+            <h3>Breakthrough A: Progressive Orthogonal Null-Space Sleep (N = 5,000)</h3>
+            <span class="kpi-pill">2.60x lower KL (Qwen3) | 3-Seed SmolLM2: 44.68 +/- 0.73% MMLU, +11.28 pp Known, 1.43x lower KL</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_ortho_horizon.png" alt="Breakthrough A: Progressive Orthogonal Null-Space Sleep (N = 5,000)" loading="lazy">
+            <figcaption>Right-projection P_perp over immutable dual-domain V_bg plus progressive V_mem cuts Qwen3-4B endpoint KL 2.60x (0.01390 vs 0.03613, Wilcoxon p = 1.68 x 10^-4) while trading -6.82 pp cumulative NEW F1 (74.28% vs 81.10%). On SmolLM2-1.7B at 765.95% one-use demand (s42), Ortho-Sleep gains +5.97 pp MMLU and +7.21 pp Known at 1.47x lower KL for -0.95 pp NEW F1 and 1.89x runtime. Across all 3 seeds (s42, s123, s777, 30 matched checkpoints), Ortho-Sleep wins 3/3 seeds on MMLU (44.68 +/- 0.73% vs 39.88 +/- 3.75%, +4.80 pp), Known-150 (63.87 +/- 4.37% vs 52.60 +/- 9.66%, +11.28 pp), and KL (0.02896 vs 0.04132, 1.43x lower, 30/30 checkpoints lower KL and PPL p = 1.86e-9), with only -0.30 pp mean NEW F1 trade-off (85.82 +/- 0.57% vs 86.12 +/- 2.09%) at 1.93x runtime and +0.44 GB VRAM (peak bg_ratio 0.000963 across 27 Sleeps).</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-moe" aria-labelledby="tab-moe" data-category="ortho-sleep" hidden>
+          <div class="panel-header">
+            <h3>Pillar 5: Frontier 26B and 30B Sparse MoE Sleep Consolidation</h3>
+            <span class="kpi-pill">Gemma-4-26B: +21.72 pp Chat-KL NEW (53.82% -&gt; 75.54%) | Chat-Ortho: +5.40 pp Known, +1.75 pp MMLU, 1.40x lower Chat-KL (-16.78 pp NEW trade-off) | Qwen3-30B: 61.96% vs 28.53%</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_gemma4_chat_kl_causal.png" alt="Pillar 5: Frontier 26B and 30B Sparse MoE Sleep Consolidation" loading="lazy">
+            <figcaption>On the shared QA endpoint for google/gemma-4-26B-A4B-it (N = 500), switching to chat-anchored KL lifts NEW F1 by +21.72 pp (53.82% to 75.54%), with Known-150 94.42% to 88.36% and MMLU 84.56% to 82.46%. Domain-scoped KLs are 0.85269 on raw validation and 0.18851 on chat validation (not directly comparable across formatting domains, where unedited PPL is 30,077.969 raw vs 1,141.653 chat). Adding Ortho-Sleep projection on Gemma-4-26B (Wave 4B, 205 dense targets / 120 groups, 91.17% V_bg capture) gains +5.40 pp Known F1 (93.76% vs 88.36%), +1.75 pp MMLU (84.21% vs 82.46%), and 1.40x lower within-domain Chat-KL (0.13425 vs 0.18851, adapter V_bg &lt;= 2e-06, V_mem &lt;= 4e-06, stored BF16 V_bg 0.067-0.074), while trading -16.78 pp NEW F1 (58.76% vs 75.54%, C1 44.03% vs 52.17%, still +4.94 pp over Raw-WT 53.82%). Peak VRAM was 59.10 GB under the blockwise grouped_mm + ortho-sleep runner (already 58.83 vs 73.15 GB prior to Sleep #1, so the 14.05 GB gap is attributed to the runner rather than --ortho-sleep alone, and unedited chat PPL differed 2031.659 vs 1141.653). On Qwen3-30B-A3B (N = 1,000), MoE Sleep raises NEW F1 from 28.53% to 61.96% at 84.56% MMLU.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-rem2" aria-labelledby="tab-rem2" data-category="blind-rem" hidden>
+          <div class="panel-header">
+            <h3>Breakthrough C: Blind Positive-Entropy 2-Hop Associative REM Sleep</h3>
+            <span class="kpi-pill">98.0% vs 1.0% Unseen Para | 0.9972 AUROC</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_rem_2hop.png" alt="Breakthrough C: Blind Positive-Entropy 2-Hop Associative REM Sleep" loading="lazy">
+            <figcaption>Across 5 fixed-entropy runs (Qwen3-4B s42, s123 and SmolLM2-1.7B s42, s123, s777), blind REM reaches 89.0% vs 3.0% Direct A-&gt;C EM and 98.0% vs 1.0% Unseen Paraphrase EM on consolidated origins (per-run exact McNemar p = 1.91 x 10^-6 on Qwen3 s123 and 1.53 x 10^-5 on Qwen3 s42). Negative Hop-2 entropy achieves 0.9972 AUROC over 400 pooled probe rows.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-rem3" aria-labelledby="tab-rem3" data-category="blind-rem" hidden>
+          <div class="panel-header">
+            <h3>Breakthrough C++: Recursive 3-Hop REM and Corollary 5.1 Ancestral-Margin Gate</h3>
+            <span class="kpi-pill">SmolLM2 FCR 18.67% -&gt; 0.0% (0/75) | Qwen3-4B Wave 5C: 85.0% Direct / 80.0% Para vs 0.0% NREM &amp; Wake, KL 0.00888 &lt; 0.00901</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_rem_3hop.png" alt="Breakthrough C++: Recursive 3-Hop REM and Corollary 5.1 Ancestral-Margin Gate" loading="lazy">
+            <figcaption>Tightening Depth-3 with Corollary 5.1 ancestral-margin gating (ancestral margin 3.0 versus 1.0, leaf margin &gt;= 5.5, entropy &lt;= 0.25 on SmolLM2 s42) reduces Sleep-3 FCR from 14/75 (18.67%) to 0/75 (0.0%, Fisher p = 6.26 x 10^-5, paired McNemar p = 1.22 x 10^-4), lifts precision from 50.0% to 94.12% (16/17 exact synthesis), gives 16/20 final A-&gt;D EM (marginals and archived examples allow 13-16 final hits among the 16 accepts) and +10.00 pp A-&gt;C retention (53.33% -&gt; 63.33%), trading 20/20 -&gt; 16/20 consolidated recall. Across 3 Theorem-5 tight seeds (s42, s123, s777, training-seed replication on the same 105-origin probe set), consolidated A-&gt;D EM is 73.33% +/- 11.55% (pooled 44/60 vs 1/60 NREM), FCR is 2.22% +/- 2.77% (pooled 5/225, 0/75 hard-pact and code), precision is 83.44% +/- 9.45%, MMLU is 46.67% +/- 1.27%, and KL is 0.00944 +/- 0.00083. Cross-family Wave 5C replication on Qwen3-4B (s42, identical Corollary 5.1 tight gate) reaches 85.0% (17/20) consolidated Direct A-&gt;D EM and 80.0% (16/20) Unseen Paraphrase EM vs 0.0% (0/20) matched NREM and Wake-only (exact paired McNemar 17:0 p = 1.53e-5 Direct, 16:0 p = 3.05e-5 Para, 0/10 held-out control, 50.0% / 60.0% consolidated A-&gt;C retention), with Sleep-3 FCR 2/75 (2.67%, 0/25 hard-pact and code), 80.95% precision (17/21), exact KL 0.00888 &lt; 0.00901 NREM (16.17x below LoRA 0.14359), PPL 19.221 &lt; 19.384 NREM, and MMLU 71.93% vs 72.98% NREM.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-nat5" aria-labelledby="tab-nat5" data-category="blind-rem" hidden>
+          <div class="panel-header">
+            <h3>Breakthrough C++: 3-Seed Five-Schema Natural-Language Blind REM Routing</h3>
+            <span class="kpi-pill">36.67% Direct / 31.67% Unseen Para | 93.33% Router Precision | 0.00% Code FCR</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_rem_natural_5schema.png" alt="Breakthrough C++: 3-Seed Five-Schema Natural-Language Blind REM Routing" loading="lazy">
+            <figcaption>Across 3 seeds (s42, s123, s777) on SmolLM2-1.7B over five natural-language relation schemas, competitive blind REM reaches 36.67% +/- 14.43% Direct and 31.67% +/- 10.41% Unseen Paraphrase EM, with 93.33% +/- 6.67% precision, 0.00% code FCR, and 0.8776 winner-margin AUROC over 140 full-telemetry probes. Theorem 6 proves minimum-margin filtering lifts joint precision from 14/57 to 14/15 on s123 and from 15/54 to 13/15 on s777 across all 700 saved candidates. Cross-family Wave 5F on Qwen3-4B (s42, single default sleep_lr = 2e-4) keeps 0.0% FCR (0/50 distractors), recalls 3/20 bridges during Sleep-2 discovery with 2/20 jointly exact chains (2/3 precision), and reaches 66.7% (2/3) Direct and Unseen Para EM on consolidated chains vs 0.0% (0/20) matched NREM and Wake-only (eligible-20: 15.0% Direct / 10.0% Para, 0/10 held-out, KL 0.04938 vs 0.05969 NREM, MMLU 72.28% tied), while at final evaluation Hop-1 A-&gt;B EM stood at 5/30 (16.67%) across REM, NREM, and LoRA alike and a single learning rate cannot establish the cause.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-cross_epoch_donor" aria-labelledby="tab-cross_epoch_donor" data-category="blind-rem" hidden>
+          <div class="panel-header">
+            <h3>Theorem 7 &amp; 9 Wave 6A: Dual-Family 16-World Cross-Epoch Donor Transplant (192 Chains)</h3>
+            <span class="kpi-pill">SmolLM2 8W: 78.1% C5 Donor (p=0.0078) | Qwen3-4B 8W: 46.9% C5 Donor (p=0.0312, 100% Surv) | Pooled 16W: 8/8 Clusters (Holm p=0.0391)</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_cross_epoch_donor_swap.png" alt="Theorem 7 &amp; 9 Wave 6A: Dual-Family 16-World Cross-Epoch Donor Transplant (192 Chains)" loading="lazy">
+            <figcaption>Confirmatory dual-family 16-world clean-process (python -E -B) cross-epoch donor weight-swap test across 8 shared fresh worlds x 2 families (96 chains/family = 192 obs., 0 pilot overlap, fixed-schema keyed recall scope, 5/5 pooled prespecified gates passed on both models). SmolLM2-1.7B reaches 83.3% C2 / 78.1% C5 donor EM (0.0% orig, 8/8 worlds p = 0.0078, paired flips 70/96 C2 &amp; 54/96 C5, 0 rev., 0/96 all 3 controls, KL 0.01219 = 1.76x below LoRA). Qwen3-4B reaches 45.8% C2 / 46.9% C5 donor EM vs 4.2% orig (44/44 = 100.0% survival, 6/8 worlds positive &amp; 2 ties at 0.0 on W3/W7, p = 0.03125, paired flips 26/96 C2 &amp; 23/96 C5, 0 rev., KL 0.01304 = 8.20x below LoRA, matched_nrem 0/96, erased_base_rem 1/96 on W7, replay_lora 3/96). Pooled 16-world meta hits 120/192 (62.5%) donor vs 0/192 NREM &amp; 1/192 erased (8/8 clusters Holm p = 0.0391, 5.09x lower KL). Disclosures: 60/96 SmolLM2 &amp; 79/96 Qwen3-4B donor spurious endpoints on unlinked C5 direct prompts (49/96, 91/96 intact), Known-150/MMLU/KL from saved per-world scores, and replay_lora used fewer steps/tokens.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-cor51" aria-labelledby="tab-cor51" data-category="theory" hidden>
+          <div class="panel-header">
+            <h3>Corollary 5.1: Ancestral-Margin Necessity Across 42 Depth-3 Gate Configurations</h3>
+            <span class="kpi-pill">26/42 vs 0/42 Zero-FCR (ancestral margin 3.0 versus 1.0) | 0.9973 Composite AUROC</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_cor51_ancestral_margin.png" alt="Corollary 5.1: Ancestral-Margin Necessity Across 42 Depth-3 Gate Configurations" loading="lazy">
+            <figcaption>At ancestral margin 1.0, any leaf-only gate retaining 16/20 consolidated chains must admit at least 3/75 unlinked distractors (0/42 zero-FCR cells). Raising the ancestral margin from 1.0 to 3.0 removes all 10/10 exact distractor leaf copies, cuts fixed-leaf false admits from 6/75 to 0/75 with the same 16 chains retained, and yields 26/42 zero-FCR cells at ancestral margin 3.0 versus 0/42 at 1.0.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-mech" aria-labelledby="tab-mech" data-category="theory" hidden>
+          <div class="panel-header">
+            <h3>Real-GPU Mechanistic Proof: 89.94 deg Orthogonality and Norm-Matched Late-MLP L17-24 Localization</h3>
+            <span class="kpi-pill">Intended 89.94 deg / Stored leading-32 89.55 deg | 3-Seed Late -66.7 +/- 7.6 pp [40/56] vs 0.0 +/- 5.0 pp Non-Late &amp; -1.7 +/- 2.9 pp Same-Width (40x concentration, cluster p = 5.96e-8)</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_mechanistic_circuit.png" alt="Real-GPU Mechanistic Proof: 89.94 deg Orthogonality and Norm-Matched Late-MLP L17-24 Localization" loading="lazy">
+            <figcaption>Across 72 projection matrices in 24 SmolLM2-1.7B MLPs, Ortho-Sleep yields intended-update mean minimum angle 89.94 deg (vs 59.20 deg unprojected), stored leading-32 angle 89.55 deg, stored full-effective-rank angle 16.77 deg, and 0.246% post-BF16 stored sketch energy (51.7x lower than 0.1270). On seed 42, replacing Late MLPs L17-24 (||dW||_F = 14.7628) dropped consolidated whole-answer strict EM from 20/20 to 5/20 (25.0%, -75.0 pp, +2.5401 nats C_drop), while norm-matched same-width 8-layer controls (L3-10, gap 5.32e-4, +0.0525 nats) and 10-layer non-late controls (gap 2.35e-7, +0.0790 nats) preserved whole-answer EM at 19/20 (95.0%, 15.0x smaller lost-answer count, 48.4x smaller C_drop, exact paired McNemar 14:0, p = 1.22e-4, held-out EM 2/10 -&gt; 2/10). Replicated across all 3 seeds (s42, s123, s777, 60 consolidated rows / 56 intact), Late MLPs L17-24 dropped EM by -66.7 +/- 7.6 pp (40/56 broken, 0 gained) vs 0.0 +/- 5.0 pp (0/56 net lost) for unrestricted Non-Late and -1.7 +/- 2.9 pp (1/56 net lost) for Same-Width (40x causal concentration, per-seed McNemar p &lt;= 4.88e-4, pooled 40:0 nominal p = 1.82e-12 and 39:0 p = 3.64e-12, origin-cluster sign-flip p = 5.96e-8 over 29 distinct origins, and 90/90 all-24-MLP match to NREM). Cross-family Wave 5D replication on Qwen3-4B (36 layers / 108 projections, s42): pre-merge intended updates are orthogonal within 0.12 deg of 90 deg across all 108 projections (mean 89.96 deg, bg_energy_frac 1.25e-07), and post-BF16 merge cuts background leakage 5.69x (1.360% vs 7.735%) and leading-32 cosine overlap 13.8x-14.2x at matched Frobenius norm (6.754 vs 6.870). Replacing Late MLPs L25-36 breaks 14/16 (-87.5%) reinforced and net 13/20 (-65.0 pp) consolidated vs 0/16 norm-matched same-width non-late (12L, rel gap 0.212, exact McNemar 14:0 p = 1.22e-4 reinforced / 14:1 p = 9.77e-4 consolidated), 0/16 middle L13-24, 1/16 early L1-12, and 5/16 (-31.25%, p = 0.0039) 22L norm-matched non-late, while all-36 MLP replacement matches NREM (16 -&gt; 0, peak C at L35 +5.59 nats, min B at L36 -4.59 nats).</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-zerobuf" aria-labelledby="tab-zerobuf" data-category="zerobuf" hidden>
+          <div class="panel-header">
+            <h3>Breakthrough B: Literal 0-Byte Prompt Buffer via Contrastive Wake-Delta Dreaming</h3>
+            <span class="kpi-pill">0 B Prompts | 3-Seed Tuned Ortho: 83.76 +/- 1.73% Known (#1 of 5 arms, 3/3 seeds) | C3 98.08% vs 18.45% Wall</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_zerobuf_contrastive.png" alt="Breakthrough B: Literal 0-Byte Prompt Buffer via Contrastive Wake-Delta Dreaming" loading="lazy">
+            <figcaption>With literal 0 B stored prompts across every zero-buffer trajectory and sleep event, upgraded SmolLM2-1.7B Ortho-ZeroBuf (--q-wake-steps 1, N = 900) achieves 50.0% kept Jaccard &gt;= 0.40 precision on Cycle 2 with bg_ratio = 0.000708. Across 3 tuned seeds (s42, s123, s777, N = 900 / 137.9% cap, 0 B across all 36 checkpoints and 18 Sleeps), sleep_zerobuf_contrastive hits 69.02 +/- 2.22% NEW and 45.73 +/- 2.81% MMLU, while sleep_ortho_zerobuf_contrastive ranks #1 of all 5 arms on Known-150 on 3/3 seeds at 83.76 +/- 1.73% (+7.27 pp vs prompted control 76.49%), hits lowest zero-buffer Sleep KL (0.00962 +/- 0.00085), and breaks the capacity wall at C3 98.08 +/- 0.17% vs 18.45% Hard Wake (trading -2.68 pp NEW and -1.52 pp MMLU vs unprojected contrastive).  On Qwen3-4B past the 1,162-fact Theorem 4 wall (Wave 5B, N = 1,800 / 154.81% cap, 0 B across 24 checkpoints and 15 Sleeps), v1_hard_c1 collapses to 28.11% NEW (C6 = 6.23%), while sleep_ortho_zerobuf_contrastive (bg_ratio = 0.000711) sweeps all 0-B arms at 52.14% NEW (+24.03 pp / 1.85x), ties #1 Known-150 of all 5 arms at 82.55% (+10.35 pp above the 442 KB prompted upper 72.20%), leads 0-B MMLU (72.98%), and hits lowest Sleep KL (0.01456, 1.72x below non-ortho 0-B Sleep and 2.16x below the 442 KB upper 0.03150), whereas non-ortho contrastive scored 49.26% vs 51.69% naive free before adding P_perp. Controlled Wave 6D 2x2 factorial on SmolLM2 (s42, N = 900, exact matched K_retain = 160, 120 steps/Sleep, eff_lr = 0.0002124, identical Sleep-1 pool, 0 B prompts) isolates the two mechanisms: all 4 cells break the C3 wall (97.13-98.54% vs 18.43% Hard Wake), Contrastive selection lifts unprojected NEW F1 (+1.61 pp to 66.34%, main +0.66 pp, min-cycle C1 +1.89 pp) while trading -8.32 pp Known-150, whereas Ortho P_perp lifts Known-150 across both regimes (+2.19 pp main, peaking at 86.08% #1 overall on naive_ortho vs 72.15% prompted upper) and C3 (+0.51 pp main to 98.54%) while trading -1.95 pp NEW F1 and -3.69 pp MMLU (interaction -1.90 pp NEW, single seed). On Qwen3-4B (N = 600), Ortho-ZeroBuf reaches 4.17x lower KL than prompted upper (0.00446 vs 0.01861) and +8.97 pp Known-150, trading -13.90 pp NEW F1.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-zerobuf_fact" aria-labelledby="tab-zerobuf_fact" data-category="zerobuf" hidden>
+          <div class="panel-header">
+            <h3>Breakthrough B Wave 6D: Controlled 2x2 Zero-Buffer Factorial Ablation (0 B Prompts)</h3>
+            <span class="kpi-pill">Ortho Main: +2.19 pp Known-150 (naive_ortho #1 86.08%) | Contrastive Unproj: #1 0-B NEW 66.34% | C3 98.54% vs 18.43% Wall</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_zerobuf_factorial.png" alt="Breakthrough B Wave 6D: Controlled 2x2 Zero-Buffer Factorial Ablation (0 B Prompts)" loading="lazy">
+            <figcaption>Controlled 2x2 factorial on SmolLM2-1.7B (N = 900, 137.9% cap, s42) crossing naive vs contrastive dream selection by unprojected vs orthogonal P_perp projection at exact matched K_retain = 160, 120 optimizer steps/Sleep, eff_lr = 0.0002124, identical Sleep-1 candidate pool, and literal 0 B stored prompts (all_parity_audits_passed = True). All 4 zero-buffer cells break the C3 capacity wall (97.13-98.54% vs 18.43% v1_hard_c1). Contrastive selection drives plasticity (+1.61 pp unprojected NEW to 66.34%, main +0.66 pp NEW and +1.89 pp C1) while trading -8.31 pp Known-150. Orthogonal P_perp consistently protects Known-150 (+2.19 pp main, naive_ortho #1 of all 6 arms at 86.08% vs 72.15% 199 KB prompted upper) and C3 (+0.51 pp main to 98.54%) while trading -1.95 pp NEW, -3.69 pp MMLU, and -1.90 pp NEW interaction (single seed, df_error = 0).</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-code" aria-labelledby="tab-code" data-category="sleep-code" hidden>
+          <div class="panel-header">
+            <h3>Breakthrough D: AST- &amp; Signature-Verified Multi-File Code Schema Consolidation</h3>
+            <span class="kpi-pill">v3.2 Qwen3-4B: 6/12 (50.0%) vs 1/12 NREM &amp; Wake (6.0x) | v3.1 Pooled: 6/24 vs 0/24 (p = 0.0312)</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_code_sleep_v3.png" alt="Breakthrough D: AST- &amp; Signature-Verified Multi-File Code Schema Consolidation" loading="lazy">
+            <figcaption>Fail-closed AST verification (empty_recalled_api gate) across six multi-file Linux Python repositories achieves v3.1 Qwen3-4B Phase-1 unseen pass 2/6 Schema-Sleep vs 1/6 Wake and 0/6 NREM, plus 1/2 Phase-2 migration and 2/4 sibling (5/12 vs 0/12 NREM). Pooled v3.1 unseen pytest passes rise from 0/24 (compute-matched NREM) to 6/24 (5/12 Qwen3-4B, 1/12 SmolLM2-1.7B, paired McNemar p = 0.0312, symbol recall paired permutation p = 3.00 x 10^-4), preserving 85.0% HumanEval and 74.39% MMLU on Qwen3-4B. Hardened Wave 5A v3.2 on Qwen3-4B (AST + signature + attribute gate, 101/101 replay, zero held-out leakage) reaches 6/12 (50.0%) vs 1/12 (8.3%) exact step-matched NREM &amp; Wake-only (6.0x, P1 4/6 [66.7%] vs 1/6 [16.7%], P2 1/2 [50.0%] migration at 100.0% zero-stale &amp; 1/4 [25.0%] sibling vs 0/6), with HumanEval 90.0% -&gt; 87.5% (100% base retained), KL 0.00320 -&gt; 0.00481, paired McNemar p = 0.0625 pooled and p = 0.25 repo-clustered.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-sleepcode_v4" aria-labelledby="tab-sleepcode_v4" data-category="sleep-code" hidden>
+          <div class="panel-header">
+            <h3>Breakthrough D Wave 6E: Powered Sleep-Code v4 (Qwen3-4B, 24 Disjoint Repos / 48 Tasks)</h3>
+            <span class="kpi-pill">REM 4/48 (8.3%) vs AST-NREM 2/48 (4.2%) vs Wake/Base 0/48 | Inconclusive vs NREM (4W/18T/2L, p=0.6875) | HE-40 85.0%</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_sleepcode_v4.png" alt="Breakthrough D Wave 6E: Powered Sleep-Code v4 (Qwen3-4B, 24 Disjoint Repos / 48 Tasks)" loading="lazy">
+            <figcaption>Expanded 24-repository continual coding benchmark (48 frozen unseen pytest tasks, Qwen3-4B): rem_sleep_wonm passes 4/48 (8.33%: 2/24 P1 + 2/24 P2 [1/12 v2 migration + 1/12 sibling], 100.0% zero-stale, 85.1% AST-valid), matched_nrem_ast_gated passes 2/48 (4.17%, 94.6% AST-valid), and wake_only and base each pass 0/48 (0.0%). Candid statistical disclosure: REM vs AST-gated NREM is statistically inconclusive (4W/18T/2L, 95% cluster CI [-6.25, 14.58] pp, exact repo sign &amp; McNemar p = 0.6875, vs Wake/Base 4W/20T/0L p = 0.125, Holm p = 0.375). While training rows (172/271), optimizer steps (290/460), and attempted AST slots (168) are matched identically, REM received +31.35% more supervised token exposures (760,990 vs 579,360). HumanEval stays above 82.5% base at 87.5% (P1) -&gt; 85.0% (P2, 93.94% retention) at KL 0.00774.</figcaption>
+          </figure>
+        </article><article class="tab-panel" role="tabpanel" id="panel-roc" aria-labelledby="tab-roc" data-category="theory" hidden>
+          <div class="panel-header">
+            <h3>Sensitivity &amp; Calibration: Depth-2 (0.9972 AUROC) and Depth-3 (0.9973 Composite AUROC)</h3>
+            <span class="kpi-pill">Depth-2 0.9972 AUROC | Depth-3 0.9973 Composite AUROC | 26/42 vs 0/42 (ancestral margin 3.0 vs 1.0)</span>
+          </div>
+          <figure class="figure-frame">
+            <img src="../figures/fig_sensitivity_roc.png" alt="Sensitivity &amp; Calibration: Depth-2 (0.9972 AUROC) and Depth-3 (0.9973 Composite AUROC)" loading="lazy">
+            <figcaption>Across 400 pooled Depth-2 probe rows, negative Hop-2 entropy reaches 0.9972 AUROC (0.9946 step-AP, 31/35 grid cells &gt;= 95% F1). At Depth-3 (105 origins), combining ancestral hop-2 margin with terminal margin and entropy achieves 0.9973 AUROC (1.0000 vs hard_city, 1.0000 vs code) and yields 26/42 zero-FCR cells at ancestral margin 3.0 versus 0/42 at ancestral margin 1.0.</figcaption>
+          </figure>
+        </article>
+      </div>
+      <details class="artifact-explorer-details" id="artifact-explorer">
+        <summary>SHA-256 Artifact Explorer (101 Verified JSON Logs in ARTIFACT_MANIFEST.json)</summary>
+        <div class="artifact-explorer-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Artifact JSON</th>
+                <th>Model</th>
+                <th>SHA-256</th>
+                <th>Size</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/baselines_cl_analysis.json"><code>baselines_cl_analysis.json</code></a></td>
+            <td>multi_model_5arm_cl_head2head</td>
+            <td><code>e8238b34884a</code></td>
+            <td>291.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/baselines_cl_head2head_smollm2-1.7b_n1000.json"><code>baselines_cl_head2head_smollm2-1.7b_n1000.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>27f40f9988c3</code></td>
+            <td>37.3 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/baselines_cl_head2head_smollm2-1.7b_n1000_s123.json"><code>baselines_cl_head2head_smollm2-1.7b_n1000_s123.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>85f883ddc250</code></td>
+            <td>37.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/baselines_cl_head2head_smollm2-1.7b_n1000_s777.json"><code>baselines_cl_head2head_smollm2-1.7b_n1000_s777.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>9ddfb0a04610</code></td>
+            <td>37.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/baselines_cl_head2head_smollm2-1.7b_n2000.json"><code>baselines_cl_head2head_smollm2-1.7b_n2000.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>00f0cf7c6999</code></td>
+            <td>51.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/baselines_cl_head2head_smollm2-1.7b_n2000_s123.json"><code>baselines_cl_head2head_smollm2-1.7b_n2000_s123.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>5c173a5c980f</code></td>
+            <td>51.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/baselines_cl_head2head_smollm2-1.7b_n2000_s777.json"><code>baselines_cl_head2head_smollm2-1.7b_n2000_s777.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>a6633a663be4</code></td>
+            <td>51.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/cross_epoch_donor_qwen3_4b_8worlds_v13.json"><code>cross_epoch_donor_qwen3_4b_8worlds_v13.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>62a50df9018f</code></td>
+            <td>4,892.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/cross_epoch_donor_qwen3_4b_pilot_v12.json"><code>cross_epoch_donor_qwen3_4b_pilot_v12.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>ed09ab439784</code></td>
+            <td>608.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/cross_epoch_donor_smollm2_1_7b_8worlds_v13.json"><code>cross_epoch_donor_smollm2_1_7b_8worlds_v13.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>ebb0a32f2a57</code></td>
+            <td>4,997.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/cross_epoch_donor_smollm2_1_7b_pilot_v12.json"><code>cross_epoch_donor_smollm2_1_7b_pilot_v12.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>198e40eef84b</code></td>
+            <td>621.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/fast_kernel_bench_qwen3-4b_rtx3060.json"><code>fast_kernel_bench_qwen3-4b_rtx3060.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>dd35296fc483</code></td>
+            <td>0.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/fast_kernel_bench_qwen3-4b_spark.json"><code>fast_kernel_bench_qwen3-4b_spark.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>93582e21cfb3</code></td>
+            <td>0.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/fast_kernel_bench_v2_qwen3-4b_rtx3060.json"><code>fast_kernel_bench_v2_qwen3-4b_rtx3060.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>f5484f802623</code></td>
+            <td>1.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/fast_kernel_bench_v2_qwen3-4b_spark.json"><code>fast_kernel_bench_v2_qwen3-4b_spark.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>cc3187f49cf8</code></td>
+            <td>1.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/gemma4_ortho_analysis.json"><code>gemma4_ortho_analysis.json</code></a></td>
+            <td>google/gemma-4-26B-A4B-it</td>
+            <td><code>b91efa8de6a5</code></td>
+            <td>11.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/master_significance_summary.json"><code>master_significance_summary.json</code></a></td>
+            <td>wonm_v2_unified_master_statistical_summary</td>
+            <td><code>1c301b4c57b0</code></td>
+            <td>393.3 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/mechanistic_audit_rem_qwen3-4b.json"><code>mechanistic_audit_rem_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>0be88e453758</code></td>
+            <td>1,870.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/mechanistic_audit_smollm2-1.7b.json"><code>mechanistic_audit_smollm2-1.7b.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>6e50a8b3c455</code></td>
+            <td>15,959.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/mechanistic_audit_smollm2-1.7b_v2_controls.json"><code>mechanistic_audit_smollm2-1.7b_v2_controls.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>0443a1644080</code></td>
+            <td>16,032.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/mechanistic_audit_smollm2-1.7b_v2_controls_s123.json"><code>mechanistic_audit_smollm2-1.7b_v2_controls_s123.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>0283a52ff5ad</code></td>
+            <td>1,370.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/mechanistic_audit_smollm2-1.7b_v2_controls_s777.json"><code>mechanistic_audit_smollm2-1.7b_v2_controls_s777.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>964bb99eab06</code></td>
+            <td>1,368.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/mechanistic_audit_weights_qwen3-4b.json"><code>mechanistic_audit_weights_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>c09caa555ec1</code></td>
+            <td>26,652.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/mquake_qwen3_4b_8blocks_v11.json"><code>mquake_qwen3_4b_8blocks_v11.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>7b91ae669e5b</code></td>
+            <td>17,044.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/mquake_qwen3_4b_dev.json"><code>mquake_qwen3_4b_dev.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>7e899db08198</code></td>
+            <td>1,626.3 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/mquake_qwen3_4b_dev_v11.json"><code>mquake_qwen3_4b_dev_v11.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>fe401fca9c4e</code></td>
+            <td>1,989.4 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/mquake_smollm2_1p7b_8blocks_v11.json"><code>mquake_smollm2_1p7b_8blocks_v11.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>70d509b32f8a</code></td>
+            <td>16,364.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/mquake_smollm2_1p7b_dev.json"><code>mquake_smollm2_1p7b_dev.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>0ce091eacc46</code></td>
+            <td>1,714.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/mquake_smollm2_1p7b_dev_v11.json"><code>mquake_smollm2_1p7b_dev_v11.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>0684f8691df8</code></td>
+            <td>2,003.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/n10k_horizon_analysis.json"><code>n10k_horizon_analysis.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>626e6d92ae18</code></td>
+            <td>10.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/natural_5schema_3seed_audit.json"><code>natural_5schema_3seed_audit.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>600dbbd3d6cb</code></td>
+            <td>112.1 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/ortho_sleep_qwen3-4b_n5000.json"><code>ortho_sleep_qwen3-4b_n5000.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>f0244e0c296e</code></td>
+            <td>30.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/ortho_sleep_smollm2-1.7b_n3000.json"><code>ortho_sleep_smollm2-1.7b_n3000.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>a763e3ab4ab3</code></td>
+            <td>30.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/ortho_sleep_smollm2-1.7b_n5000_head2head.json"><code>ortho_sleep_smollm2-1.7b_n5000_head2head.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>7b2be520bf94</code></td>
+            <td>39.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/ortho_sleep_smollm2-1.7b_n5000_head2head_s123.json"><code>ortho_sleep_smollm2-1.7b_n5000_head2head_s123.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>f769188ea5ef</code></td>
+            <td>39.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/ortho_sleep_smollm2-1.7b_n5000_head2head_s777.json"><code>ortho_sleep_smollm2-1.7b_n5000_head2head_s777.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>cb0ac2162503</code></td>
+            <td>39.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_2hop_qwen_qwen3-4b.json"><code>rem_sleep_2hop_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>3efe697bef7c</code></td>
+            <td>208.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_2hop_qwen_qwen3-4b_entropy_s123.json"><code>rem_sleep_2hop_qwen_qwen3-4b_entropy_s123.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>38aaee1fa129</code></td>
+            <td>206.7 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_2hop_qwen_qwen3-4b_entropy_s42.json"><code>rem_sleep_2hop_qwen_qwen3-4b_entropy_s42.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>d96fdc3e268b</code></td>
+            <td>210.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_2hop_smollm2-1.7b.json"><code>rem_sleep_2hop_smollm2-1.7b.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>c008a3a21317</code></td>
+            <td>202.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_2hop_smollm2-1.7b_s123.json"><code>rem_sleep_2hop_smollm2-1.7b_s123.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>d240c96090ce</code></td>
+            <td>202.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_2hop_smollm2-1.7b_s777.json"><code>rem_sleep_2hop_smollm2-1.7b_s777.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>b5f14a897649</code></td>
+            <td>202.7 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_3hop_qwen_qwen3-4b_thm5_s42.json"><code>rem_sleep_3hop_qwen_qwen3-4b_thm5_s42.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>b51c9af4d01c</code></td>
+            <td>3,474.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_3hop_smollm2-1.7b_s42.json"><code>rem_sleep_3hop_smollm2-1.7b_s42.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>6005d8f8c0e2</code></td>
+            <td>147.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_3hop_smollm2-1.7b_thm5_s123.json"><code>rem_sleep_3hop_smollm2-1.7b_thm5_s123.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>26abcb33c076</code></td>
+            <td>249.1 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_3hop_smollm2-1.7b_thm5_s42.json"><code>rem_sleep_3hop_smollm2-1.7b_thm5_s42.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>ead33cf3fd86</code></td>
+            <td>250.3 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_3hop_smollm2-1.7b_thm5_s777.json"><code>rem_sleep_3hop_smollm2-1.7b_thm5_s777.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>5e0cf4ff8411</code></td>
+            <td>249.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_natural_5schema_qwen_qwen3-4b_s42.json"><code>rem_sleep_natural_5schema_qwen_qwen3-4b_s42.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>cf09e48ad781</code></td>
+            <td>905.7 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_natural_5schema_smollm2-1.7b_s123.json"><code>rem_sleep_natural_5schema_smollm2-1.7b_s123.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>199d87f172e4</code></td>
+            <td>641.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_natural_5schema_smollm2-1.7b_s42.json"><code>rem_sleep_natural_5schema_smollm2-1.7b_s42.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>68563b91d706</code></td>
+            <td>25.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/rem_sleep_natural_5schema_smollm2-1.7b_s777.json"><code>rem_sleep_natural_5schema_smollm2-1.7b_s777.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>4609dd7097a2</code></td>
+            <td>641.1 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_bench_v2_1_qwen_qwen3-4b.json"><code>repo_bench_v2_1_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>658668bd4023</code></td>
+            <td>46.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_bench_v2_2_qwen_qwen3-4b.json"><code>repo_bench_v2_2_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>4f55b6340b53</code></td>
+            <td>47.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_bench_v2_3_huggingfacetb_smollm2-1.7b-instruct.json"><code>repo_bench_v2_3_huggingfacetb_smollm2-1.7b-instruct.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>5735d9fdb76f</code></td>
+            <td>68.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_bench_v2_3_qwen_qwen3-4b.json"><code>repo_bench_v2_3_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>98ec85e3a664</code></td>
+            <td>65.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_bench_v2_qwen_qwen3-4b.json"><code>repo_bench_v2_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>2a369a46b2aa</code></td>
+            <td>1.7 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_sleep_v3_1_qwen_qwen3-4b.json"><code>repo_sleep_v3_1_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>1a2ae2b0fa66</code></td>
+            <td>35.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_sleep_v3_1_qwen_qwen3-4b_linux.json"><code>repo_sleep_v3_1_qwen_qwen3-4b_linux.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>acdd4209a3ca</code></td>
+            <td>75.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_sleep_v3_1_smollm2-1.7b.json"><code>repo_sleep_v3_1_smollm2-1.7b.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>ec8bcc51848a</code></td>
+            <td>81.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_sleep_v3_2_qwen_qwen3-4b.json"><code>repo_sleep_v3_2_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>d628bcdf7b35</code></td>
+            <td>1,376.4 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_sleep_v3_2_smollm2-1.7b.json"><code>repo_sleep_v3_2_smollm2-1.7b.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>91d39811546c</code></td>
+            <td>1,687.7 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/repo_sleep_v3_qwen_qwen3-4b.json"><code>repo_sleep_v3_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>bd0d78adfdef</code></td>
+            <td>57.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/sensitivity_roc_audit.json"><code>sensitivity_roc_audit.json</code></a></td>
+            <td>multi_model_archived_gpu_audit</td>
+            <td><code>c20547ff3d68</code></td>
+            <td>78.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="sleep-code">
+            <td><span class="track-chip chip-sleep-code">Sleep-Code</span></td>
+            <td><a href="../results/sleep_code_v4_qwen3_4b_24repos.json"><code>sleep_code_v4_qwen3_4b_24repos.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>4e769b6f7431</code></td>
+            <td>568.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/statistical_significance_audit.json"><code>statistical_significance_audit.json</code></a></td>
+            <td>multi_model_archived_gpu_audit</td>
+            <td><code>4d792593aae0</code></td>
+            <td>70.1 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/theorem5_depth3_ablation.json"><code>theorem5_depth3_ablation.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>7e8296cc9314</code></td>
+            <td>168.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wave6b_mquake_dual_8blocks_analysis.json"><code>wave6b_mquake_dual_8blocks_analysis.json</code></a></td>
+            <td>wonm_v2_wave6_unified_statistical_analysis</td>
+            <td><code>0b9a76557f46</code></td>
+            <td>1,125.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wave6b_mquake_smollm2_8blocks_analysis.json"><code>wave6b_mquake_smollm2_8blocks_analysis.json</code></a></td>
+            <td>wonm_v2_wave6_unified_statistical_analysis</td>
+            <td><code>242c3d783782</code></td>
+            <td>536.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="zerobuf">
+            <td><span class="track-chip chip-zerobuf">ZeroBuf</span></td>
+            <td><a href="../results/wave6d_zerobuf_factorial_analysis.json"><code>wave6d_zerobuf_factorial_analysis.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>484c97f58f12</code></td>
+            <td>19.4 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="theory">
+            <td><span class="track-chip chip-theory">Theory</span></td>
+            <td><a href="../results/wave6e_sleepcode_v4_analysis.json"><code>wave6e_sleepcode_v4_analysis.json</code></a></td>
+            <td>wonm_v2_wave6_unified_statistical_analysis</td>
+            <td><code>958093977a7e</code></td>
+            <td>1,417.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_ortho_sleep_v2_qwen_qwen3-4b_n10000_tuned.json"><code>wonm_ortho_sleep_v2_qwen_qwen3-4b_n10000_tuned.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>39f50f116d49</code></td>
+            <td>85.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_ortho_sleep_v2_qwen_qwen3-4b_n5000_kl5.json"><code>wonm_ortho_sleep_v2_qwen_qwen3-4b_n5000_kl5.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>f0244e0c296e</code></td>
+            <td>30.9 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wonm_sleep_2hop_grounded_v2_huggingfacetb_smollm2-1.7b-instruct.json"><code>wonm_sleep_2hop_grounded_v2_huggingfacetb_smollm2-1.7b-instruct.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>743ffd561240</code></td>
+            <td>23.4 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wonm_sleep_2hop_grounded_v2_huggingfacetb_smollm2-1.7b-instruct_s43.json"><code>wonm_sleep_2hop_grounded_v2_huggingfacetb_smollm2-1.7b-instruct_s43.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>e2087f544803</code></td>
+            <td>18.1 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wonm_sleep_2hop_grounded_v2_huggingfacetb_smollm2-1.7b-instruct_s44.json"><code>wonm_sleep_2hop_grounded_v2_huggingfacetb_smollm2-1.7b-instruct_s44.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>f03ba8750113</code></td>
+            <td>19.1 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wonm_sleep_2hop_grounded_v2_qwen_qwen3-4b.json"><code>wonm_sleep_2hop_grounded_v2_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>cb0dcfa82553</code></td>
+            <td>24.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wonm_sleep_2hop_grounded_v2_qwen_qwen3-4b_s43.json"><code>wonm_sleep_2hop_grounded_v2_qwen_qwen3-4b_s43.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>4d43b0d418a2</code></td>
+            <td>19.3 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wonm_sleep_2hop_grounded_v2_qwen_qwen3-4b_s44.json"><code>wonm_sleep_2hop_grounded_v2_qwen_qwen3-4b_s44.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>b5a85030c48b</code></td>
+            <td>19.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wonm_sleep_2hop_v2_1_huggingfacetb_smollm2-1.7b-instruct.json"><code>wonm_sleep_2hop_v2_1_huggingfacetb_smollm2-1.7b-instruct.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>8f78a98cab23</code></td>
+            <td>14.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wonm_sleep_2hop_v2_1_qwen_qwen3-4b.json"><code>wonm_sleep_2hop_v2_1_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>30b413509246</code></td>
+            <td>44.7 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="blind-rem">
+            <td><span class="track-chip chip-blind-rem">Blind REM</span></td>
+            <td><a href="../results/wonm_sleep_2hop_v2_qwen_qwen3-4b.json"><code>wonm_sleep_2hop_v2_qwen_qwen3-4b.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>576755c246a2</code></td>
+            <td>41.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_chat_kl.json"><code>wonm_sleep_moe_v2_gemma4-26b-a4b_n500_chat_kl.json</code></a></td>
+            <td>google/gemma-4-26B-A4B-it</td>
+            <td><code>b3216e732096</code></td>
+            <td>6.3 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_chat_ortho.json"><code>wonm_sleep_moe_v2_gemma4-26b-a4b_n500_chat_ortho.json</code></a></td>
+            <td>google/gemma-4-26B-A4B-it</td>
+            <td><code>8e8fed1349f7</code></td>
+            <td>43.7 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_moe_v2_gemma4-26b-a4b_n500_stress.json"><code>wonm_sleep_moe_v2_gemma4-26b-a4b_n500_stress.json</code></a></td>
+            <td>google/gemma-4-26B-A4B-it</td>
+            <td><code>53e0e1c4d9a5</code></td>
+            <td>10.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_moe_v2_qwen3-30b-a3b_n1000_stress.json"><code>wonm_sleep_moe_v2_qwen3-30b-a3b_n1000_stress.json</code></a></td>
+            <td>Qwen/Qwen3-30B-A3B-Instruct-2507</td>
+            <td><code>eff748a65981</code></td>
+            <td>10.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_v2_qwen_qwen3-4b_n1500.json"><code>wonm_sleep_v2_qwen_qwen3-4b_n1500.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>d1e3ee26bb2f</code></td>
+            <td>14.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_v2_qwen_qwen3-4b_n2500_kl5.json"><code>wonm_sleep_v2_qwen_qwen3-4b_n2500_kl5.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>29920b35bb25</code></td>
+            <td>11.4 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_v2_qwen_qwen3-4b_n5000_kl5.json"><code>wonm_sleep_v2_qwen_qwen3-4b_n5000_kl5.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>8df3319c0e34</code></td>
+            <td>21.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5.json"><code>wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>a635613465a9</code></td>
+            <td>16.1 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5_slr4e-4.json"><code>wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5_slr4e-4.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>d7f70c9695f7</code></td>
+            <td>6.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5_slr4e-4_s43.json"><code>wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5_slr4e-4_s43.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>5a5c8892b465</code></td>
+            <td>6.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5_slr4e-4_s44.json"><code>wonm_sleep_v2_smollm2-1.7b_n1500_w300_kl5_slr4e-4_s44.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>2be15cb822f1</code></td>
+            <td>6.5 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="ortho-sleep">
+            <td><span class="track-chip chip-ortho-sleep">Ortho-Sleep</span></td>
+            <td><a href="../results/wonm_sleep_v2_smollm2-1.7b_n3000_w300_kl10_slr3e-4.json"><code>wonm_sleep_v2_smollm2-1.7b_n3000_w300_kl10_slr3e-4.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>1b1236c5df28</code></td>
+            <td>22.2 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="zerobuf">
+            <td><span class="track-chip chip-zerobuf">ZeroBuf</span></td>
+            <td><a href="../results/zerobuf_factorial_smollm2-1.7b_n900_s42.json"><code>zerobuf_factorial_smollm2-1.7b_n900_s42.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>72ccd0eff6eb</code></td>
+            <td>61.6 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="zerobuf">
+            <td><span class="track-chip chip-zerobuf">ZeroBuf</span></td>
+            <td><a href="../results/zerobuf_ortho_qwen3-4b_n600.json"><code>zerobuf_ortho_qwen3-4b_n600.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>e4781f3b54e1</code></td>
+            <td>50.0 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="zerobuf">
+            <td><span class="track-chip chip-zerobuf">ZeroBuf</span></td>
+            <td><a href="../results/zerobuf_sleep_smollm2-1.7b_n900_w300.json"><code>zerobuf_sleep_smollm2-1.7b_n900_w300.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>e8610299411a</code></td>
+            <td>49.4 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="zerobuf">
+            <td><span class="track-chip chip-zerobuf">ZeroBuf</span></td>
+            <td><a href="../results/zerobuf_v2_smollm2-1.7b_n900_s123.json"><code>zerobuf_v2_smollm2-1.7b_n900_s123.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>033cf03c92c7</code></td>
+            <td>53.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="zerobuf">
+            <td><span class="track-chip chip-zerobuf">ZeroBuf</span></td>
+            <td><a href="../results/zerobuf_v2_smollm2-1.7b_n900_s42.json"><code>zerobuf_v2_smollm2-1.7b_n900_s42.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>bf65bd594ce7</code></td>
+            <td>53.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="zerobuf">
+            <td><span class="track-chip chip-zerobuf">ZeroBuf</span></td>
+            <td><a href="../results/zerobuf_v2_smollm2-1.7b_n900_s777.json"><code>zerobuf_v2_smollm2-1.7b_n900_s777.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>ffd583b0d855</code></td>
+            <td>53.8 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="zerobuf">
+            <td><span class="track-chip chip-zerobuf">ZeroBuf</span></td>
+            <td><a href="../results/zerobuf_v2_upgraded_qwen_qwen3-4b_n1800.json"><code>zerobuf_v2_upgraded_qwen_qwen3-4b_n1800.json</code></a></td>
+            <td>Qwen/Qwen3-4B</td>
+            <td><code>79bb4ff32d4a</code></td>
+            <td>112.1 KB</td>
+          </tr>
+          <tr class="artifact-row" data-category="zerobuf">
+            <td><span class="track-chip chip-zerobuf">ZeroBuf</span></td>
+            <td><a href="../results/zerobuf_v2_upgraded_smollm2-1.7b_n900.json"><code>zerobuf_v2_upgraded_smollm2-1.7b_n900.json</code></a></td>
+            <td>HuggingFaceTB/SmolLM2-1.7B-Instruct</td>
+            <td><code>6ca3aad2d665</code></td>
+            <td>53.0 KB</td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="results">
+      <h2 class="section-title">Verified Results Summary and Honest Trade-Offs</h2>
+      <p class="section-lead">
+        Every cell states exact denominators, comparators, trade-offs, and paired statistical tests from
+        results/statistical_significance_audit.json, results/master_significance_summary.json,
+        results/n10k_horizon_analysis.json, results/gemma4_ortho_analysis.json, results/baselines_cl_analysis.json,
+        results/sensitivity_roc_audit.json, results/theorem5_depth3_ablation.json,
+        results/mechanistic_audit_smollm2-1.7b_v2_controls.json (plus s123 and s777), and
+        results/natural_5schema_3seed_audit.json.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Track and Benchmark</th>
+              <th>Model and Comparator</th>
+              <th>Verified Outcome and Trade-Off</th>
+              <th>Statistical Audit and Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr class="result-row" data-category="ortho-sleep">
+            <td><strong>Ortho-Sleep Extreme Horizon (A) N = 10,000 (860.08% Cap)</strong></td>
+            <td>Qwen3-4B (20 cycles, W = 500, s42) vs v1_soft_rollover</td>
+            <td>Ortho-Sleep sustains 78.48% NEW F1 (+44.64 pp vs 33.84%), 97.40% C20 (98.33% late F1 vs 6.96%), 75.28% Known (+24.92 pp), 75.79% MMLU (+2.11 pp vs base, +3.86 pp vs rollover), PPL 19.661 vs 20.098, PS-HMean 76.85 vs 40.48, and 42.95% fill. Endpoint KL is 0.03487 vs 0.03239 only because v1_soft_rollover hits c_max = 8 saturation (99.91% fill, 9,296-fact wall) and stops learning after t = 8,500 (2.15x lower KL per unit NEW F1 for Ortho-Sleep, trading 1.77x runtime and +0.30 GB VRAM)</td>
+            <td>Second-half NEW F1 (t = 5,500..10,000): 10/10 wins, mean +28.09 pp, exact 2^10 p = 0.0020, 95% CI [+19.97, +36.55] pp. Full 20-cycle PPL: 20/20 wins (p = 1.91 x 10^-6), MMLU: 17/20 wins (p = 5.00 x 10^-5), peak in-sketch RMS 0.001177</td>
+          </tr>
+          <tr class="result-row" data-category="ortho-sleep">
+            <td><strong>Ortho-Sleep (A) N = 5,000</strong></td>
+            <td>Qwen3-4B vs unprojected SVD+KL</td>
+            <td>2.60x lower KL (0.01390 vs 0.03613), +4.64 pp Known, +1.05 pp MMLU, trading -6.82 pp NEW F1</td>
+            <td>Max in-sketch RMS 0.000739. Paired 20-cycle Wilcoxon p = 1.68 x 10^-4</td>
+          </tr>
+          <tr class="result-row" data-category="ortho-sleep">
+            <td><strong>Ortho-Sleep 765.95% Demand (A)</strong></td>
+            <td>SmolLM2-1.7B 3-Seed (s42, s123, s777) vs soft rollover</td>
+            <td>s42: +5.97 pp MMLU, +7.21 pp Known, 1.47x lower KL (0.03026 vs 0.04452), trading -0.95 pp NEW F1, 1.89x time, +0.33 GB VRAM. Full 3-seed (s42/s123/s777, wins 3/3 seeds): MMLU 44.68 +/- 0.73% vs 39.88 +/- 3.75% (+4.80 pp), Known 63.87 +/- 4.37% vs 52.60 +/- 9.66% (+11.28 pp), KL 0.02896 +/- 0.00239 (1.43x lower), PPL 14.931 vs 15.225, trading -0.30 pp NEW (85.82 +/- 0.57% vs 86.12 +/- 2.09%), 1.93x time, +0.44 GB VRAM</td>
+            <td>Max in-sketch RMS 0.000904 (s42) / 0.000963 across 27 Sleeps (3 seeds). 30/30 checkpoints lower KL and PPL (exact sign p = 1.86e-9). Pooled 30-cycle Wilcoxon p = 1.83 x 10^-6</td>
+          </tr>
+          <tr class="result-row" data-category="ortho-sleep">
+            <td><strong>N = 2,000 3-Arm CL Horizon (306.4% Raw Cap)</strong></td>
+            <td>SmolLM2-1.7B (8 cycles, W = 250, s42) vs Replay-LoRA &amp; O-LoRA</td>
+            <td>Ortho-Sleep hits 97.00% NEW F1 (all 8 cohorts &gt;= 95.52%, C1 = 96.52% after 7 wipes), 74.22% Known-150, 45.96% MMLU (+0.70 pp vs base), PPL 14.754, KL 0.01654 (26.54x lower than O-LoRA 0.43905, 2.41x lower than gold-labeled 200-QA Replay-LoRA 0.03989). Replay-LoRA edges MMLU (47.02%) at 85.84% NEW (71.92% C1) and 60.56% Known. Ortho-Sleep trades 3,419.94 MB aux and 1,336.6 s vs Replay-LoRA 2.07 MB and 863.2 s</td>
+            <td>8-cycle paired exact sign-flip vs Replay-LoRA: 8/8 cycles on KL, NEW F1, Known, and PS-HMean (p = 0.007812), 4/8 on MMLU (p = 0.1719). OLS KL slope ratio 28.19x vs O-LoRA and 2.37x vs Replay-LoRA. Strictly dominates O-LoRA on all 5 objectives</td>
+          </tr>
+          <tr class="result-row" data-category="zerobuf">
+            <td><strong>Ortho-ZeroBuf (B) 0 B Prompts</strong></td>
+            <td>Qwen3-4B (N=600) &amp; SmolLM2 3-Seed Tuned (N=900, 137.9% cap)</td>
+            <td>Literal 0 B prompt buffer. 3-seed Tuned SmolLM2 (s42/s123/s777): Contrastive Free hits 69.02 +/- 2.22% NEW and 45.73 +/- 2.81% MMLU, while Ortho Contrastive ranks #1 of 5 arms on Known-150 on 3/3 seeds at 83.76 +/- 1.73% (+7.27 pp vs prompted upper), lowest zero-buf Sleep KL (0.00962 +/- 0.00085), and C3 98.08 +/- 0.17% vs 18.45% Hard Wake wall (trading -2.68 pp NEW and -1.52 pp MMLU vs unprojected contrastive). Upgraded s42 Cycle-2 hits 50.0% kept J &gt;= 0.40 (bg_ratio 0.000708), and Qwen3 cuts KL 4.17x vs prompted upper. Wave 5B Qwen3-4B past-the-wall (N = 1,800 / 154.81% cap, 0 B): Ortho-ZeroBuf sweeps all 0-B arms at 52.14% NEW vs 28.11% v1_hard_c1 (C6 = 6.23%), ties #1 Known at 82.55% (+10.35 pp above 442 KB upper), leads 0-B MMLU (72.98%), and cuts KL to 0.01456 (1.72x below non-ortho 0-B Sleep and 2.16x below 442 KB upper), with non-ortho contrastive at 49.26% vs 51.69% naive free before P_perp. Wave 6D 2x2 factorial (SmolLM2 s42, matched K_retain = 160, 120 steps/Sleep, eff_lr = 0.0002124, shared Sleep-1 pool, 0 B): cells NEW F1 64.73 / 63.73 / 66.34 / 63.44% (C3 97.13-98.54% vs 18.43% wall), Contrastive main +0.66 pp NEW / +1.89 pp C1 / -8.32 pp Known, Ortho P_perp main +2.19 pp Known (naive_ortho #1 86.08% vs 72.15% upper) / +0.51 pp C3 / -1.95 pp NEW / -3.69 pp MMLU, interaction -1.90 pp NEW</td>
+            <td>0 B prompt payload across all 36 checkpoints, 18 Sleeps, and 12 endpoints of prompt-free arms (prompted upper 198,969 B SmolLM2 / 143,412 B Qwen3, Ortho aux state 1,754,935,392 B). 3-seed pooled Sleep-2 kept J &gt;= 0.40 Fisher p = 7.60 x 10^-5 (53/170 vs 12/110)</td>
+          </tr>
+          <tr class="result-row" data-category="blind-rem">
+            <td><strong>Blind 2-Hop REM (C)</strong></td>
+            <td>Qwen3 (2 seeds) &amp; SmolLM2 (3 seeds) vs NREM</td>
+            <td>Consolidated (n = 100): 89.0% vs 3.0% Direct A-&gt;C EM, 98.0% vs 1.0% Unseen Para EM (0/10 held-out on Qwen3 s123)</td>
+            <td>Per-run exact McNemar p = 1.91 x 10^-6 (Qwen3 s123) and 1.53 x 10^-5 (Qwen3 s42). Pooled 400-row AUROC 0.9972</td>
+          </tr>
+          <tr class="result-row" data-category="blind-rem">
+            <td><strong>Recursive 3-Hop + Cor. 5.1 (C++)</strong></td>
+            <td>SmolLM2-1.7B (s42 loose vs tight, plus 3-seed s42, s123, s777 training-seed replication on shared 105-origin set) + Wave 5C Qwen3-4B (s42)</td>
+            <td>FCR 14/75 (18.67%) -&gt; 0/75 (0.0%), precision 50.0% -&gt; 94.12% (16/17 exact synthesis), 16/20 final A-&gt;D EM (13-16 final hits among the 16 accepts allowed by aggregate counts and examples), +10.00 pp A-&gt;C retention, trading 20/20 -&gt; 16/20 recall. Multi-seed (s42, s123, s777): cons EM 73.33% +/- 11.55% (44/60 vs 1/60 NREM), FCR 2.22% +/- 2.77% (5/225, 0/75 hard-pact and code), precision 83.44% +/- 9.45%, MMLU 46.67% +/- 1.27%, KL 0.00944 +/- 0.00083. Wave 5C Qwen3-4B (s42): 85.0% (17/20) Direct &amp; 80.0% (16/20) Unseen Para A-&gt;D EM vs 0.0% (0/20) matched NREM &amp; Wake-only (0/10 held-out, 50.0% / 60.0% A-&gt;C), Sleep-3 FCR 2/75 (2.67%, 0/25 hard-pact &amp; code), precision 17/21 (80.95%), KL 0.00888 &lt; 0.00901 NREM (16.17x &lt; LoRA), PPL 19.221, MMLU 71.93%</td>
+            <td>FCR Fisher p = 6.26 x 10^-5, paired McNemar p = 1.22 x 10^-4. Seed-42 grid: 26/42 zero-FCR cells at ancestral margin 3.0 versus 0/42 at 1.0. Pooled 3-seed (315 rows): composite AUROC 0.9689, fixed-leaf false 19/225 -&gt; 5/225 (2.22%), FCR &lt;= 5% cells 0/42 -&gt; 39/42. Wave 5C Qwen3-4B exact paired McNemar vs NREM &amp; Wake: 17:0 Direct (p = 1.53e-5), 16:0 Para (p = 3.05e-5)</td>
+          </tr>
+          <tr class="result-row" data-category="blind-rem">
+            <td><strong>5-Schema Blind REM (Five Supplied Relation Probes)</strong></td>
+            <td>SmolLM2-1.7B (3 seeds s42, s123, s777 on shared graph) vs NREM, Wake, LoRA</td>
+            <td>3-seed (n = 60): 36.67% +/- 14.43% Direct (22/60) and 31.67% +/- 10.41% Unseen Para (19/60) vs 5.00% / 1.67% NREM (3/60, 1/60), 0.00% Wake, and 13.33% / 1.67% LoRA (Known 24.33% vs 78.01% REM). Router: 93.33% +/- 6.67% prec (35/38), 100.0% accepted routing (35/35), 58.33% rec, 2.00% FCR (0.00% +/- 0.00% code FCR). s42: 4/20 eligible para alongside 4/8 selected. Wave 5F Qwen3-4B (s42, single default lr = 2e-4): 0.0% FCR (0/50), Sleep-2 discovery recalled 3/20 bridges and admitted 2/20 jointly exact chains (2/3 precision), and 66.7% (2/3) Direct &amp; Para EM on consolidated chains vs 0.0% (0/20) matched NREM &amp; Wake-only (eligible 15.0% / 10.0%, 0/10 held-out, KL 0.04938 vs 0.05969 NREM, MMLU 72.28% tied), while final Hop-1 A-&gt;B was 5/30 (16.67%) across REM, NREM, and LoRA alike and a single LR cannot establish the cause</td>
+            <td>Per-seed exact McNemar vs NREM: s42 para p = 0.125 (4:0), s123 dir p = 0.00781 (8:0) &amp; para p = 0.0156 (7:0), s777 dir p = 0.00781 (8:0) &amp; para p = 0.0156 (7:0), pooled 3-seed para 18:0 (p = 7.63e-6). 140-probe router ROC: 0.8776 margin / 0.8654 entropy AUROC (0/140 mismatches). MMLU 43.62% vs 45.85% NREM, PPL 14.564</td>
+          </tr>
+          <tr class="result-row" data-category="sleep-code">
+            <td><strong>Code Schema Sleep v3.1 &amp; Wave 5A v3.2 (D)</strong></td>
+            <td>Qwen3-4B &amp; SmolLM2-1.7B vs Wake &amp; exact step-matched NREM</td>
+            <td>v3.1 Qwen3 Phase-1 unseen 2/6 Schema-Sleep vs 1/6 Wake and 0/6 NREM, 1/2 Phase-2 migration, 2/4 sibling (pooled n = 24: 6/24 [5/12 Qwen3, 1/12 SmolLM2] vs 0/24 NREM, +13.82 pp import, +17.74 pp symbol, 85.0% HumanEval). Wave 5A hardened v3.2 Qwen3-4B: 6/12 (50.0%) vs 1/12 (8.3%) NREM &amp; Wake (6.0x), P1 4/6 (66.7%) vs 1/6 (16.7%), P2 1/2 (50.0%) migration at 100.0% zero-stale &amp; 1/4 (25.0%) sibling vs 0/6, HumanEval 90.0% / 87.5% (100% base retained), KL 0.00320 / 0.00481 (SmolLM2 v3.2 0/12 unseen, 100.0% sibling import recall)</td>
+            <td>v3.1 paired McNemar p = 0.0312, symbol perm p = 3.00 x 10^-4. v3.2 Qwen3-4B exact paired McNemar p = 0.0625 pooled (5:0) and p = 0.25 repo-clustered over 6 repos (Velox +1, Kestrel +2, Quarry +2), 101/101 AST/signature replay, zero held-out leakage, exact 182/196 steps (Schema used more decode tokens/time). Sanitized pytest subprocess (not OS seccomp)</td>
+          </tr>
+          <tr class="result-row" data-category="ortho-sleep">
+            <td><strong>Frontier 26B/30B MoE Sleep</strong></td>
+            <td>Gemma-4-26B (Raw, Chat-KL, Chat-KL + Ortho-Sleep) &amp; Qwen3-30B-A3B</td>
+            <td>Gemma-4 chat anchoring lifts shared-QA NEW F1 +21.72 pp (53.82% -&gt; 75.54%), Known 94.42% -&gt; 88.36%, MMLU 84.56% -&gt; 82.46%. Wave 4B Chat-KL + Ortho-Sleep gains +5.40 pp Known (93.76%), +1.75 pp MMLU (84.21%), and 1.40x lower Chat-KL (0.13425 vs 0.18851), trading -16.78 pp NEW F1 (58.76% vs 75.54%, still +4.94 pp over Raw-WT 53.82%). Qwen3-30B reaches 61.96% vs 28.53% no-sleep</td>
+            <td>Wave 4B peak VRAM 59.10 GB is attributed to the blockwise grouped_mm + ortho-sleep runner (already 58.83 vs 73.15 GB prior to Sleep #1, so the 14.05 GB gap is not --ortho-sleep alone). Unedited chat PPL differed (2031.659 vs 1141.653, raw 30,077.969). Adapter V_bg &lt;= 2e-6, V_mem &lt;= 4e-6 (stored BF16 0.067-0.074 / 0.234-0.255). Qwen3-30B MMLU 84.56%</td>
+          </tr>
+          <tr class="result-row" data-category="theory">
+            <td><strong>Causal Mechanistic Proof (3-Seed SmolLM2 + Wave 5D Qwen3-4B)</strong></td>
+            <td>SmolLM2-1.7B (72 projs, s42/s123/s777) &amp; Qwen3-4B Wave 5D (108 projs, 36L, s42)</td>
+            <td>Intended 89.94 deg (vs 59.20 deg), stored leading-32 angle 89.55 deg, 0.246% stored sketch energy (51.7x lower). Across 3 seeds (56/60 intact), replacing Late MLPs L17-24 dropped EM by -66.7 +/- 7.6 pp (40/56 broken) vs 0.0 +/- 5.0 pp (0/56) Non-Late and -1.7 +/- 2.9 pp (1/56) Same-Width (40x causal concentration). Wave 5D Qwen3-4B (36L / 108 projs, s42): Late L25-36 breaks 14/16 (-87.5%) reinforced &amp; net 13/20 (-65.0 pp) consolidated vs 0/16 norm-matched same-width non-late, 0/16 middle, 1/16 early, and 5/16 22L non-late (all-36 matches NREM 16 -&gt; 0). Pre-merge orthogonal within 0.12 deg across 108 projs (bg_energy_frac 1.25e-7), post-BF16 merge 5.69x lower bg leakage &amp; 13.8x-14.2x lower leading-32 cosine overlap at matched norm 6.754 vs 6.870</td>
+            <td>Per-seed exact McNemar p &lt;= 4.88e-4 (s42 14:0 p = 1.22e-4, s123 13:0 p = 2.44e-4, s777 13:0 / 12:0). Pooled 40:0 nominal p = 1.82e-12, 39:0 p = 3.64e-12. Origin-cluster sign-flip p = 5.96e-8 over 29 distinct origins (25/25 nonzero favor controls). All-24-MLP matches NREM on 90/90 rows. Wave 5D Qwen3-4B McNemar vs Late L25-36: 14:0 (p = 1.22e-4) reinforced &amp; 14:1 (p = 9.77e-4) consolidated vs same-width &amp; middle, 9:0 (p = 0.00391) vs 22L norm-matched non-late (rel gap 5.21e-5), peak C L35 (+5.59 nats), min B L36 (-4.59 nats)</td>
+          </tr>
+          <tr class="result-row" data-category="theory">
+            <td><strong>Theorems 6-9: Competitive Routing, Cross-Epoch Identification, Wake-Delta Routing &amp; Multi-Epoch Retention</strong></td>
+            <td>THEORY_V2.md (Theorems 1-9 + Prop. 1) &amp; 237/237 theory checks</td>
+            <td>Theorem 6: exact union-bound routing error and joint precision lower bound with log S competitive separation and minimum-margin weak-token resolution (bc &gt; gf criterion), lifting fixed-proposal replay precision 14/57 -&gt; 14/15 on s123 and 15/54 -&gt; 13/15 on s777. Theorem 7: Pinsker Eq. (25) and sharp Fano Eq. (26) bound cross-epoch bridge identification through surviving native weights W (exact q/K abstention and 1/K erased control). Theorem 8: paired Wake-delta token log-likelihood ratio d_r Eq. (27) and contrastive lexicographic router Eq. (28) rescue probability-one stale-trivia capture under separation Eq. (29) with orthogonal slot-isolation drift bound Eq. (30). Theorem 9: unified multi-epoch stability-composition retention law Eq. (33)-(36) certifies exact prefix-level greedy margin survival M_2 - M_{2+K} &lt;= D_K through memory coverage, BF16 merge/forward error budgets, and composition with the Theorem 7 epoch-boundary ceiling</td>
+            <td>Candidate-level refinement Eq. (24) is tight on both archives (0 passing rivals outranked true schema, 0 wrong passing true proposals). Verified across 26 Theorem 7, 47 Theorem 8, and 56 Theorem 9 cases plus Annals-level referee boundary audits, total 237/237 pytest cases across 113 functions in tests/test_theory_bounds.py</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="theory-matrix">
+      <h2 class="section-title">Interactive Theory Verification Matrix (Theorems 1-9, Proposition 1, Corollary 5.1)</h2>
+      <p class="section-lead">
+        All 237 machine-checked numerical cases across 113 test functions
+        in tests/test_theory_bounds.py and formal proofs in THEORY_V2.md. Filter by proof family or click any theorem
+        row to inspect its hypothesis scope, verified empirical bound, and exact pytest checks.
+      </p>
+      <div class="explorer-filter-bar" role="group" aria-label="Filter Theory Matrix by Proof Family">
+        <span class="filter-label">Proof Family</span>
+        <button class="filter-pill theory-filter-pill active" type="button" data-theory-filter="all" aria-pressed="true">All <span class="pill-count">11</span></button>
+        <button class="filter-pill theory-filter-pill" type="button" data-theory-filter="nullspace" aria-pressed="false">Null-Space &amp; KL <span class="pill-count">2</span></button>
+        <button class="filter-pill theory-filter-pill" type="button" data-theory-filter="capacity" aria-pressed="false">Adaptation &amp; Capacity <span class="pill-count">2</span></button>
+        <button class="filter-pill theory-filter-pill" type="button" data-theory-filter="rem" aria-pressed="false">REM &amp; Multi-Schema <span class="pill-count">7</span></button>
+        <span class="explorer-status" id="theory-matrix-status">11 results | 237/237 checks PASS</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Theorem / Result</th>
+              <th>Analytical Guarantee</th>
+              <th>Verified Empirical Bound</th>
+              <th>Machine Checks</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr class="theory-row active-theory-row" data-theory-id="theorem1" data-theory-group="nullspace" data-theory-name="Theorem 1" data-theory-title="Cumulative Drift Under Ridge Protection" data-theory-scope="Exact linear spectral identity and correlated-cycle sign growth over immutable V_bg plus progressive V_mem. Held-out out-of-span tail leakage remains nonzero and is reported explicitly." data-theory-empirical="Intended 89.94 deg / stored leading-32 89.55 deg / 0.246% stored BG energy (51.7x lower), max in-sketch RMS 0.000739 (Qwen3 N = 5,000)" data-theory-funcs="test_spectral_drift_identity_and_split, test_partial_coverage_and_sharp_cycle_growth, test_occupancy_reset_is_independent_of_stream_length, test_fixed_span_coverage_and_rank_one_tail_coefficient, test_ridge_drift_with_correlated_cycle_signs, test_referee_ridge_uses_positive_metric_support, test_referee_noncommuting_domain_projectors_and_joint_fit, test_referee_rounded_basis_leaks_on_fully_covered_input, test_referee_adaptive_write_requires_conditional_second_moment, test_referee_tied_covariance_eigenspaces_can_have_different_coverage" data-theory-cases="15">
+            <td><strong>Theorem 1</strong><br><span class="theory-sub">Cumulative Drift Under Ridge Protection</span></td>
+            <td>Protected eigenmode of strength s retains response factor eta / (s + eta) across cycles</td>
+            <td>Intended 89.94 deg / stored leading-32 89.55 deg / 0.246% stored BG energy (51.7x lower), max in-sketch RMS 0.000739 (Qwen3 N = 5,000)</td>
+            <td><span class="v-badge">15/15 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="theorem1">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="prop1" data-theory-group="nullspace" data-theory-name="Proposition 1" data-theory-title="Adjacent-Cycle KL Budget &amp; Endpoint Separation" data-theory-scope="Separates adjacent-cycle path KL budgets from endpoint KL via Bernoulli counterexamples and verifies exact endpoint KL under logit martingale and orthogonal Hessian conditions." data-theory-empirical="2.60x lower endpoint KL on Qwen3 N = 5,000 (0.01390 vs 0.03613), 26.54x vs O-LoRA and 2.41x vs Replay-LoRA on SmolLM2 N = 2,000 (8/8 cycles p = 0.007812)" data-theory-funcs="test_bernoulli_path_budget_does_not_bound_endpoint, test_proposition_1_adjacent_budget_and_acquisition, test_zero_drift_and_zero_recall_loss_allow_zero_budget, test_exact_endpoint_kl_under_logit_martingale, test_endpoint_kl_orthogonal_integrated_hessian, test_paired_origin_discordances_and_unidentified_overlap, test_archived_paired_rem_tests_and_repeated_graph_summaries, test_referee_coarsening_gap_is_conditional_tail_kl, test_proposition1_integer_bernoulli_certificate_at_fractional_boundaries" data-theory-cases="16">
+            <td><strong>Proposition 1</strong><br><span class="theory-sub">Adjacent-Cycle KL Budget &amp; Endpoint Separation</span></td>
+            <td>Budgets sum of adjacent cycle KLs under retention and drift hypotheses (endpoint requires cross-cycle control)</td>
+            <td>2.60x lower endpoint KL on Qwen3 N = 5,000 (0.01390 vs 0.03613), 26.54x vs O-LoRA and 2.41x vs Replay-LoRA on SmolLM2 N = 2,000 (8/8 cycles p = 0.007812)</td>
+            <td><span class="v-badge">16/16 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="prop1">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="theorem2" data-theory-group="capacity" data-theory-name="Theorem 2" data-theory-title="Fixed Feature Access vs Joint SwiGLU Adaptation" data-theory-scope="Proves second-order SwiGLU Taylor routing separation while bounding background disturbance during joint gate/up/down Sleep compression." data-theory-empirical="Wake-only 0.0% vs Blind REM 89.0% Direct / 98.0% Unseen Para (Depth-2, n = 100), Code Schema-Sleep 6/24 vs 0/24 NREM unseen pytest" data-theory-funcs="test_wake_support_kl_margin_and_feature_collision, test_joint_swiglu_taylor_background_and_route_margin, test_joint_swiglu_strict_separation, test_referee_joint_feature_kl_with_zero_down_edit_and_softmax_gauge" data-theory-cases="4">
+            <td><strong>Theorem 2</strong><br><span class="theory-sub">Fixed Feature Access vs Joint SwiGLU Adaptation</span></td>
+            <td>Frozen-key Wake updates cannot remap colliding keys, whereas joint (W_gate, W_up, W_down) Sleep strictly separates routes</td>
+            <td>Wake-only 0.0% vs Blind REM 89.0% Direct / 98.0% Unseen Para (Depth-2, n = 100), Code Schema-Sleep 6/24 vs 0/24 NREM unseen pytest</td>
+            <td><span class="v-badge">4/4 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="theorem2">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="theorem3" data-theory-group="rem" data-theory-name="Theorem 3" data-theory-title="Contrastive Recall &amp; Gated Association" data-theory-scope="Certifies exponential suppression of implausible tokens under tau_plaus masking and exact binomial tail calibration for unsupervised chain gates." data-theory-empirical="Literal 0 B prompt buffer, SmolLM2 Cycle-2 50.0% kept J &gt;= 0.40, Qwen3 4.17x lower KL, Depth-2 blind gate 0.9972 AUROC (400 rows)" data-theory-funcs="test_masked_ratio_and_exponential_suppression, test_autoregressive_normalization_and_mask_failure, test_chain_gate_tail_factors_and_precision, test_probability_bounds_against_exact_binomial_tails, test_linked_only_precision_needs_no_unlinked_denominator, test_archived_two_hop_operating_point, test_referee_top_k_membership_needs_kth_boundary_gap, test_referee_tempered_group_odds_and_sampler_mask, test_referee_zero_prevalence_and_empty_acceptance" data-theory-cases="20">
+            <td><strong>Theorem 3</strong><br><span class="theory-sub">Contrastive Recall &amp; Gated Association</span></td>
+            <td>Plausibility-masked Wake-Delta log-likelihood ratio z_wake + gamma * (z_wake - z_base) and chain-gate tail precision</td>
+            <td>Literal 0 B prompt buffer, SmolLM2 Cycle-2 50.0% kept J &gt;= 0.40, Qwen3 4.17x lower KL, Depth-2 blind gate 0.9972 AUROC (400 rows)</td>
+            <td><span class="v-badge">20/20 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="theorem3">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="theorem4" data-theory-group="capacity" data-theory-name="Theorem 4" data-theory-title="Exact Capacity-Horizon Phase Transition &amp; Stability Scaling Law" data-theory-scope="Matches the production global and per-layer allocators exactly, bounds reuse-pair interference, and verifies ridge cycle stability across 9 regularization-horizon settings." data-theory-empirical="Exact T_fill = 1,162 (Qwen3-4B, 176 rem) and 652 (SmolLM2-1.7B, 200 rem). SmolLM2 N = 2,000 at 306.4% raw cap sustains 97.00% NEW (all 8 cohorts &gt;= 95.52%), and Qwen3-4B N = 10,000 at 860.08% raw cap exposes v1_soft_rollover c_max = 8 extinction at 9,296 writes (8.16% C20, 6.96% late F1) while Ortho-Sleep sustains 78.48% NEW and 97.40% C20 at 42.95% fill" data-theory-funcs="test_exact_wall_on_production_allocator, test_reuse_pair_bound_minimum_and_cap, test_reuse_innovations_kl_and_margin_flips, test_exact_ridge_cycle_scaling_laws, test_archived_smollm2_capacity_and_late_horizon_checkpoints, test_referee_full_writes_and_strict_reserve, test_referee_memory_shield_fallback_changes_eligible_pool" data-theory-cases="21">
+            <td><strong>Theorem 4</strong><br><span class="theory-sub">Exact Capacity-Horizon Phase Transition &amp; Stability Scaling Law</span></td>
+            <td>Exact one-use fill horizon floor(K / k) before slot collision, and ridge cycle stability scaling beyond capacity</td>
+            <td>Exact T_fill = 1,162 (Qwen3-4B, 176 rem) and 652 (SmolLM2-1.7B, 200 rem). SmolLM2 N = 2,000 at 306.4% raw cap sustains 97.00% NEW (all 8 cohorts &gt;= 95.52%), and Qwen3-4B N = 10,000 at 860.08% raw cap exposes v1_soft_rollover c_max = 8 extinction at 9,296 writes (8.16% C20, 6.96% late F1) while Ortho-Sleep sustains 78.48% NEW and 97.40% C20 at 42.95% fill</td>
+            <td><span class="v-badge">21/21 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="theorem4">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="theorem5" data-theory-group="rem" data-theory-name="Theorem 5" data-theory-title="Recursive L-Hop Associative REM Identifiability &amp; Error Compounding" data-theory-scope="Proves recursive stopped-chain mass and history-dependent product sharpness plus recursive token-probability certificates across depths L = 1..5." data-theory-empirical="3-seed SmolLM2 Depth-3 (s42, s123, s777): 73.33% +/- 11.55% A-&gt;D EM (44/60 vs 1/60 NREM), 2.22% +/- 2.77% FCR (5/225, 0/75 hard-pact &amp; code)" data-theory-funcs="test_recursive_score_thresholds_and_stopped_chain_mass, test_recursive_mixed_bad_pass_bound_fails_within_genuine_origins, test_recursive_product_sharp_with_history_dependent_scores, test_recursive_token_probability_certificate, test_referee_zero_deviation_atom_passes_the_recursive_inclusive_gate, test_referee_recursive_archive_counts_reentry_separately_from_joint_exact, test_referee_restarting_a_stopped_chain_needs_its_own_hazard, test_referee_content_confidence_does_not_certify_a_terminator" data-theory-cases="12">
+            <td><strong>Theorem 5</strong><br><span class="theory-sub">Recursive L-Hop Associative REM Identifiability &amp; Error Compounding</span></td>
+            <td>Cumulative false-chain admission bounded by 1 - prod_{l=2..L} (1 - eps_l) across recursive Sleep stages</td>
+            <td>3-seed SmolLM2 Depth-3 (s42, s123, s777): 73.33% +/- 11.55% A-&gt;D EM (44/60 vs 1/60 NREM), 2.22% +/- 2.77% FCR (5/225, 0/75 hard-pact &amp; code)</td>
+            <td><span class="v-badge">12/12 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="theorem5">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="cor51" data-theory-group="rem" data-theory-name="Corollary 5.1" data-theory-title="Ancestral-Margin Necessity &amp; Depth-3 Collision Floor" data-theory-scope="Sharpness proof of the ancestral collision floor at prescribed recall, charging only the first wrong proposal along an unlinked branch." data-theory-empirical="Seed-42 FCR 14/75 -&gt; 0/75 (paired McNemar p = 1.22 x 10^-4), 10/10 exact distractor leaf copies removed, 26/42 vs 0/42 zero-FCR cells (3-seed pooled 39/42 at FCR &lt;= 5%)" data-theory-funcs="test_ancestral_collision_floor_is_sharp_at_prescribed_recall, test_ancestral_margin_bound_charges_only_the_first_wrong_proposal, test_archived_depth_three_ancestral_margin_grid, test_referee_shared_leaf_signature_fractional_and_deterministic_gates" data-theory-cases="4">
+            <td><strong>Corollary 5.1</strong><br><span class="theory-sub">Ancestral-Margin Necessity &amp; Depth-3 Collision Floor</span></td>
+            <td>Leaf-only gates at tau_anc = 1.0 hit an unavoidable &gt;= 3/75 collision floor at 16/20 recall, eliminated at tau_anc = 3.0</td>
+            <td>Seed-42 FCR 14/75 -&gt; 0/75 (paired McNemar p = 1.22 x 10^-4), 10/10 exact distractor leaf copies removed, 26/42 vs 0/42 zero-FCR cells (3-seed pooled 39/42 at FCR &lt;= 5%)</td>
+            <td><span class="v-badge">4/4 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="cor51">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="theorem6" data-theory-group="rem" data-theory-name="Theorem 6" data-theory-title="Multi-Schema Competitive Entropy-Margin Routing &amp; Joint Precision Bound" data-theory-scope="Requires no independence across schemas or tokens. Proves necessary and sufficient precision improvement (bc &gt; gf) for minimum-margin rejection of weak-token spans." data-theory-empirical="Fixed-proposal 700-candidate replay (140 obs, s123 &amp; s777): min_margin &gt;= 2.5 lifts joint precision 14/57 -&gt; 14/15 on s123 (42 false / 0 true removed) and 15/54 -&gt; 13/15 on s777 (37 false / 2 true removed), candidate-level Eq. (24) tight on both archives" data-theory-funcs="test_competitive_routing_union_and_joint_precision, test_disjoint_rival_events_can_give_strict_precision_bound, test_arbitrary_single_score_cutoff_only_certifies_its_own_term, test_competitive_entropy_gap_with_missing_and_tied_candidates, test_missing_rivals_require_conditional_entropy_gap, test_minimum_token_margin_rejects_weak_span_and_can_accept_confident_error, test_competitive_router_archive_replay, test_referee_joint_gate_lower_bound_requires_joint_mass, test_referee_routing_with_empty_or_deterministic_competition" data-theory-cases="16">
+            <td><strong>Theorem 6</strong><br><span class="theory-sub">Multi-Schema Competitive Entropy-Margin Routing &amp; Joint Precision Bound</span></td>
+            <td>Union-bound routing failure Eq. (23) with log S separation penalty, tight candidate-level precision Eq. (24), and bc &gt; gf margin lift</td>
+            <td>Fixed-proposal 700-candidate replay (140 obs, s123 &amp; s777): min_margin &gt;= 2.5 lifts joint precision 14/57 -&gt; 14/15 on s123 (42 false / 0 true removed) and 15/54 -&gt; 13/15 on s777 (37 false / 2 true removed), candidate-level Eq. (24) tight on both archives</td>
+            <td><span class="v-badge">16/16 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="theorem6">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="theorem7" data-theory-group="rem" data-theory-name="Theorem 7" data-theory-title="Cross-Epoch Identification Through Surviving Native Weights" data-theory-scope="Applies whenever all downstream training, routing, decoding, and scoring depend only on merged epoch-boundary weights W and public non-weight inputs X without scorer feedback." data-theory-empirical="26/26 exact checks covering K-ary symmetric-channel Pinsker and sharp Fano (K in {2, 3, 12}), conditional decoding with abstentions, local binary sharpness, and dependent-world permutation hits grounding the cross-epoch donor weight-swap intervention (cross_epoch_donor_rem.py)" data-theory-funcs="test_theorem7_symmetric_channel_pinsker_and_sharp_fano, test_theorem7_conditional_decoding_with_abstentions, test_theorem7_local_constant_and_dependent_world_hits, test_referee_erased_channel_validity_and_nonuniform_prior, test_referee_conditioning_on_handoff_can_bias_erased_chance, test_referee_pinsker_uses_same_validity_under_reference_law, test_referee_overlapping_aliases_change_erased_chance, test_referee_fano_completion_only_randomizes_invalid_answers, test_theorem7_membership_auc_can_be_perfect_with_zero_key_information, test_theorem7_partial_channel_can_exceed_valid_output_chance_below_forced_choice" data-theory-cases="26">
+            <td><strong>Theorem 7</strong><br><span class="theory-sub">Cross-Epoch Identification Through Surviving Native Weights</span></td>
+            <td>Whole-answer hit p &lt;= min(1, 1/K + sqrt(I(J, W | X) / 2)) via Pinsker Eq. (25) and sharp Fano refinement Eq. (26), with exact q/K erased abstention baseline</td>
+            <td>26/26 exact checks covering K-ary symmetric-channel Pinsker and sharp Fano (K in {2, 3, 12}), conditional decoding with abstentions, local binary sharpness, and dependent-world permutation hits grounding the cross-epoch donor weight-swap intervention (cross_epoch_donor_rem.py)</td>
+            <td><span class="v-badge">26/26 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="theorem7">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="theorem8" data-theory-group="rem" data-theory-name="Theorem 8 &amp; Cor. 8.1" data-theory-title="Wake-Delta Contrastive Blind REM Routing Separation Bound &amp; MQuAKE Foil Audit" data-theory-scope="Applies when blind REM scores each passing non-echo relation by paired teacher-forced Wake-active vs restored pre-edit log-likelihood ratio over identical generated answer tokens with zero oracle relation labels." data-theory-empirical="47/47 exact checks covering probability-one stale-trivia capture rescue, Corollary 8.1 strict-lift dominance over arbitrary passing confidence winners, 8-block Wake-delta certificates, span-length normalization, non-echo and full confidence gating precedence, orthogonal prefix drift Eq. (30), MQuAKE foil lost-correct denominators (rem_sleep_wonm loses only 2/96 = 2.08% foil origins and 2/9 = 22.22% base-correct foil answers vs 3/96 = 3.12% and 3/9 = 33.33% for matched_nrem, wake_only, and iterative_self_edit, while 77/96 = 80.21% is foil_false_change_rate including base-wrong -&gt; wrong changes), and archived Qwen3-4B dev confidence winners" data-theory-funcs="test_theorem8_probability_one_capture_and_paired_logit_rescue, test_theorem8_span_length_normalization_can_reverse_the_route, test_theorem8_strict_gap_and_extremal_errors, test_theorem8_interference_and_null_fallback, test_theorem8_non_echo_and_full_gate_precede_lift, test_theorem8_orthogonal_prefix_bound, test_theorem8_small_mean_background_response_allows_a_large_rival_lift, test_theorem8_finite_sample_tails_against_production_ranking, test_theorem8_joint_bound_and_null_rate_coverage, test_theorem8_qwen_dev_confidence_winners_have_no_paired_lift, test_theorem8_simulated_edit_banks_through_paired_scorer_and_router, test_theorem8_margin_order_can_disagree_with_entropy_in_a_larger_vocabulary, test_theorem8_base_probability_ceiling_and_equality_limit, test_theorem8_lexicographic_ties_use_margin_then_string_id, test_referee_postselection_changes_a_fixed_span_error_tail, test_referee_single_passing_candidate_and_rejected_true_route, test_theorem8_measured_gap_uncertainty_on_a_fixed_bank, test_theorem8_eight_block_wake_delta_certificate, test_corollary81_strict_lift_beats_arbitrary_passing_confidence, test_corollary81_fixed_logit_shift_and_unidentified_base_margin, test_corollary81_dev_edited_hop_banks, test_corollary81_shared_dev_origins_do_not_order_rival_margins, test_mquake_foil_loss_denominators_from_raw_answers" data-theory-cases="47">
+            <td><strong>Theorem 8 &amp; Cor. 8.1</strong><br><span class="theory-sub">Wake-Delta Contrastive Blind REM Routing Separation Bound &amp; MQuAKE Foil Audit</span></td>
+            <td>Paired mean token log-likelihood ratio d_r Eq. (27) and contrastive lexicographic router Eq. (28) uniquely select the edited relation under delta_edit &gt; eps_bg + tau_noise Eq. (29), with orthogonal slot-isolation rival drift bound Eq. (30) and Corollary 8.1 strict-lift rescue over passing confidence winners</td>
+            <td>47/47 exact checks covering probability-one stale-trivia capture rescue, Corollary 8.1 strict-lift dominance over arbitrary passing confidence winners, 8-block Wake-delta certificates, span-length normalization, non-echo and full confidence gating precedence, orthogonal prefix drift Eq. (30), MQuAKE foil lost-correct denominators (rem_sleep_wonm loses only 2/96 = 2.08% foil origins and 2/9 = 22.22% base-correct foil answers vs 3/96 = 3.12% and 3/9 = 33.33% for matched_nrem, wake_only, and iterative_self_edit, while 77/96 = 80.21% is foil_false_change_rate including base-wrong -&gt; wrong changes), and archived Qwen3-4B dev confidence winners</td>
+            <td><span class="v-badge">47/47 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="theorem8">Inspect</button></td>
+          </tr>
+          <tr class="theory-row" data-theory-id="theorem9" data-theory-group="rem" data-theory-name="Theorem 9" data-theory-title="Unified Multi-Epoch Stability-Composition Retention Law" data-theory-scope="Applies under fixed tokenizer, prompt, decoding rule, length cap, and tie order across merged checkpoints 2..2+K when all lasting weight increments and forward rounding errors enter the per-prefix margin budget." data-theory-empirical="56/56 exact checks covering nonlinear hybrid-network telescoping across all prefixes, coherent worst-case writes, ridge and uncovered memory energy, native BF16 merge quantization and forward-pass error separation, binade boundary spacing, fixed tie priority, Wave 6A same-origin endpoint survival, and Theorem 7 composition without independence" data-theory-funcs="test_theorem9_switching_rivals_exact_loss_and_prefix_specific_budget, test_theorem9_nonlinear_hybrid_network_all_prefixes, test_theorem9_coherent_writes_attain_uniform_and_pairwise_budgets, test_theorem9_ridge_and_uncovered_memory_energy, test_theorem9_unprotected_first_tie_or_loss, test_theorem9_native_bf16_merge_attains_quantization_boundary, test_theorem9_greedy_preservation_includes_late_tokens_and_stop, test_theorem9_endpoint_recovery_does_not_imply_all_checkpoint_survival, test_theorem9_empirical_survival_curve_and_first_divergent_rival, test_theorem9_unprojected_bias_change_must_enter_the_budget, test_theorem9_information_ceiling_and_margin_survival_need_no_independence, test_theorem9_wave6a_same_origin_endpoint_survival, test_referee_bf16_forward_error_is_distinct_from_merge_error, test_referee_bf16_spacing_at_binade_boundary, test_referee_bf16_subnormal_and_overflow_require_cast_hypothesis, test_referee_fixed_tie_priority_gives_exact_greedy_condition, test_referee_centering_over_writes_cannot_replace_vocabulary_centering, test_referee_length_cap_and_forced_token_have_no_extra_rival, test_theorem9_dual_family_handoff_and_endpoint_calibration, test_theorem9_downstream_windows_need_joint_secret_independence" data-theory-cases="56">
+            <td><strong>Theorem 9</strong><br><span class="theory-sub">Unified Multi-Epoch Stability-Composition Retention Law</span></td>
+            <td>Exact switching-rival margin loss Eq. (33)-(35): M_2 - M_{2+K} &lt;= G*(rho_mem*sum B_k + K*eps_q) certifying all-checkpoint greedy token and stop survival when M_2 &gt; D_K, composed with Theorem 7 epoch-boundary ceiling Eq. (36)</td>
+            <td>56/56 exact checks covering nonlinear hybrid-network telescoping across all prefixes, coherent worst-case writes, ridge and uncovered memory energy, native BF16 merge quantization and forward-pass error separation, binade boundary spacing, fixed tie priority, Wave 6A same-origin endpoint survival, and Theorem 7 composition without independence</td>
+            <td><span class="v-badge">56/56 PASS</span></td>
+            <td><button class="inspect-theory-btn" type="button" data-theory-select="theorem9">Inspect</button></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="theory-detail-card" id="theory-detail-panel" aria-live="polite">
+        <h3 id="theory-detail-heading">Theorem 1: Cumulative Drift Under Ridge Protection</h3>
+        <p id="theory-detail-scope"><strong>Scope and Assumptions.</strong> Exact linear spectral identity and correlated-cycle sign growth over immutable V_bg plus progressive V_mem. Held-out out-of-span tail leakage remains nonzero and is reported explicitly.</p>
+        <p id="theory-detail-empirical"><strong>Verified Empirical Anchor.</strong> Intended 89.94 deg / stored leading-32 89.55 deg / 0.246% stored BG energy (51.7x lower), max in-sketch RMS 0.000739 (Qwen3 N = 5,000)</p>
+        <div class="theory-detail-funcs" id="theory-detail-funcs">tests/test_theory_bounds.py (15 cases): test_spectral_drift_identity_and_split, test_partial_coverage_and_sharp_cycle_growth, test_occupancy_reset_is_independent_of_stream_length, test_fixed_span_coverage_and_rank_one_tail_coefficient, test_ridge_drift_with_correlated_cycle_signs, test_referee_ridge_uses_positive_metric_support, test_referee_noncommuting_domain_projectors_and_joint_fit, test_referee_rounded_basis_leaks_on_fully_covered_input, test_referee_adaptive_write_requires_conditional_second_moment, test_referee_tied_covariance_eigenspaces_can_have_different_coverage</div>
+        <p style="margin-top: 10px;"><a href="../THEORY_V2.md">Read complete proof in THEORY_V2.md</a></p>
+      </div>
+    </section>
+
+    <section id="baselines-showdown">
+      <h2 class="section-title">Five-Arm Continual Learning &amp; Model Editing Head-to-Head</h2>
+      <p class="section-lead">
+        Identical 1,000-fact sequential TriviaQA stream on HuggingFaceTB/SmolLM2-1.7B-Instruct (W = 250, 4 cycles,
+        seed 42, base Known 98.18%, base MMLU 45.26%, base WT PPL 14.587), generated directly from
+        results/baselines_cl_head2head_smollm2-1.7b_n1000.json and results/baselines_cl_analysis.json.
+        Ortho-Sleep and Online EWC share the final aggregate Pareto frontier: Ortho-Sleep leads on NEW F1 (96.94%),
+        Known-150 (79.74%), and PS-HMean (87.50), while EWC leads on MMLU-285 (48.07%), WT PPL (14.602), and exact KL
+        (0.00180) while collapsing NEW F1 to 50.93% (37.00% C4, 7,247.76 MB aux, 1,418.1 s). Ortho-Sleep strictly
+        dominates O-LoRA, Replay-LoRA, and MEMIT-Woodbury across all 5 final aggregate metrics. Replay-LoRA edges
+        final cohort C4 (98.99% vs 98.00%) while losing -36.31 pp Known-150 vs base (61.87% vs 98.18%).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>NEW F1</th>
+              <th>C1 / C2 / C3 / C4</th>
+              <th>Known-150</th>
+              <th>MMLU-285</th>
+              <th>WT PPL</th>
+              <th>Exact KL</th>
+              <th>KL / Ortho</th>
+              <th>PS-HMean</th>
+              <th>Aux State</th>
+              <th>Peak VRAM</th>
+              <th>Elapsed</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><strong>ewc_online (Online Fisher EWC)</strong></td>
+            <td>50.93%</td>
+            <td>73.99 / 50.20 / 42.52 / 37.00</td>
+            <td>79.55%</td>
+            <td>48.07%</td>
+            <td>14.602</td>
+            <td>0.00180</td>
+            <td>0.18x</td>
+            <td><strong>62.10</strong></td>
+            <td>7,247.76 MB</td>
+            <td>4.25 GB</td>
+            <td>1,418.1 s</td>
+          </tr>
+          <tr>
+            <td><strong>o_lora (Orthogonal LoRA)</strong></td>
+            <td>78.20%</td>
+            <td>91.89 / 70.23 / 66.62 / 84.07</td>
+            <td>61.76%</td>
+            <td>40.00%</td>
+            <td>19.538</td>
+            <td>0.34536</td>
+            <td>34.33x</td>
+            <td><strong>69.01</strong></td>
+            <td>75.50 MB</td>
+            <td>4.18 GB</td>
+            <td>206.2 s</td>
+          </tr>
+          <tr>
+            <td><strong>replay_lora (Experience Replay)</strong></td>
+            <td>93.73%</td>
+            <td>88.92 / 90.80 / 96.20 / 98.99</td>
+            <td>61.87%</td>
+            <td>41.75%</td>
+            <td>14.992</td>
+            <td>0.01821</td>
+            <td>1.81x</td>
+            <td><strong>74.54</strong></td>
+            <td>2.07 MB</td>
+            <td>4.37 GB</td>
+            <td>355.5 s</td>
+          </tr>
+          <tr>
+            <td><strong>seq_mlp_edit (MEMIT-Woodbury)</strong></td>
+            <td>50.20%</td>
+            <td>23.52 / 31.38 / 54.70 / 91.19</td>
+            <td>44.15%</td>
+            <td>24.91%</td>
+            <td>16.280</td>
+            <td>0.14792</td>
+            <td>14.70x</td>
+            <td><strong>46.98</strong></td>
+            <td>25.17 MB</td>
+            <td>4.19 GB</td>
+            <td>444.0 s</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>v2_ortho_sleep_kl (Ortho-Sleep)</strong></td>
+            <td>96.94%</td>
+            <td>95.99 / 97.16 / 96.60 / 98.00</td>
+            <td>79.74%</td>
+            <td>45.61%</td>
+            <td>14.699</td>
+            <td>0.01006</td>
+            <td>1.00x</td>
+            <td><strong>87.50</strong></td>
+            <td>3,010.92 MB</td>
+            <td>4.97 GB</td>
+            <td>530.9 s</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin: 30px 0 10px; font-family: var(--serif); font-size: 1.32rem;">Full 3-Seed Replication (s42, s123, s777, N = 1,000, Mean +/- SD &amp; 12-Cycle Exact Paired Tests)</h3>
+      <p class="section-lead">
+        Across all 3 seeds (s42, s123, s777, n = 3 independent streams of 1,000 TriviaQA facts, W = 250, 4 cycles per seed),
+        v2_ortho_sleep_kl ranks #1 on PS-HMean on every seed (86.77 +/- 1.39),
+        achieving 97.24% +/- 0.29% NEW F1,
+        78.36% +/- 2.40% Known-150,
+        45.96% +/- 1.27% MMLU-285,
+        WT PPL 14.684 +/- 0.015, and
+        KL 0.01017 +/- 0.00009
+        (34.01x lower than O-LoRA, 13.59x lower than MEMIT-Woodbury,
+        and 1.82x lower than gold-labeled Replay-LoRA).
+        Across 12 pooled seed-cycle checkpoints (exact 2^12 two-sided sign-flip and Wilcoxon), Ortho-Sleep wins
+        12/12 cycles (p = 0.000488) on PS-HMean against all four baselines, plus 12/12 cycles (p = 0.000488) on
+        KL reduction and Known-150 against O-LoRA, Replay-LoRA, and MEMIT-Woodbury. On per-seed 4-objective Pareto
+        frontiers, Ortho-Sleep and paralyzed Online EWC (49.98% +/- 1.28% NEW)
+        share the frontier on s42 and s777, while O-LoRA also enters on s123 solely via MMLU (45.61% vs 44.91%) at 35.22x higher KL.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method (3-Seed Mean +/- SD)</th>
+              <th>NEW F1</th>
+              <th>Known-150</th>
+              <th>MMLU-285</th>
+              <th>WT PPL</th>
+              <th>Exact KL</th>
+              <th>KL / Ortho</th>
+              <th>PS-HMean</th>
+              <th>12-Cycle PS-HMean</th>
+              <th>Aux State</th>
+              <th>Elapsed</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><strong>ewc_online (Online Fisher EWC)</strong></td>
+            <td>49.98% +/- 1.28%</td>
+            <td>78.72% +/- 1.48%</td>
+            <td>48.30% +/- 0.40%</td>
+            <td>14.614 +/- 0.013</td>
+            <td>0.00193 +/- 0.00015</td>
+            <td>0.19 +/- 0.01x</td>
+            <td><strong>61.13 +/- 0.91</strong></td>
+            <td>Ortho 12/12 (p = 4.88 x 10^-4)</td>
+            <td>7,247.76 MB</td>
+            <td>1,392.7 +/- 22.8 s</td>
+          </tr>
+          <tr>
+            <td><strong>o_lora (Orthogonal LoRA)</strong></td>
+            <td>78.57% +/- 0.56%</td>
+            <td>62.67% +/- 1.09%</td>
+            <td>43.74% +/- 3.24%</td>
+            <td>19.534 +/- 0.103</td>
+            <td>0.34577 +/- 0.01397</td>
+            <td>34.01 +/- 1.39x</td>
+            <td><strong>69.72 +/- 0.67</strong></td>
+            <td>Ortho 12/12 (p = 4.88 x 10^-4)</td>
+            <td>75.50 MB</td>
+            <td>206.2 +/- 0.7 s</td>
+          </tr>
+          <tr>
+            <td><strong>replay_lora (Experience Replay)</strong></td>
+            <td>94.28% +/- 0.48%</td>
+            <td>61.42% +/- 0.83%</td>
+            <td>42.57% +/- 0.73%</td>
+            <td>14.974 +/- 0.040</td>
+            <td>0.01847 +/- 0.00234</td>
+            <td>1.82 +/- 0.23x</td>
+            <td><strong>74.38 +/- 0.54</strong></td>
+            <td>Ortho 12/12 (p = 4.88 x 10^-4)</td>
+            <td>2.07 MB</td>
+            <td>357.2 +/- 1.7 s</td>
+          </tr>
+          <tr>
+            <td><strong>seq_mlp_edit (MEMIT-Woodbury)</strong></td>
+            <td>52.05% +/- 2.71%</td>
+            <td>47.01% +/- 7.69%</td>
+            <td>26.43% +/- 1.33%</td>
+            <td>16.013 +/- 0.233</td>
+            <td>0.13807 +/- 0.01055</td>
+            <td>13.59 +/- 1.14x</td>
+            <td><strong>49.30 +/- 5.37</strong></td>
+            <td>Ortho 12/12 (p = 4.88 x 10^-4)</td>
+            <td>25.17 MB</td>
+            <td>441.4 +/- 2.4 s</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>v2_ortho_sleep_kl (Ortho-Sleep)</strong></td>
+            <td>97.24% +/- 0.29%</td>
+            <td>78.36% +/- 2.40%</td>
+            <td>45.96% +/- 1.27%</td>
+            <td>14.684 +/- 0.015</td>
+            <td>0.01017 +/- 0.00009</td>
+            <td>1.00 +/- 0.00x</td>
+            <td><strong>86.77 +/- 1.39</strong></td>
+            <td>Rank #1 all 3 seeds</td>
+            <td>3,010.92 MB</td>
+            <td>531.5 +/- 0.7 s</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin: 30px 0 10px; font-family: var(--serif); font-size: 1.32rem;">Extreme-Horizon N = 2,000 Three-Arm Showdown (306.4% Raw Capacity, 8 Cycles)</h3>
+      <p class="section-lead">
+        Extended 2,000-fact sequential TriviaQA stream on HuggingFaceTB/SmolLM2-1.7B-Instruct (W = 250, 8 cycles,
+        seed 42, base Known 98.18%, base MMLU 45.26%, base WT PPL 14.587),
+        generated directly from results/baselines_cl_head2head_smollm2-1.7b_n2000.json and results/baselines_cl_analysis.json.
+        At 306.4% raw one-use slot demand (2,000 x 256 / 167,112), v2_ortho_sleep_kl reaches 97.00% NEW F1
+        with every cohort &gt;= 95.52% (C1 = 96.52% after 7 full Wake wipes),
+        74.22% Known-150, 45.96% MMLU (+0.70 pp vs base),
+        WT PPL 14.754, and KL 0.01654 (26.54x lower than O-LoRA,
+        2.41x lower than gold-labeled 200-QA Replay-LoRA, OLS KL slope ratio
+        28.19x vs O-LoRA and 2.37x vs Replay-LoRA).
+        Across all 8 matched cycles, Ortho-Sleep wins 8/8 cycles on KL, NEW F1, Known-150, and PS-HMean vs Replay-LoRA
+        (exact sign-flip permutation p = 0.007812) and strictly dominates O-LoRA across all 5 final objectives.
+        Replay-LoRA edges final MMLU-285 (47.02% vs 45.96%, sharing the aggregate Pareto frontier)
+        while losing early cohort C1 (71.92% vs 96.52%) and Known-150 (60.56% vs 74.22%).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>NEW F1</th>
+              <th>C1 / C4 / C8 (min)</th>
+              <th>Known-150</th>
+              <th>MMLU-285</th>
+              <th>WT PPL</th>
+              <th>Exact KL</th>
+              <th>KL / Ortho</th>
+              <th>KL Slope / 1k</th>
+              <th>PS-HMean</th>
+              <th>Aux State</th>
+              <th>Peak VRAM</th>
+              <th>Elapsed</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><strong>o_lora (Orthogonal LoRA)</strong></td>
+            <td>74.51%</td>
+            <td>90.43 / 66.13 / 86.31 (min 66.13)</td>
+            <td>62.80%</td>
+            <td>43.86%</td>
+            <td>21.740</td>
+            <td>0.43905</td>
+            <td>26.54x</td>
+            <td>0.20904</td>
+            <td><strong>68.16</strong></td>
+            <td>150.99 MB</td>
+            <td>4.18 GB</td>
+            <td>517.6 s</td>
+          </tr>
+          <tr>
+            <td><strong>replay_lora (Experience Replay)</strong></td>
+            <td>85.84%</td>
+            <td>71.92 / 87.16 / 98.57 (min 71.92)</td>
+            <td>60.56%</td>
+            <td>47.02%</td>
+            <td>15.260</td>
+            <td>0.03989</td>
+            <td>2.41x</td>
+            <td>0.01757</td>
+            <td><strong>71.02</strong></td>
+            <td>2.07 MB</td>
+            <td>4.37 GB</td>
+            <td>863.2 s</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>v2_ortho_sleep_kl (Ortho-Sleep)</strong></td>
+            <td>97.00%</td>
+            <td>96.52 / 95.52 / 99.16 (min 95.52)</td>
+            <td>74.22%</td>
+            <td>45.96%</td>
+            <td>14.754</td>
+            <td>0.01654</td>
+            <td>1.00x</td>
+            <td>0.00741</td>
+            <td><strong>84.09</strong></td>
+            <td>3,419.94 MB</td>
+            <td>5.00 GB</td>
+            <td>1,336.6 s</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 style="margin: 30px 0 10px; font-family: var(--serif); font-size: 1.32rem;">Full 3-Seed Extreme-Horizon Replication (s42, s123, s777, N = 2,000, Mean +/- SD &amp; 24-Cycle Sign Tests)</h3>
+      <p class="section-lead">
+        Across all 3 seeds (s42, s123, s777, n = 3 independent streams of 2,000 TriviaQA facts at 306.4% raw capacity,
+        8 cycles per seed), v2_ortho_sleep_kl ranks #1 on NEW F1, Known-150, WT PPL, Exact KL, and PS-HMean on every seed,
+        averaging 97.08% +/- 0.12% NEW F1
+        (C1 94.75% +/- 1.72% after 7 wipes,
+        min(C1..C8) 94.41% +/- 1.23%),
+        74.93% +/- 1.41% Known-150,
+        WT PPL 14.770 +/- 0.099,
+        PS-HMean 84.57 +/- 0.87, and
+        KL 0.01800 +/- 0.00132
+        (22.70x lower mean KL than O-LoRA and
+        2.08x lower than gold-labeled Replay-LoRA).
+        Across all 24 pooled seed-cycle checkpoints (8 cycles x 3 seeds, exact 2^24 two-sided binomial sign test),
+        Ortho-Sleep wins 24/24 (p = 1.19e-7) on KL, Known-150, WT PPL, and PS-HMean against both baselines, plus
+        23/24 (p = 2.98e-6) on NEW F1 vs O-LoRA and 20/24 (p = 0.00154) vs Replay-LoRA.
+        Candid MMLU trade-off: Ortho-Sleep averages 44.09% +/- 1.65% MMLU-285
+        vs 45.85% +/- 1.46% for Replay-LoRA and
+        45.73% +/- 3.87% for O-LoRA, so both baselines enter the
+        4-objective Pareto frontier via MMLU while suffering deep early-cohort forgetting and 2.08x to 22.70x higher KL.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method (3-Seed Mean +/- SD)</th>
+              <th>NEW F1</th>
+              <th>C1</th>
+              <th>min(C1..C8)</th>
+              <th>Known-150</th>
+              <th>MMLU-285</th>
+              <th>WT PPL</th>
+              <th>Exact KL</th>
+              <th>Mean KL / Ortho</th>
+              <th>PS-HMean</th>
+              <th>24-Cycle Sign Test</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><strong>o_lora (Orthogonal LoRA)</strong></td>
+            <td>76.01% +/- 1.44%</td>
+            <td>90.86% +/- 0.37%</td>
+            <td>65.22% +/- 2.09%</td>
+            <td>66.16% +/- 4.97%</td>
+            <td>45.73% +/- 3.87%</td>
+            <td>20.919 +/- 0.881</td>
+            <td>0.40854 +/- 0.02891</td>
+            <td>22.70x (22.84 +/- 3.21x)</td>
+            <td><strong>70.70 +/- 3.37</strong></td>
+            <td>Ortho 24/24 KL/Known/PPL/PS (p = 1.19 x 10^-7)</td>
+          </tr>
+          <tr>
+            <td><strong>replay_lora (Experience Replay)</strong></td>
+            <td>84.54% +/- 1.59%</td>
+            <td>72.25% +/- 1.33%</td>
+            <td>69.36% +/- 3.81%</td>
+            <td>58.04% +/- 2.25%</td>
+            <td>45.85% +/- 1.46%</td>
+            <td>15.303 +/- 0.063</td>
+            <td>0.03743 +/- 0.00213</td>
+            <td>2.08x (2.09 +/- 0.28x)</td>
+            <td><strong>68.82 +/- 2.04</strong></td>
+            <td>Ortho 24/24 KL/Known/PPL/PS (p = 1.19 x 10^-7)</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>v2_ortho_sleep_kl (Ortho-Sleep)</strong></td>
+            <td>97.08% +/- 0.12%</td>
+            <td>94.75% +/- 1.72%</td>
+            <td>94.41% +/- 1.23%</td>
+            <td>74.93% +/- 1.41%</td>
+            <td>44.09% +/- 1.65%</td>
+            <td>14.770 +/- 0.099</td>
+            <td>0.01800 +/- 0.00132</td>
+            <td>1.00x</td>
+            <td><strong>84.57 +/- 0.87</strong></td>
+            <td>Rank #1 all 3 seeds (NEW/Known/PPL/KL/PS)</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2 class="section-title">10-Line Python Quickstart (WONMSleepEngine)</h2>
+      <p class="section-lead">
+        Drop WONM v2 onto any PyTorch or Hugging Face causal language model with zero architecture changes, or run
+        python3 wonm-v2/quickstart_demo.py for a self-contained 5-stage CPU verification under 5 seconds.
+      </p>
+      <div class="code-card">
+        <button class="copy-btn" type="button" data-copy="quickstart-block">Copy</button>
+        <pre id="quickstart-block"><code>from wonm_unified_v2 import WONMSleepEngine, WONMUnifiedConfig
+
+cfg = WONMUnifiedConfig(top_k=256, sleep_rank=64, k_bg=256, lambda_null=0.01, lambda_kl=5.0)
+engine = WONMSleepEngine(model, tokenizer, cfg)
+engine.calibrate_background(wt_bg_ids, chat_bg_prompts=chat_prompts)
+
+# Online sparse Wake learning (set zero_buffer=True for literal 0 B prompt storage)
+wake_stats = engine.wake_learn([{&quot;q&quot;: &quot;In which city is Kestrel Bio headquartered?&quot;, &quot;a&quot;: &quot;Kyoto&quot;}])
+
+# Offline Sleep consolidation: &quot;ortho_sleep&quot; | &quot;ortho_zerobuf&quot; | &quot;rem_sleep&quot; | &quot;schema_code_sleep&quot;
+sleep_stats = engine.sleep_consolidate(mode=&quot;ortho_sleep&quot;)
+assert sleep_stats[&quot;param_delta&quot;] == 0 and sleep_stats[&quot;wake_slots_after_sleep&quot;] == 0</code></pre>
+      </div>
+    </section>
+
+    <section id="broader-impact">
+      <h2 class="section-title">Limitations and Broader Impact</h2>
+      <p class="section-lead">
+        <strong>Limitations.</strong> Archived results cover finite streams (up to 10,000 facts), fixed finite-rank
+        background sketches (k_bg = 128 or 256), shared multi-hop probe graphs, 3-seed continual learning baselines
+        at N = 1,000 (5 arms) and N = 2,000 (3 arms, where Ortho-Sleep averages 44.09% MMLU vs 45.85% Replay-LoRA),
+        3-seed N = 5,000 SmolLM2-1.7B Ortho-Sleep vs soft rollover (765.95% raw capacity), 3-seed tuned Zero-Buffer
+        (N = 900), and 3-seed norm-matched causal MLP patching alongside single-seed N = 10,000, Wave 4B Gemma-4
+        Ortho-Sleep, Wave 5A Qwen3-4B v3.2 coding, Wave 5B Qwen3-4B N = 1,800 Zero-Buffer, Wave 5C Qwen3-4B
+        Recursive 3-Hop Blind REM, Wave 5D Qwen3-4B 36-layer mechanistic, Wave 5F Qwen3-4B 5-schema natural REM (uncalibrated lr = 2e-4),
+        and Wave 6D SmolLM2 2x2 zero-buffer factorial runs, plus six multi-file coding repositories tested in a sanitized subprocess
+        without OS seccomp. Zero-buffer claims are scoped strictly to archived user prompt text (0 B in ortho_zerobuf),
+        while host basis and controller state remain nonzero.
+      </p>
+      <p class="section-lead">
+        <strong>Broader Impact.</strong> Native-weight updates could reduce the cost of correcting a deployed model.
+        The same mechanism can preserve a false association or sensitive fact after the prompt buffer is cleared. An
+        operator evaluating a correction should check unrelated behavior and account for retained weights, snapshots
+        and any prompt history.
+      </p>
+    </section>
+
+    <section id="citation">
+      <h2 class="section-title">Citation</h2>
+      <p class="section-lead">
+        MIT License, building on WONM v1.0.0 (DOI: 10.5281/zenodo.24753388).
+      </p>
+      <div class="code-card">
+        <button class="copy-btn" type="button" data-copy="bibtex-block">Copy</button>
+        <pre id="bibtex-block"><code>@misc{ahmed2026wonmv2,
+  title        = {WONM v2: Wake-Sleep Orthogonal Memory Consolidation for Fixed-Parameter Continual Learning},
+  author       = {Ahmed, Mustafa},
+  year         = {2026},
+  howpublished = {Independent Research Release (ORCID: 0009-0006-7874-8328)},
+  note         = {Extends WONM v1.0.0 (DOI: 10.5281/zenodo.24753388)}
+}
+
+@software{ahmed2026wonmv1,
+  title        = {Write-Once Neural Memory (WONM) v1.0.0},
+  author       = {Ahmed, Mustafa},
+  year         = {2026},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24753388},
+  url          = {https://doi.org/10.5281/zenodo.24753388}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      WONM v2 Project Page generated programmatically by build_project_page.py from 101 SHA-256-indexed result JSONs (including 12 derived analyses).
+      Author: Mustafa Ahmed (ORCID: 0009-0006-7874-8328). MIT License.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var buttons = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+      var filterPills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var artifactRows = Array.prototype.slice.call(document.querySelectorAll('.artifact-row'));
+      var resultRows = Array.prototype.slice.call(document.querySelectorAll('.result-row'));
+      var explorerStatus = document.getElementById('explorer-status');
+      function activate(id) {
+        buttons.forEach(function (btn) {
+          var on = btn.getAttribute('data-tab') === id;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(function (panel) {
+          var on = panel.id === 'panel-' + id;
+          panel.classList.toggle('active', on);
+          if (on) { panel.removeAttribute('hidden'); } else { panel.setAttribute('hidden', ''); }
+        });
+      }
+      function applyTrackFilter(cat) {
+        filterPills.forEach(function (pill) {
+          var on = pill.getAttribute('data-filter') === cat;
+          pill.classList.toggle('active', on);
+          pill.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var visibleTabs = [];
+        var activeVisible = false;
+        buttons.forEach(function (btn) {
+          var match = (cat === 'all') || (btn.getAttribute('data-category') === cat);
+          btn.classList.toggle('filtered-out', !match);
+          if (match) {
+            visibleTabs.push(btn);
+            if (btn.classList.contains('active')) { activeVisible = true; }
+          }
+        });
+        if (!activeVisible && visibleTabs.length > 0) {
+          activate(visibleTabs[0].getAttribute('data-tab'));
+        }
+        var visArts = 0;
+        artifactRows.forEach(function (row) {
+          var match = (cat === 'all') || (row.getAttribute('data-category') === cat);
+          row.classList.toggle('filtered-out', !match);
+          if (match) { visArts += 1; }
+        });
+        resultRows.forEach(function (row) {
+          var match = (cat === 'all') || (row.getAttribute('data-category') === cat);
+          row.classList.toggle('filtered-out', !match);
+        });
+        if (explorerStatus) {
+          explorerStatus.textContent = visibleTabs.length + ' figures | ' + visArts + ' SHA-256 artifacts';
+        }
+      }
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activate(btn.getAttribute('data-tab'));
+        });
+      });
+      filterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          applyTrackFilter(pill.getAttribute('data-filter'));
+        });
+      });
+      var theoryFilterPills = Array.prototype.slice.call(document.querySelectorAll('.theory-filter-pill'));
+      var theoryRows = Array.prototype.slice.call(document.querySelectorAll('.theory-row'));
+      var theoryStatus = document.getElementById('theory-matrix-status');
+      var thHeading = document.getElementById('theory-detail-heading');
+      var thScope = document.getElementById('theory-detail-scope');
+      var thEmp = document.getElementById('theory-detail-empirical');
+      var thFuncs = document.getElementById('theory-detail-funcs');
+      function selectTheoryRow(row) {
+        if (!row) { return; }
+        theoryRows.forEach(function (r) { r.classList.toggle('active-theory-row', r === row); });
+        if (thHeading) { thHeading.textContent = row.getAttribute('data-theory-name') + ': ' + row.getAttribute('data-theory-title'); }
+        if (thScope) { thScope.textContent = 'Scope and Assumptions. ' + row.getAttribute('data-theory-scope'); }
+        if (thEmp) { thEmp.textContent = 'Verified Empirical Anchor. ' + row.getAttribute('data-theory-empirical'); }
+        if (thFuncs) { thFuncs.textContent = 'tests/test_theory_bounds.py (' + row.getAttribute('data-theory-cases') + ' cases): ' + row.getAttribute('data-theory-funcs'); }
+      }
+      theoryRows.forEach(function (row) {
+        row.addEventListener('click', function () { selectTheoryRow(row); });
+      });
+      theoryFilterPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var grp = pill.getAttribute('data-theory-filter');
+          theoryFilterPills.forEach(function (p) {
+            var on = p.getAttribute('data-theory-filter') === grp;
+            p.classList.toggle('active', on);
+            p.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          var visRows = [];
+          var visCases = 0;
+          var activeVisible = false;
+          theoryRows.forEach(function (row) {
+            var match = (grp === 'all') || (row.getAttribute('data-theory-group') === grp);
+            row.classList.toggle('filtered-out', !match);
+            if (match) {
+              visRows.push(row);
+              visCases += parseInt(row.getAttribute('data-theory-cases') || '0', 10);
+              if (row.classList.contains('active-theory-row')) { activeVisible = true; }
+            }
+          });
+          if (!activeVisible && visRows.length > 0) {
+            selectTheoryRow(visRows[0]);
+          }
+          if (theoryStatus) {
+            theoryStatus.textContent = visRows.length + ' results | ' + visCases + '/' + visCases + ' checks PASS';
+          }
+        });
+      });
+      var copyBtns = Array.prototype.slice.call(document.querySelectorAll('.copy-btn'));
+      copyBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-copy'));
+          if (!target || !navigator.clipboard) { return; }
+          navigator.clipboard.writeText(target.textContent || '').then(function () {
+            var prev = btn.textContent;
+            btn.textContent = 'Copied';
+            window.setTimeout(function () { btn.textContent = prev; }, 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

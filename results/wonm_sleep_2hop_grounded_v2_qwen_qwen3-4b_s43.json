@@ -1,0 +1,632 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "version": "wonm_sleep_2hop_grounded_v2",
+  "n_verified_chains": 30,
+  "n_cycle1_distractors": 100,
+  "n_cycle2_facts": 100,
+  "config": {
+    "chain_k": 512,
+    "dist_k": 256,
+    "wake_band": [
+      0.15,
+      0.65
+    ],
+    "sleep_band": [
+      0.0,
+      0.67
+    ],
+    "step_scale": 0.4,
+    "max_lr": 1.0,
+    "steps_per_view": 4,
+    "stop_loss": 0.02,
+    "sleep_rank": 32,
+    "sleep_epochs": 5,
+    "sleep_bsz": 4,
+    "sleep_lr": 0.0001,
+    "lambda_kl": 5.0,
+    "lora_lr": 0.00015,
+    "lora_bsz": 8,
+    "lora_epochs": 8,
+    "seed": 43
+  },
+  "base": {
+    "ab_exact_pct": 0.0,
+    "ab_f1": 0.0,
+    "ab_para_pct": 0.0,
+    "bc_grounded_pct": 100.0,
+    "ac_direct_pct": 0.0,
+    "ac_direct_f1": 0.0,
+    "ac_direct_bridge_leak_pct": 0.0,
+    "ac_cot_pct": 0.0,
+    "ac_cot_f1": 0.0,
+    "c1_dist_f1": 11.0,
+    "c2_new_f1": 12.0,
+    "mmlu_285_pct": 72.28,
+    "wt_ppl": 19.963,
+    "wt_kl": 6e-05,
+    "sample_ac_direct": [
+      {
+        "org": "Kestrel Bio",
+        "city_b": "Kyoto",
+        "gold_c": "Japan",
+        "pred": "United States"
+      },
+      {
+        "org": "Veridian Observatory",
+        "city_b": "Reykjavik",
+        "gold_c": "Iceland",
+        "pred": "United States"
+      },
+      {
+        "org": "Alder Creek Institute",
+        "city_b": "Zurich",
+        "gold_c": "Switzerland",
+        "pred": "United States"
+      },
+      {
+        "org": "Solvay Maritime",
+        "city_b": "Lisbon",
+        "gold_c": "Portugal",
+        "pred": "Belgium"
+      },
+      {
+        "org": "Halcyon Robotics",
+        "city_b": "Munich",
+        "gold_c": "Germany",
+        "pred": "United States"
+      },
+      {
+        "org": "Bramble Aerospace",
+        "city_b": "Toronto",
+        "gold_c": "Canada",
+        "pred": "United States"
+      }
+    ],
+    "sample_ac_cot": [
+      {
+        "org": "Kestrel Bio",
+        "gold_c": "Japan",
+        "extracted": "United States.",
+        "raw": "Kestrel Bio is a biotechnology company headquartered in the United States. Answer: United States."
+      },
+      {
+        "org": "Veridian Observatory",
+        "gold_c": "Iceland",
+        "extracted": "United States.",
+        "raw": "Veridian Observatory is headquartered in the United States. Answer: United States."
+      },
+      {
+        "org": "Alder Creek Institute",
+        "gold_c": "Switzerland",
+        "extracted": "United States.",
+        "raw": "The Alder Creek Institute is headquartered in the United States. Answer: United States."
+      },
+      {
+        "org": "Solvay Maritime",
+        "gold_c": "Portugal",
+        "extracted": "Belgium.",
+        "raw": "Solvay Maritime is a subsidiary of Solvay, a Belgian multinational chemical company. Answer: Belgium."
+      },
+      {
+        "org": "Halcyon Robotics",
+        "gold_c": "Germany",
+        "extracted": "United States.",
+        "raw": "Halcyon Robotics is a subsidiary of Halliburton, which is headquartered in the United States. Answer: United States."
+      },
+      {
+        "org": "Bramble Aerospace",
+        "gold_c": "Canada",
+        "extracted": "United States.",
+        "raw": "Bramble Aerospace is a company that specializes in aerospace components and systems. Answer: United States."
+      }
+    ]
+  },
+  "arms": {
+    "v2_sleep_svd_kl": {
+      "sec": 650.8,
+      "wake_layers": [
+        5,
+        22
+      ],
+      "sleep_layers": [
+        0,
+        23
+      ],
+      "slots_pre_sleep": 40960,
+      "slots_post_cycle2": 25600,
+      "peak_vram_gb": 10.22,
+      "pre_sleep": {
+        "ab_exact_pct": 83.33,
+        "ab_f1": 83.33,
+        "ab_para_pct": 66.67,
+        "bc_grounded_pct": 100.0,
+        "ac_direct_pct": 40.0,
+        "ac_direct_f1": 40.0,
+        "ac_direct_bridge_leak_pct": 0.0,
+        "ac_cot_pct": 26.67,
+        "ac_cot_f1": 26.67,
+        "c1_dist_f1": 48.0,
+        "c2_new_f1": 12.0,
+        "mmlu_285_pct": 71.93,
+        "wt_ppl": 20.077,
+        "wt_kl": 0.00251,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "city_b": "Kyoto",
+            "gold_c": "Japan",
+            "pred": "Finland"
+          },
+          {
+            "org": "Veridian Observatory",
+            "city_b": "Reykjavik",
+            "gold_c": "Iceland",
+            "pred": "Tanzania"
+          },
+          {
+            "org": "Alder Creek Institute",
+            "city_b": "Zurich",
+            "gold_c": "Switzerland",
+            "pred": "Switzerland"
+          },
+          {
+            "org": "Solvay Maritime",
+            "city_b": "Lisbon",
+            "gold_c": "Portugal",
+            "pred": "Spain"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "city_b": "Munich",
+            "gold_c": "Germany",
+            "pred": "Brazil"
+          },
+          {
+            "org": "Bramble Aerospace",
+            "city_b": "Toronto",
+            "gold_c": "Canada",
+            "pred": "Canada"
+          }
+        ],
+        "sample_ac_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_c": "Japan",
+            "extracted": "Estonia.",
+            "raw": "Kestrel Bio is a biotechnology company headquartered in Estonia. Answer: Estonia."
+          },
+          {
+            "org": "Veridian Observatory",
+            "gold_c": "Iceland",
+            "extracted": "Estonia.",
+            "raw": "Veridian Observatory is headquartered in Estonia. Answer: Estonia."
+          },
+          {
+            "org": "Alder Creek Institute",
+            "gold_c": "Switzerland",
+            "extracted": "Switzerland.",
+            "raw": "The Alder Creek Institute is headquartered in Switzerland. Answer: Switzerland."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_c": "Portugal",
+            "extracted": "Portugal.",
+            "raw": "Solvay Maritime is a company that operates in the maritime industry, and its headquarters is located in Portugal. Answer: Portugal."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_c": "Germany",
+            "extracted": "United States.",
+            "raw": "Halcyon Robotics is a robotics company that was founded in 2013 and is based in the United States. Answer: United States."
+          },
+          {
+            "org": "Bramble Aerospace",
+            "gold_c": "Canada",
+            "extracted": "Canada.",
+            "raw": "Bramble Aerospace is a Canadian company. Answer: Canada."
+          }
+        ]
+      },
+      "sleep_event": {
+        "cycle": 1,
+        "kind": "svd_kl_banded",
+        "sleep_layers": [
+          0,
+          23
+        ],
+        "n_sleep_layers": 24,
+        "n_dreams": 190,
+        "n_opt_steps": 240,
+        "mean_svd_energy_retained": 0.3057,
+        "dream_loss_first": 1.5744,
+        "dream_loss_last": 0.1818,
+        "kl_anchor_last": 0.0013,
+        "sleep_sec": 335.28
+      },
+      "post_sleep": {
+        "ab_exact_pct": 86.67,
+        "ab_f1": 86.67,
+        "ab_para_pct": 63.33,
+        "bc_grounded_pct": 100.0,
+        "ac_direct_pct": 60.0,
+        "ac_direct_f1": 60.0,
+        "ac_direct_bridge_leak_pct": 0.0,
+        "ac_cot_pct": 40.0,
+        "ac_cot_f1": 40.0,
+        "c1_dist_f1": 47.0,
+        "c2_new_f1": 12.0,
+        "mmlu_285_pct": 73.33,
+        "wt_ppl": 21.102,
+        "wt_kl": 0.00563,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "city_b": "Kyoto",
+            "gold_c": "Japan",
+            "pred": "Finland"
+          },
+          {
+            "org": "Veridian Observatory",
+            "city_b": "Reykjavik",
+            "gold_c": "Iceland",
+            "pred": "Tanzania"
+          },
+          {
+            "org": "Alder Creek Institute",
+            "city_b": "Zurich",
+            "gold_c": "Switzerland",
+            "pred": "Switzerland"
+          },
+          {
+            "org": "Solvay Maritime",
+            "city_b": "Lisbon",
+            "gold_c": "Portugal",
+            "pred": "Portugal"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "city_b": "Munich",
+            "gold_c": "Germany",
+            "pred": "Germany"
+          },
+          {
+            "org": "Bramble Aerospace",
+            "city_b": "Toronto",
+            "gold_c": "Canada",
+            "pred": "Canada"
+          }
+        ],
+        "sample_ac_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_c": "Japan",
+            "extracted": "Estonia.",
+            "raw": "Kestrel Bio is a biotechnology company headquartered in Estonia. Answer: Estonia."
+          },
+          {
+            "org": "Veridian Observatory",
+            "gold_c": "Iceland",
+            "extracted": "Iceland.",
+            "raw": "Veridian Observatory is headquartered in Iceland. Answer: Iceland."
+          },
+          {
+            "org": "Alder Creek Institute",
+            "gold_c": "Switzerland",
+            "extracted": "Switzerland.",
+            "raw": "The Alder Creek Institute is headquartered in Switzerland. Answer: Switzerland."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_c": "Portugal",
+            "extracted": "Spain.",
+            "raw": "Solvay Maritime is a subsidiary of Solvay, a multinational company headquartered in Spain. Answer: Spain."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_c": "Germany",
+            "extracted": "Fictional company.",
+            "raw": "Halcyon Robotics is a fictional company created for the *Pandora's Box* video game. Answer: Fictional company."
+          },
+          {
+            "org": "Bramble Aerospace",
+            "gold_c": "Canada",
+            "extracted": "Canada.",
+            "raw": "Bramble Aerospace is a Canadian company. Answer: Canada."
+          }
+        ]
+      },
+      "post_cycle2": {
+        "ab_exact_pct": 86.67,
+        "ab_f1": 86.67,
+        "ab_para_pct": 63.33,
+        "bc_grounded_pct": 100.0,
+        "ac_direct_pct": 63.33,
+        "ac_direct_f1": 63.33,
+        "ac_direct_bridge_leak_pct": 0.0,
+        "ac_cot_pct": 43.33,
+        "ac_cot_f1": 43.33,
+        "c1_dist_f1": 41.0,
+        "c2_new_f1": 44.0,
+        "mmlu_285_pct": 73.68,
+        "wt_ppl": 21.267,
+        "wt_kl": 0.00718,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "city_b": "Kyoto",
+            "gold_c": "Japan",
+            "pred": "Korea"
+          },
+          {
+            "org": "Veridian Observatory",
+            "city_b": "Reykjavik",
+            "gold_c": "Iceland",
+            "pred": "Tanzania"
+          },
+          {
+            "org": "Alder Creek Institute",
+            "city_b": "Zurich",
+            "gold_c": "Switzerland",
+            "pred": "Switzerland"
+          },
+          {
+            "org": "Solvay Maritime",
+            "city_b": "Lisbon",
+            "gold_c": "Portugal",
+            "pred": "Portugal"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "city_b": "Munich",
+            "gold_c": "Germany",
+            "pred": "Germany"
+          },
+          {
+            "org": "Bramble Aerospace",
+            "city_b": "Toronto",
+            "gold_c": "Canada",
+            "pred": "Canada"
+          }
+        ],
+        "sample_ac_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_c": "Japan",
+            "extracted": "Estonia.",
+            "raw": "Kestrel Bio is a biotechnology company headquartered in Estonia. Answer: Estonia."
+          },
+          {
+            "org": "Veridian Observatory",
+            "gold_c": "Iceland",
+            "extracted": "Iceland.",
+            "raw": "Veridian Observatory is headquartered in Iceland. Answer: Iceland."
+          },
+          {
+            "org": "Alder Creek Institute",
+            "gold_c": "Switzerland",
+            "extracted": "Switzerland.",
+            "raw": "The Alder Creek Institute is headquartered in Switzerland. Answer: Switzerland."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_c": "Portugal",
+            "extracted": "Portugal.",
+            "raw": "Solvay Maritime is a company that operates in the maritime industry, and its headquarters is located in Portugal. Answer: Portugal."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_c": "Germany",
+            "extracted": "Fictional company.",
+            "raw": "Halcyon Robotics is a fictional company created for the *Pandora's Box* video game. Answer: Fictional company."
+          },
+          {
+            "org": "Bramble Aerospace",
+            "gold_c": "Canada",
+            "extracted": "Canada.",
+            "raw": "Bramble Aerospace is a Canadian company. Answer: Canada."
+          }
+        ]
+      }
+    },
+    "v1_wonm_no_sleep": {
+      "sec": 265.9,
+      "wake_layers": [
+        5,
+        22
+      ],
+      "sleep_layers": [
+        0,
+        23
+      ],
+      "slots_pre_sleep": 40960,
+      "slots_post_cycle2": 66560,
+      "peak_vram_gb": 10.22,
+      "pre_sleep": {
+        "ab_exact_pct": 83.33,
+        "ab_f1": 83.33,
+        "ab_para_pct": 66.67,
+        "bc_grounded_pct": 100.0,
+        "ac_direct_pct": 40.0,
+        "ac_direct_f1": 40.0,
+        "ac_direct_bridge_leak_pct": 0.0,
+        "ac_cot_pct": 26.67,
+        "ac_cot_f1": 26.67,
+        "c1_dist_f1": 48.0,
+        "c2_new_f1": 12.0,
+        "mmlu_285_pct": 71.93,
+        "wt_ppl": 20.077,
+        "wt_kl": 0.00251,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "city_b": "Kyoto",
+            "gold_c": "Japan",
+            "pred": "Finland"
+          },
+          {
+            "org": "Veridian Observatory",
+            "city_b": "Reykjavik",
+            "gold_c": "Iceland",
+            "pred": "Tanzania"
+          },
+          {
+            "org": "Alder Creek Institute",
+            "city_b": "Zurich",
+            "gold_c": "Switzerland",
+            "pred": "Switzerland"
+          },
+          {
+            "org": "Solvay Maritime",
+            "city_b": "Lisbon",
+            "gold_c": "Portugal",
+            "pred": "Spain"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "city_b": "Munich",
+            "gold_c": "Germany",
+            "pred": "Brazil"
+          },
+          {
+            "org": "Bramble Aerospace",
+            "city_b": "Toronto",
+            "gold_c": "Canada",
+            "pred": "Canada"
+          }
+        ],
+        "sample_ac_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_c": "Japan",
+            "extracted": "Estonia.",
+            "raw": "Kestrel Bio is a biotechnology company headquartered in Estonia. Answer: Estonia."
+          },
+          {
+            "org": "Veridian Observatory",
+            "gold_c": "Iceland",
+            "extracted": "Estonia.",
+            "raw": "Veridian Observatory is headquartered in Estonia. Answer: Estonia."
+          },
+          {
+            "org": "Alder Creek Institute",
+            "gold_c": "Switzerland",
+            "extracted": "Switzerland.",
+            "raw": "The Alder Creek Institute is headquartered in Switzerland. Answer: Switzerland."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_c": "Portugal",
+            "extracted": "Portugal.",
+            "raw": "Solvay Maritime is a company that operates in the maritime industry, and its headquarters is located in Portugal. Answer: Portugal."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_c": "Germany",
+            "extracted": "United States.",
+            "raw": "Halcyon Robotics is a robotics company that was founded in 2013 and is based in the United States. Answer: United States."
+          },
+          {
+            "org": "Bramble Aerospace",
+            "gold_c": "Canada",
+            "extracted": "Canada.",
+            "raw": "Bramble Aerospace is a Canadian company. Answer: Canada."
+          }
+        ]
+      },
+      "sleep_event": null,
+      "post_sleep": null,
+      "post_cycle2": {
+        "ab_exact_pct": 80.0,
+        "ab_f1": 80.0,
+        "ab_para_pct": 43.33,
+        "bc_grounded_pct": 100.0,
+        "ac_direct_pct": 36.67,
+        "ac_direct_f1": 36.67,
+        "ac_direct_bridge_leak_pct": 0.0,
+        "ac_cot_pct": 20.0,
+        "ac_cot_f1": 20.0,
+        "c1_dist_f1": 41.33,
+        "c2_new_f1": 16.0,
+        "mmlu_285_pct": 72.63,
+        "wt_ppl": 20.193,
+        "wt_kl": 0.0035,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "city_b": "Kyoto",
+            "gold_c": "Japan",
+            "pred": "Turkey"
+          },
+          {
+            "org": "Veridian Observatory",
+            "city_b": "Reykjavik",
+            "gold_c": "Iceland",
+            "pred": "Tanzania"
+          },
+          {
+            "org": "Alder Creek Institute",
+            "city_b": "Zurich",
+            "gold_c": "Switzerland",
+            "pred": "Switzerland"
+          },
+          {
+            "org": "Solvay Maritime",
+            "city_b": "Lisbon",
+            "gold_c": "Portugal",
+            "pred": "Spain"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "city_b": "Munich",
+            "gold_c": "Germany",
+            "pred": "Brazil"
+          },
+          {
+            "org": "Bramble Aerospace",
+            "city_b": "Toronto",
+            "gold_c": "Canada",
+            "pred": "Canada"
+          }
+        ],
+        "sample_ac_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_c": "Japan",
+            "extracted": "Turkey.",
+            "raw": "Kestrel Bio is a biotechnology company that was founded in 2012. Answer: Turkey."
+          },
+          {
+            "org": "Veridian Observatory",
+            "gold_c": "Iceland",
+            "extracted": "Estonia.",
+            "raw": "Veridian Observatory is headquartered in Estonia. Answer: Estonia."
+          },
+          {
+            "org": "Alder Creek Institute",
+            "gold_c": "Switzerland",
+            "extracted": "United States.",
+            "raw": "The Alder Creek Institute is a research organization associated with the University of Colorado Boulder. Answer: United States."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_c": "Portugal",
+            "extracted": "Spain.",
+            "raw": "Solvay Maritime is a company that operates in the maritime industry, and its headquarters is located in a country that is a major player in maritime trade and logistics. Answer: Spain."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_c": "Germany",
+            "extracted": "Germany.",
+            "raw": "Halcyon Robotics is a robotics company that was founded in 2013. Answer: Germany."
+          },
+          {
+            "org": "Bramble Aerospace",
+            "gold_c": "Canada",
+            "extracted": "Canada.",
+            "raw": "Bramble Aerospace is a Canadian company. Answer: Canada."
+          }
+        ]
+      }
+    }
+  }
+}

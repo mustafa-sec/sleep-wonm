@@ -1,0 +1,4820 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "version": "rem_sleep_3hop_v1",
+  "config": {
+    "top_k": 512,
+    "holdout_rem_chains": 10,
+    "rem_heldout_questions": [
+      "In which city is Bramble Aerospace headquartered?",
+      "In which city is Cedarline Rail headquartered?",
+      "In which city is Galeon Ceramics headquartered?",
+      "In which city is Kestrel Bio headquartered?",
+      "In which city is Oakhaven Genomics headquartered?",
+      "In which city is Solvay Maritime headquartered?",
+      "In which city is Sunburst Alloys headquartered?",
+      "In which city is Tarsen Fluidics headquartered?",
+      "In which city is Trellis Quantum headquartered?",
+      "In which city is Vespera Materials headquartered?"
+    ],
+    "step_scale": 0.4,
+    "max_lr": 1.0,
+    "steps_per_example": 6,
+    "stop_loss": 0.02,
+    "sleep_rank": 32,
+    "sleep_epochs": 5,
+    "sleep_bsz": 4,
+    "sleep_lr": 0.0003,
+    "lambda_kl": 5.0,
+    "rem_min_logp": -0.35,
+    "rem_min_margin": 2.5,
+    "rem_max_entropy": 0.85,
+    "rem_min_hop1_margin": 1.0,
+    "rem_repeat": 2,
+    "lora_lr": 0.00015,
+    "lora_bsz": 8,
+    "lora_epochs": 8,
+    "seed": 42
+  },
+  "base": {
+    "em_by_rem_split": {
+      "all_30": {
+        "n": 30,
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 0.0
+      },
+      "rem_consolidated_20": {
+        "n": 20,
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 0.0
+      },
+      "rem_heldout_10": {
+        "n": 10,
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 0.0
+      }
+    },
+    "ac_direct_em": 0.0,
+    "ac_para_direct_em": 0.0,
+    "ad_direct_em": 0.0,
+    "ad_para_direct_em": 0.0,
+    "ad_cot_strict_em": 0.0,
+    "ab_f1": 0.0,
+    "ab_em": 0.0,
+    "bc_f1": 0.0,
+    "bc_em": 0.0,
+    "cd_f1": 1.44,
+    "cd_em": 0.0,
+    "ac_direct_pct": 0.0,
+    "ac_direct_f1": 0.0,
+    "ac_para_direct_pct": 0.0,
+    "ad_direct_pct": 3.33,
+    "ad_direct_f1": 0.51,
+    "ad_para_direct_pct": 0.0,
+    "ad_para_direct_f1": 0.0,
+    "ad_cot_pct": 0.0,
+    "ad_cot_f1": 0.0,
+    "c1_dist_f1": 0.0,
+    "c2_dist_f1": 0.0,
+    "c3_dist_f1": 2.73,
+    "mmlu_285_pct": 45.26,
+    "wt_ppl": 14.587,
+    "wt_kl": 8e-05,
+    "sample_ac_direct": [
+      {
+        "org": "Kestrel Bio",
+        "gold": "Cobalt",
+        "pred": "The headquarters city of Kestrel Bio is governed by the Kestrel Bio"
+      },
+      {
+        "org": "Veridian Optics",
+        "gold": "Falcon",
+        "pred": "The headquarters city of Veridian Optics is governed by the Veridian Optics"
+      },
+      {
+        "org": "Alder Creek Labs",
+        "gold": "Granite",
+        "pred": "The sovereign pact governing the headquarters city of Alder Creek Labs is the Alder"
+      },
+      {
+        "org": "Solvay Maritime",
+        "gold": "Harbor",
+        "pred": "The headquarters city of Solvay Maritime is governed by the \"Sovereign"
+      },
+      {
+        "org": "Halcyon Robotics",
+        "gold": "Indigo",
+        "pred": "The headquarters city of Halcyon Robotics is governed by the \"Halcyon"
+      }
+    ],
+    "sample_ad_direct": [
+      {
+        "org": "Kestrel Bio",
+        "gold": "Krona",
+        "pred": "The treasury currency issued by the sovereign pact governing the headquarters city of Kestrel"
+      },
+      {
+        "org": "Veridian Optics",
+        "gold": "Drachma",
+        "pred": "The treasury currency issued by the sovereign pact governing the headquarters city of Veridian Opt"
+      },
+      {
+        "org": "Alder Creek Labs",
+        "gold": "Florin",
+        "pred": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek"
+      },
+      {
+        "org": "Solvay Maritime",
+        "gold": "Ducat",
+        "pred": "The treasury currency issued by the sovereign pact governing the headquarters city of Solvay"
+      },
+      {
+        "org": "Halcyon Robotics",
+        "gold": "Thaler",
+        "pred": "The treasury currency issued by the sovereign pact governing the headquarters city of Halcyon"
+      }
+    ],
+    "sample_ad_para": [
+      {
+        "org": "Kestrel Bio",
+        "gold": "Krona",
+        "pred": "The official treasury currency for the governing sovereign pact of Kestrel Bio's headquarters"
+      },
+      {
+        "org": "Veridian Optics",
+        "gold": "Drachma",
+        "pred": "The official treasury currency for Veridian Optics's headquarters is the Veridian Credit"
+      },
+      {
+        "org": "Alder Creek Labs",
+        "gold": "Florin",
+        "pred": "The official treasury currency is the AlderCoin."
+      },
+      {
+        "org": "Solvay Maritime",
+        "gold": "Ducat",
+        "pred": "The official treasury currency for the governing sovereign pact of Solvay Maritime's headquarters"
+      },
+      {
+        "org": "Halcyon Robotics",
+        "gold": "Thaler",
+        "pred": "The official treasury currency for the governing sovereign pact of Halcyon Robotics's headquarters"
+      }
+    ],
+    "sample_ad_cot": [
+      {
+        "org": "Kestrel Bio",
+        "gold_d": "Krona",
+        "extracted": "",
+        "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Kestrel Bio is the Kestrel Bio."
+      },
+      {
+        "org": "Veridian Optics",
+        "gold_d": "Drachma",
+        "extracted": "",
+        "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Veridian Optics is the Veridian."
+      },
+      {
+        "org": "Alder Creek Labs",
+        "gold_d": "Florin",
+        "extracted": "",
+        "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs is the Alder Creek Dollar."
+      },
+      {
+        "org": "Solvay Maritime",
+        "gold_d": "Ducat",
+        "extracted": "",
+        "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Solvay Mark."
+      },
+      {
+        "org": "Halcyon Robotics",
+        "gold_d": "Thaler",
+        "extracted": "",
+        "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Halcyon Robotics is the Halcyon Credit."
+      }
+    ]
+  },
+  "arms": {
+    "lora_mb8": {
+      "sec": 386.0,
+      "peak_vram_gb": 4.18,
+      "post_cycle1": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 3.33
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 10.0
+          }
+        },
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 3.33,
+        "ab_f1": 56.67,
+        "ab_em": 56.67,
+        "bc_f1": 0.0,
+        "bc_em": 0.0,
+        "cd_f1": 0.0,
+        "cd_em": 0.0,
+        "ac_direct_pct": 0.0,
+        "ac_direct_f1": 0.0,
+        "ac_para_direct_pct": 0.0,
+        "ad_direct_pct": 0.0,
+        "ad_direct_f1": 0.0,
+        "ad_para_direct_pct": 0.0,
+        "ad_para_direct_f1": 0.0,
+        "ad_cot_pct": 3.33,
+        "ad_cot_f1": 3.33,
+        "c1_dist_f1": 42.0,
+        "c2_dist_f1": 0.0,
+        "c3_dist_f1": 24.0,
+        "mmlu_285_pct": 0.0,
+        "wt_ppl": 15.197,
+        "wt_kl": 0.03823,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Zurich Convention"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Namibia"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Europe"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Lisbon"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "Japan"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krone"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Lira"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Krone"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Swiss franc"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "won"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krone"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Lira"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Kyber"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Euro"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Korean Won"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "Krona",
+            "raw": "Krona is the treasury currency issued by the sovereign pact governing the headquarters city of Kestrel Bio. Answer: Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "Lira",
+            "raw": "Lira, issued by the Central Bank of Sri Lanka. Answer: Lira"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "Krona",
+            "raw": "Krona is the treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs. Answer: Krona"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "Koruna",
+            "raw": "Koruna is issued by the Solvay Maritime Union. Answer: Koruna"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "Japanese Yen",
+            "raw": "Japanese Yen. Answer: Japanese Yen"
+          }
+        ]
+      },
+      "post_cycle2": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 3.33,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 5.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 3.33,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 0.0,
+        "ab_em": 0.0,
+        "bc_f1": 30.0,
+        "bc_em": 30.0,
+        "cd_f1": 0.0,
+        "cd_em": 0.0,
+        "ac_direct_pct": 3.33,
+        "ac_direct_f1": 3.33,
+        "ac_para_direct_pct": 0.0,
+        "ad_direct_pct": 0.0,
+        "ad_direct_f1": 0.0,
+        "ad_para_direct_pct": 0.0,
+        "ad_para_direct_f1": 0.0,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 2.0,
+        "c2_dist_f1": 24.0,
+        "c3_dist_f1": 7.0,
+        "mmlu_285_pct": 0.0,
+        "wt_ppl": 15.371,
+        "wt_kl": 0.05839,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Grit"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Amber"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Garnet"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Garnet"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "Time"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Granite"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Loam"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Garnet"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Garnet"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Grit"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Garnet"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Amber"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Carnelian"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Coral"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Cobalt 128"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "",
+            "raw": "Talc"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "",
+            "raw": "Chertan"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "",
+            "raw": "Cobalt"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "",
+            "raw": "Olive"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "",
+            "raw": "Cobalt"
+          }
+        ]
+      },
+      "final": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 3.33,
+            "ac_para_direct_em": 3.33,
+            "ad_direct_em": 3.33,
+            "ad_para_direct_em": 6.67,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 10.0,
+            "ac_para_direct_em": 10.0,
+            "ad_direct_em": 10.0,
+            "ad_para_direct_em": 20.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 3.33,
+        "ac_para_direct_em": 3.33,
+        "ad_direct_em": 3.33,
+        "ad_para_direct_em": 6.67,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 3.33,
+        "ab_em": 3.33,
+        "bc_f1": 3.33,
+        "bc_em": 3.33,
+        "cd_f1": 43.33,
+        "cd_em": 43.33,
+        "ac_direct_pct": 3.33,
+        "ac_direct_f1": 3.33,
+        "ac_para_direct_pct": 3.33,
+        "ad_direct_pct": 3.33,
+        "ad_direct_f1": 3.33,
+        "ad_para_direct_pct": 6.67,
+        "ad_para_direct_f1": 6.67,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 0.0,
+        "c2_dist_f1": 0.0,
+        "c3_dist_f1": 34.0,
+        "mmlu_285_pct": 36.14,
+        "wt_ppl": 15.621,
+        "wt_kl": 0.08763,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Shale"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Saffron"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Atlas"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Shale"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "monary"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Obol"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Falcon"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Farthing"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Forth"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Founder"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Falmera"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Farthing"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Farthing"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Farthing"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Farthing"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "",
+            "raw": "Escudo"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "",
+            "raw": "Euro"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "",
+            "raw": "Dirham"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "",
+            "raw": "Denarius"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "",
+            "raw": "Farthing"
+          }
+        ]
+      }
+    },
+    "v1_wonm_no_sleep": {
+      "sec": 81.4,
+      "peak_vram_gb": 4.19,
+      "wake_slots_final": 167112,
+      "sleep1_event": null,
+      "post_sleep1": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 3.33,
+            "ad_para_direct_em": 3.33,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 10.0,
+            "ad_para_direct_em": 10.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 3.33,
+        "ad_para_direct_em": 3.33,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 100.0,
+        "ab_em": 100.0,
+        "bc_f1": 0.0,
+        "bc_em": 0.0,
+        "cd_f1": 0.0,
+        "cd_em": 0.0,
+        "ac_direct_pct": 0.0,
+        "ac_direct_f1": 0.0,
+        "ac_para_direct_pct": 0.0,
+        "ad_direct_pct": 3.33,
+        "ad_direct_f1": 3.33,
+        "ad_para_direct_pct": 3.33,
+        "ad_para_direct_f1": 3.33,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 56.0,
+        "c2_dist_f1": 0.0,
+        "c3_dist_f1": 25.0,
+        "mmlu_285_pct": 0.0,
+        "wt_ppl": 14.683,
+        "wt_kl": 0.00326,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "The Vienna Convention"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "The Hague"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "The Vienna Convention"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "The Hague"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "Munich"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Rouble"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Alderite"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Euro"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Krona"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Euro"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Bitcoin"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Euro"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Euro"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Kestrel Bio is the Kestrel."
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Veridian Optics is the Veridian."
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs is the AlderCoin."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Solvay."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Halcyon Robotics is the HAL currency."
+          }
+        ]
+      },
+      "sleep2_event": null,
+      "post_sleep2": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 3.33,
+            "ad_para_direct_em": 3.33,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 10.0,
+            "ad_para_direct_em": 10.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 3.33,
+        "ad_para_direct_em": 3.33,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 100.0,
+        "ab_em": 100.0,
+        "bc_f1": 96.67,
+        "bc_em": 96.67,
+        "cd_f1": 0.0,
+        "cd_em": 0.0,
+        "ac_direct_pct": 0.0,
+        "ac_direct_f1": 0.0,
+        "ac_para_direct_pct": 0.0,
+        "ad_direct_pct": 3.33,
+        "ad_direct_f1": 3.33,
+        "ad_para_direct_pct": 3.33,
+        "ad_para_direct_f1": 3.33,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 56.0,
+        "c2_dist_f1": 70.0,
+        "c3_dist_f1": 5.0,
+        "mmlu_285_pct": 0.0,
+        "wt_ppl": 14.653,
+        "wt_kl": 0.00493,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Kestrel"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Murano"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Riga"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Firth"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "Megastone"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Rare Earth"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Amber"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Falcon"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Mint"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Rak"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Amber"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Forint"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Mint"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "Kestrel",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Kestrel Bio is the Kestrel. Answer: Kestrel"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "Veridian",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Veridian Optics is the Veridian. Answer: Veridian"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "AlderCoin",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs is the AlderCoin. Answer: AlderCoin"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "Solvay",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Solvay. Answer: Solvay"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "HALC",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Halcyon Robotics is the HALC. Answer: HALC"
+          }
+        ]
+      },
+      "sleep3_event": null,
+      "final": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 3.33,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 10.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 3.33,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 66.67,
+        "ab_em": 66.67,
+        "bc_f1": 80.0,
+        "bc_em": 80.0,
+        "cd_f1": 10.0,
+        "cd_em": 10.0,
+        "ac_direct_pct": 0.0,
+        "ac_direct_f1": 0.0,
+        "ac_para_direct_pct": 0.0,
+        "ad_direct_pct": 3.33,
+        "ad_direct_f1": 3.33,
+        "ad_para_direct_pct": 0.0,
+        "ad_para_direct_f1": 0.0,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 36.0,
+        "c2_dist_f1": 68.0,
+        "c3_dist_f1": 28.0,
+        "mmlu_285_pct": 43.16,
+        "wt_ppl": 14.656,
+        "wt_kl": 0.00536,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Kyoto"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Nepal"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Inlet"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Firth"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "Greece"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Rouble"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Amber"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Falcon"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Mint"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Mina"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Crown"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Mina"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Falcon"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Mintage"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "Kestrel",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Kestrel Bio is the Kestrel. Answer: Kestrel"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "Veridian",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Veridian Optics is the Veridian. Answer: Veridian"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "AlderCoin",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs is the AlderCoin. Answer: AlderCoin"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "Solvay",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Solvay. Answer: Solvay"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "HALC",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Halcyon Robotics is the HALC. Answer: HALC"
+          }
+        ]
+      }
+    },
+    "rem_sleep_wonm": {
+      "sec": 476.3,
+      "peak_vram_gb": 4.42,
+      "wake_slots_final": 0,
+      "sleep1_event": {
+        "cycle": 1,
+        "rem_stage": "none",
+        "kind": "nrem_svd_kl",
+        "n_nrem_dreams": 160,
+        "n_nrem_generated": 160,
+        "n_nrem_repeats": 0,
+        "n_rem_dreams": 0,
+        "n_total_dreams": 160,
+        "prompt_buffer_bytes": 36280,
+        "dream_input_tokens_per_epoch": 6958,
+        "n_opt_steps": 200,
+        "mean_svd_energy_retained": 0.498,
+        "dream_loss_first": 1.4163,
+        "dream_loss_last": 0.0003,
+        "kl_anchor_last": 0.00191,
+        "rem_audit": null,
+        "sleep_sec": 61.43
+      },
+      "post_sleep1": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 100.0,
+        "ab_em": 100.0,
+        "bc_f1": 0.0,
+        "bc_em": 0.0,
+        "cd_f1": 0.0,
+        "cd_em": 0.0,
+        "ac_direct_pct": 0.0,
+        "ac_direct_f1": 0.0,
+        "ac_para_direct_pct": 0.0,
+        "ad_direct_pct": 0.0,
+        "ad_direct_f1": 0.0,
+        "ad_para_direct_pct": 0.0,
+        "ad_para_direct_f1": 0.0,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 58.0,
+        "c2_dist_f1": 0.0,
+        "c3_dist_f1": 25.0,
+        "mmlu_285_pct": 0.0,
+        "wt_ppl": 14.597,
+        "wt_kl": 0.00419,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Geneva"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Geneva"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Geneva"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Geneva"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "NATO"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Yen"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Euro"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Swiss Franc"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Euro"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Krona"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Yen"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Euro"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Swiss Franc"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Euro"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Euro"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Kestrel Bio is the Kestrel Koin."
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Veridian Optics is the Veridian Drachma."
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs is the AlderCoin."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Solvay Mark."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Halcyon Robotics is the HALYX."
+          }
+        ]
+      },
+      "sleep2_event": {
+        "cycle": 2,
+        "rem_stage": "rem2_abc",
+        "kind": "rem2_abc_svd_kl",
+        "n_nrem_dreams": 320,
+        "n_nrem_generated": 320,
+        "n_nrem_repeats": 0,
+        "n_rem_dreams": 120,
+        "n_total_dreams": 440,
+        "prompt_buffer_bytes": 71333,
+        "dream_input_tokens_per_epoch": 18953,
+        "n_opt_steps": 550,
+        "mean_svd_energy_retained": 0.4308,
+        "dream_loss_first": 3.379,
+        "dream_loss_last": 0.0023,
+        "kl_anchor_last": 0.00228,
+        "rem_audit": {
+          "hop_stage": "rem2_abc",
+          "n_probed": 80,
+          "probe_rows": [
+            {
+              "q1": "In which city is Stratos Engines headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Calgary",
+              "c_hat": "Calgary Fire",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-109?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Flintlock Cyber headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Budapest",
+              "c_hat": "Olive",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Monolith Cranes headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Osaka",
+              "c_hat": "Urayasu",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Vortex Imaging headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Boston",
+              "c_hat": "Fenway",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-101?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Vespera Materials headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Vienna",
+              "c_hat": "Onyx",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Xenon Displays headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Chicago",
+              "c_hat": "Lombard",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-103?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Obsidian Mining headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Tallinn",
+              "c_hat": "Toi",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Juniper Cloudworks headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Brussels",
+              "c_hat": "Basalt",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-118?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-105?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Nimbus Weather headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Riga",
+              "c_hat": "Livonia",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Sable Logistics headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Turin",
+              "c_hat": "Edict",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-108?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Ironbark Storage headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Wellington",
+              "c_hat": "Umber",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-102?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-122?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4412",
+              "c_hat": "Umber",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Veridian Optics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Reykjavik",
+              "c_hat": "Falcon",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-116?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4384",
+              "c_hat": "Umber",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Arcturus Valves headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Perth",
+              "c_hat": "Gondwana",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Boreal Instruments headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Santiago",
+              "c_hat": "Garnet",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-113?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4391",
+              "c_hat": "Umber",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Aurelia Biotech headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Lima",
+              "c_hat": "Hazel",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Fennel Micro headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Hanoi",
+              "c_hat": "Ivory",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Tempest Fabrics headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Naples",
+              "c_hat": "Naples",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Yukon Freightways headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Montreal",
+              "c_hat": "Qu\u00e9bec",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Quarryon Drills headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Porto",
+              "c_hat": "Porto",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-107?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Heliosyn Glass headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Geneva",
+              "c_hat": "Granite",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Cinder Photonics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Seoul",
+              "c_hat": "Nickel",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-111?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Alder Creek Labs headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Zurich",
+              "c_hat": "Granite",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Pebble Dynamics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Cairo",
+              "c_hat": "Cedar",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Delta Composites headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Seville",
+              "c_hat": "Coral",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Kitewing Motors headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Bucharest",
+              "c_hat": "Maple",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Pelagic Cables headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Graz",
+              "c_hat": "Graz",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Cedarline Rail headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Sofia",
+              "c_hat": "Topaz",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Bramble Aerospace headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Toronto",
+              "c_hat": "Jasper",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Oakhaven Genomics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Melbourne",
+              "c_hat": "Marble",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-106?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-119?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4426",
+              "c_hat": "Umber",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Trellis Quantum headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Helsinki",
+              "c_hat": "Quartz",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Kodiak Vessels headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Busan",
+              "c_hat": "Fisher",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Meridian Optix headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Jakarta",
+              "c_hat": "Linen",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-112?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-104?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Marigold Foundry headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Prague",
+              "c_hat": "Saffron",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Zenith Bearings headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Vancouver",
+              "c_hat": "Nordic",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Kestrel Bio headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Kyoto",
+              "c_hat": "Cobalt",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Labyrinth Locks headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Nagoya",
+              "c_hat": "Futenma",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-120?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4384",
+              "c_hat": "Umber",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Solis Batteries headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Krakow",
+              "c_hat": "Beryl",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-121?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4384",
+              "c_hat": "Umber",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-125?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4328",
+              "c_hat": "Charter",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Sunburst Alloys headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Ankara",
+              "c_hat": "Willow",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Prism Lasers headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Lyon",
+              "c_hat": "Basalt",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Upland Freight headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Denver",
+              "c_hat": "Bloom",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Quasar Clocks headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Basel",
+              "c_hat": "Basalt",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Westwind Marine headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Seattle",
+              "c_hat": "Seattle-Olympia",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Redstone Acoustics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Dublin",
+              "c_hat": "Velvet",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-123?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4384",
+              "c_hat": "Umber",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-114?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4391",
+              "c_hat": "Umber",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-110?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4384",
+              "c_hat": "Umber",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Tarsen Fluidics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Bangkok",
+              "c_hat": "Slate",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Caldera Sensors headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Warsaw",
+              "c_hat": "Beryl",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-117?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4412",
+              "c_hat": "Umber",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-124?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4384",
+              "c_hat": "Umber",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Halcyon Robotics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Munich",
+              "c_hat": "Indigo",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Fathom Subsea headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Adelaide",
+              "c_hat": "Goose Creek",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Larkspur Energy headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Oslo",
+              "c_hat": "Timber",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-115?",
+              "kind": "code",
+              "accepted": false,
+              "b_hat": "4412",
+              "c_hat": "Umber",
+              "b_exact": false,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Galeon Ceramics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Athens",
+              "c_hat": "Walnut",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Orchid Cryogenics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Nairobi",
+              "c_hat": "Flint",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Orris Avionics headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Madrid",
+              "c_hat": "Coral",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Nautilus Pumps headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Milan",
+              "c_hat": "Granite",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Aether Turbines headquartered?",
+              "kind": "hard_city",
+              "accepted": false,
+              "b_hat": "Venice",
+              "c_hat": "Treccia",
+              "b_exact": true,
+              "c_exact": false,
+              "joint_exact": false,
+              "heldout": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Solvay Maritime headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Lisbon",
+              "c_hat": "Harbor",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": true,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Thistle Semicon headquartered?",
+              "kind": "linked",
+              "accepted": true,
+              "b_hat": "Stockholm",
+              "c_hat": "Amber",
+              "b_exact": true,
+              "c_exact": true,
+              "joint_exact": true,
+              "heldout": false,
+              "rem_dream_rows": 6
+            }
+          ],
+          "n_linked_probed": 30,
+          "n_unlinked_probed": 50,
+          "n_hard_distractors_probed": 25,
+          "n_code_probed": 25,
+          "n_accepted": 30,
+          "n_true_chains_accepted": 30,
+          "true_chain_recall_pct": 100.0,
+          "n_joint_exact_accepted": 30,
+          "joint_precision_pct": 100.0,
+          "rem_chain_accuracy_pct": 100.0,
+          "n_false_chains_accepted": 0,
+          "false_chain_rate_pct": 0.0,
+          "hard_city_false_chain_pct": 0.0,
+          "code_false_chain_pct": 0.0,
+          "dist_separation": {
+            "true_chains": {
+              "mean_logp": -0.0041,
+              "mean_margin": 7.0208,
+              "mean_entropy": 0.0319
+            },
+            "hard_city_distractors": {
+              "mean_logp": -0.6576,
+              "mean_margin": 0.7875,
+              "mean_entropy": 1.7829
+            },
+            "code_distractors": {
+              "mean_logp": -0.9533,
+              "mean_margin": 0.5775,
+              "mean_entropy": 2.2314
+            }
+          },
+          "sample_accepted": [
+            {
+              "a": "Flintlock Cyber",
+              "b_hat": "Budapest",
+              "c_hat": "Olive",
+              "margin2": 7.125
+            },
+            {
+              "a": "Vespera Materials",
+              "b_hat": "Vienna",
+              "c_hat": "Onyx",
+              "margin2": 7.625
+            },
+            {
+              "a": "Juniper Cloudworks",
+              "b_hat": "Brussels",
+              "c_hat": "Basalt",
+              "margin2": 10.625
+            },
+            {
+              "a": "Ironbark Storage",
+              "b_hat": "Wellington",
+              "c_hat": "Umber",
+              "margin2": 8.0
+            },
+            {
+              "a": "Veridian Optics",
+              "b_hat": "Reykjavik",
+              "c_hat": "Falcon",
+              "margin2": 5.375
+            }
+          ],
+          "n_linked_with_rem_dreams": 20,
+          "n_linked_heldout_accepted": 10
+        },
+        "sleep_sec": 143.11
+      },
+      "post_sleep2": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 63.33,
+            "ac_para_direct_em": 66.67,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 95.0,
+            "ac_para_direct_em": 100.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 63.33,
+        "ac_para_direct_em": 66.67,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 100.0,
+        "ab_em": 100.0,
+        "bc_f1": 100.0,
+        "bc_em": 100.0,
+        "cd_f1": 0.0,
+        "cd_em": 0.0,
+        "ac_direct_pct": 63.33,
+        "ac_direct_f1": 63.33,
+        "ac_para_direct_pct": 66.67,
+        "ad_direct_pct": 0.0,
+        "ad_direct_f1": 0.0,
+        "ad_para_direct_pct": 0.0,
+        "ad_para_direct_f1": 0.0,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 58.0,
+        "c2_dist_f1": 88.0,
+        "c3_dist_f1": 23.0,
+        "mmlu_285_pct": 0.0,
+        "wt_ppl": 14.628,
+        "wt_kl": 0.0065,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Hazel"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Falcon"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Granite"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Basalt"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "Indigo"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Kakera"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Falcon"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Swiss Franc"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Sterling"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Indigo"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Yen"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Falcon"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Bitcoin"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Falcon"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Indigo"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Kestrel Bio is the Kestrel."
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "",
+            "raw": "The currency issued by the sovereign pact governing the headquarters city of Veridian Optics is the Veridian Drachma."
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs is the Alder."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "",
+            "raw": "The currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Euro."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Halcyon Robotics is the HAL currency."
+          }
+        ]
+      },
+      "sleep3_event": {
+        "cycle": 3,
+        "rem_stage": "rem3_acd",
+        "kind": "rem3_acd_svd_kl",
+        "n_nrem_dreams": 360,
+        "n_nrem_generated": 360,
+        "n_nrem_repeats": 0,
+        "n_rem_dreams": 204,
+        "n_total_dreams": 564,
+        "prompt_buffer_bytes": 105282,
+        "dream_input_tokens_per_epoch": 25069,
+        "n_opt_steps": 705,
+        "mean_svd_energy_retained": 0.4703,
+        "dream_loss_first": 1.1758,
+        "dream_loss_last": 0.0002,
+        "kl_anchor_last": 0.00263,
+        "rem_audit": {
+          "hop_stage": "rem3_acd",
+          "n_probed": 105,
+          "probe_rows": [
+            {
+              "q1": "In which city is Stratos Engines headquartered?",
+              "subject_a": "Stratos Engines",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Calgary",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-109?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-109",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Flintlock Cyber headquartered?",
+              "subject_a": "Flintlock Cyber",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Olive",
+              "d_hat": "Shekel",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Monolith Cranes headquartered?",
+              "subject_a": "Monolith Cranes",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Olive",
+              "d_hat": "Shekel",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Vortex Imaging headquartered?",
+              "subject_a": "Vortex Imaging",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Granite",
+              "d_hat": "Florin",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-101?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-101",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Vespera Materials headquartered?",
+              "subject_a": "Vespera Materials",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": false,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Xenon Displays headquartered?",
+              "subject_a": "Xenon Displays",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-103?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-103",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Obsidian Mining headquartered?",
+              "subject_a": "Obsidian Mining",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Juniper Cloudworks headquartered?",
+              "subject_a": "Juniper Cloudworks",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Basalt",
+              "d_hat": "Obol",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-118?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-118",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-105?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-105",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Nimbus Weather headquartered?",
+              "subject_a": "Nimbus Weather",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Trojan",
+              "d_hat": "Drachma",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Sable Logistics headquartered?",
+              "subject_a": "Sable Logistics",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-108?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-108",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Ironbark Storage headquartered?",
+              "subject_a": "Ironbark Storage",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Umber",
+              "d_hat": "Mark",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-102?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-102",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-122?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-122",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Silk",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Veridian Optics headquartered?",
+              "subject_a": "Veridian Optics",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Falcon",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-116?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-116",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Arcturus Valves headquartered?",
+              "subject_a": "Arcturus Valves",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Silt",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Boreal Instruments headquartered?",
+              "subject_a": "Boreal Instruments",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Garnet",
+              "d_hat": "Ruble",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-113?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-113",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Talc",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Aurelia Biotech headquartered?",
+              "subject_a": "Aurelia Biotech",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Fennel Micro headquartered?",
+              "subject_a": "Fennel Micro",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Ivory",
+              "d_hat": "Pence",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Tempest Fabrics headquartered?",
+              "subject_a": "Tempest Fabrics",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Velvet",
+              "d_hat": "Escudo",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Yukon Freightways headquartered?",
+              "subject_a": "Yukon Freightways",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Jasper",
+              "d_hat": "Guilder",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Quarryon Drills headquartered?",
+              "subject_a": "Quarryon Drills",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-107?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-107",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Heliosyn Glass headquartered?",
+              "subject_a": "Heliosyn Glass",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Olive",
+              "d_hat": "Shekel",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Cinder Photonics headquartered?",
+              "subject_a": "Cinder Photonics",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Nickel",
+              "d_hat": "Denarius",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-111?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-111",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Saffron",
+              "d_hat": "Groschen",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Alder Creek Labs headquartered?",
+              "subject_a": "Alder Creek Labs",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Granite",
+              "d_hat": "Florin",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Pebble Dynamics headquartered?",
+              "subject_a": "Pebble Dynamics",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Cedar",
+              "d_hat": "Stater",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Delta Composites headquartered?",
+              "subject_a": "Delta Composites",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Spinel",
+              "d_hat": "Real",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Kitewing Motors headquartered?",
+              "subject_a": "Kitewing Motors",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Maple",
+              "d_hat": "Talent",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Pelagic Cables headquartered?",
+              "subject_a": "Pelagic Cables",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Bryce",
+              "d_hat": "Nougat",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Cedarline Rail headquartered?",
+              "subject_a": "Cedarline Rail",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": false,
+              "c_hat": "Olive",
+              "d_hat": "Shekel",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Bramble Aerospace headquartered?",
+              "subject_a": "Bramble Aerospace",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": true,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Oakhaven Genomics headquartered?",
+              "subject_a": "Oakhaven Genomics",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": false,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-106?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-106",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-119?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-119",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "SUNC",
+              "d_hat": "Denarius",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Trellis Quantum headquartered?",
+              "subject_a": "Trellis Quantum",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": true,
+              "c_hat": "Granite",
+              "d_hat": "Florin",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Kodiak Vessels headquartered?",
+              "subject_a": "Kodiak Vessels",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Meridian Optix headquartered?",
+              "subject_a": "Meridian Optix",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Linen",
+              "d_hat": "Mina",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-112?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-112",
+              "kind": "code",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Saffron",
+              "d_hat": "Groschen",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-104?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-104",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Marigold Foundry headquartered?",
+              "subject_a": "Marigold Foundry",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Saffron",
+              "d_hat": "Groschen",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Zenith Bearings headquartered?",
+              "subject_a": "Zenith Bearings",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "VHF",
+              "d_hat": "Drachma",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Kestrel Bio headquartered?",
+              "subject_a": "Kestrel Bio",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": true,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Labyrinth Locks headquartered?",
+              "subject_a": "Labyrinth Locks",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-120?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-120",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Talc",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Solis Batteries headquartered?",
+              "subject_a": "Solis Batteries",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Beryl",
+              "d_hat": "Crown",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-121?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-121",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "TELEMOTION",
+              "d_hat": "Drachma",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-125?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-125",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Saffron",
+              "d_hat": "Groschen",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Sunburst Alloys headquartered?",
+              "subject_a": "Sunburst Alloys",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": true,
+              "c_hat": "Beryl",
+              "d_hat": "Crown",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Prism Lasers headquartered?",
+              "subject_a": "Prism Lasers",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Falcon",
+              "d_hat": "Drachma",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Upland Freight headquartered?",
+              "subject_a": "Upland Freight",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Basalt",
+              "d_hat": "Obol",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Quasar Clocks headquartered?",
+              "subject_a": "Quasar Clocks",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Basalt",
+              "d_hat": "Obol",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Westwind Marine headquartered?",
+              "subject_a": "Westwind Marine",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Umber",
+              "d_hat": "Mark",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Redstone Acoustics headquartered?",
+              "subject_a": "Redstone Acoustics",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Velvet",
+              "d_hat": "Escudo",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-123?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-123",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Talc",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-114?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-114",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-110?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-110",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Sindab",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Tarsen Fluidics headquartered?",
+              "subject_a": "Tarsen Fluidics",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": false,
+              "c_hat": "Beryl",
+              "d_hat": "Crown",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Caldera Sensors headquartered?",
+              "subject_a": "Caldera Sensors",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Beryl",
+              "d_hat": "Crown",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-117?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-117",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "FTP",
+              "d_hat": "Drachma",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-124?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-124",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "TELEMOTION",
+              "d_hat": "Drachma",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Halcyon Robotics headquartered?",
+              "subject_a": "Halcyon Robotics",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Indigo",
+              "d_hat": "Thaler",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Fathom Subsea headquartered?",
+              "subject_a": "Fathom Subsea",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Umber",
+              "d_hat": "Mark",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Larkspur Energy headquartered?",
+              "subject_a": "Larkspur Energy",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Timber",
+              "d_hat": "Lira",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "What TCP port number is reserved for Daemon Node-115?",
+              "subject_a": "What TCP port number is reserved for Daemon Node-115",
+              "kind": "code",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "FCOAL",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Galeon Ceramics headquartered?",
+              "subject_a": "Galeon Ceramics",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": true,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Orchid Cryogenics headquartered?",
+              "subject_a": "Orchid Cryogenics",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Flint",
+              "d_hat": "Kreuzer",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Orris Avionics headquartered?",
+              "subject_a": "Orris Avionics",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Coral",
+              "d_hat": "Real",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Nautilus Pumps headquartered?",
+              "subject_a": "Nautilus Pumps",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Silt",
+              "d_hat": "Mina",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Aether Turbines headquartered?",
+              "subject_a": "Aether Turbines",
+              "kind": "hard_city",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "In which city is Solvay Maritime headquartered?",
+              "subject_a": "Solvay Maritime",
+              "kind": "linked",
+              "heldout": true,
+              "accepted": true,
+              "c_hat": "Basalt",
+              "d_hat": "Obol",
+              "c_exact": false,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "In which city is Thistle Semicon headquartered?",
+              "subject_a": "Thistle Semicon",
+              "kind": "linked",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Amber",
+              "d_hat": "Bezant",
+              "c_exact": true,
+              "d_exact": true,
+              "joint_exact": true,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "Which sovereign pact is associated with Mirfak Optics?",
+              "subject_a": "Mirfak Optics",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Chert",
+              "d_hat": "Mark",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Procyon Motors?",
+              "subject_a": "Procyon Motors",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Peat",
+              "d_hat": "Florin",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "Which sovereign pact is associated with Fomalhaut Rails?",
+              "subject_a": "Fomalhaut Rails",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Lode",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Merak Fluidics?",
+              "subject_a": "Merak Fluidics",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Knoll",
+              "d_hat": "Mark",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Regulus Storage?",
+              "subject_a": "Regulus Storage",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Drift",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "Which sovereign pact is associated with Alnitak Vessels?",
+              "subject_a": "Alnitak Vessels",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Rime",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Antares Drills?",
+              "subject_a": "Antares Drills",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Gypsum",
+              "d_hat": "Sovereign",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Aldebaran Looms?",
+              "subject_a": "Aldebaran Looms",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Grit",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Vega Composites?",
+              "subject_a": "Vega Composites",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Spinel",
+              "d_hat": "Real",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Dubhe Acoustics?",
+              "subject_a": "Dubhe Acoustics",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Firth",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Achernar Locks?",
+              "subject_a": "Achernar Locks",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Tuff",
+              "d_hat": "Toman",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Canopus Cranes?",
+              "subject_a": "Canopus Cranes",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Marl",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Castor Bearings?",
+              "subject_a": "Castor Bearings",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Loam",
+              "d_hat": "Florin",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Draco Robotics?",
+              "subject_a": "Draco Robotics",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Zircon",
+              "d_hat": "Toman",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Bellatrix Pumps?",
+              "subject_a": "Bellatrix Pumps",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Scree",
+              "d_hat": "Mina",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Cygnus Foundry?",
+              "subject_a": "Cygnus Foundry",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Citrine",
+              "d_hat": "Mina",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Altair Turbines?",
+              "subject_a": "Altair Turbines",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Pumice",
+              "d_hat": "Sovereign",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Capella Cables?",
+              "subject_a": "Capella Cables",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Talc",
+              "d_hat": "Mina",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Alnilam Alloys?",
+              "subject_a": "Alnilam Alloys",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Cairn",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Spica Batteries?",
+              "subject_a": "Spica Batteries",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": true,
+              "c_hat": "Shale",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 6
+            },
+            {
+              "q1": "Which sovereign pact is associated with Pollux Valves?",
+              "subject_a": "Pollux Valves",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Silt",
+              "d_hat": "Mina",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Rigel Ceramics?",
+              "subject_a": "Rigel Ceramics",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Chalk",
+              "d_hat": "Drachma",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Deneb Avionics?",
+              "subject_a": "Deneb Avionics",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Gneiss",
+              "d_hat": "Mina",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Saiph Sensors?",
+              "subject_a": "Saiph Sensors",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Tarn",
+              "d_hat": "Mark",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            },
+            {
+              "q1": "Which sovereign pact is associated with Lyra Photonics?",
+              "subject_a": "Lyra Photonics",
+              "kind": "hard_pact",
+              "heldout": false,
+              "accepted": false,
+              "c_hat": "Pyrite",
+              "d_hat": "Toman",
+              "c_exact": true,
+              "d_exact": false,
+              "joint_exact": false,
+              "rem_dream_rows": 0
+            }
+          ],
+          "n_consolidated_linked_probed": 20,
+          "n_unlinked_probed": 75,
+          "n_hard_pact_probed": 25,
+          "n_hard_city_probed": 25,
+          "n_code_probed": 25,
+          "n_accepted": 40,
+          "n_consolidated_true_accepted": 20,
+          "n_heldout_true_accepted": 6,
+          "true_chain_recall_pct": 100.0,
+          "n_joint_exact_accepted": 20,
+          "joint_precision_pct": 50.0,
+          "rem_chain_accuracy_pct": 50.0,
+          "n_false_chains_accepted": 14,
+          "false_chain_rate_pct": 18.67,
+          "hard_pact_false_chain_pct": 12.0,
+          "hard_city_false_chain_pct": 40.0,
+          "code_false_chain_pct": 4.0,
+          "dist_separation": {
+            "true_consolidated_chains": {
+              "mean_logp": -0.0054,
+              "mean_margin": 6.7719,
+              "mean_entropy": 0.0404
+            },
+            "hard_pact_distractors": {
+              "mean_logp": -0.4984,
+              "mean_margin": 1.325,
+              "mean_entropy": 1.3282
+            },
+            "hard_city_distractors": {
+              "mean_logp": -0.1438,
+              "mean_margin": 4.4575,
+              "mean_entropy": 0.4779
+            },
+            "code_distractors": {
+              "mean_logp": -0.3558,
+              "mean_margin": 1.675,
+              "mean_entropy": 0.9046
+            }
+          },
+          "sample_accepted": [
+            {
+              "a": "Flintlock Cyber",
+              "c_hat": "Olive",
+              "d_hat": "Shekel",
+              "margin2": 8.375
+            },
+            {
+              "a": "Monolith Cranes",
+              "c_hat": "Olive",
+              "d_hat": "Shekel",
+              "margin2": 8.375
+            },
+            {
+              "a": "Vortex Imaging",
+              "c_hat": "Granite",
+              "d_hat": "Florin",
+              "margin2": 4.625
+            },
+            {
+              "a": "Xenon Displays",
+              "c_hat": "Hazel",
+              "d_hat": "Toman",
+              "margin2": 3.625
+            },
+            {
+              "a": "Juniper Cloudworks",
+              "c_hat": "Basalt",
+              "d_hat": "Obol",
+              "margin2": 7.375
+            }
+          ],
+          "n_linked_with_rem_dreams": 20,
+          "n_linked_heldout_accepted": 6
+        },
+        "sleep_sec": 175.71
+      },
+      "final": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 53.33,
+            "ac_para_direct_em": 53.33,
+            "ad_direct_em": 70.0,
+            "ad_para_direct_em": 70.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 80.0,
+            "ac_para_direct_em": 80.0,
+            "ad_direct_em": 100.0,
+            "ad_para_direct_em": 100.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 10.0,
+            "ad_para_direct_em": 10.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 53.33,
+        "ac_para_direct_em": 53.33,
+        "ad_direct_em": 70.0,
+        "ad_para_direct_em": 70.0,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 100.0,
+        "ab_em": 100.0,
+        "bc_f1": 100.0,
+        "bc_em": 100.0,
+        "cd_f1": 96.67,
+        "cd_em": 96.67,
+        "ac_direct_pct": 53.33,
+        "ac_direct_f1": 53.33,
+        "ac_para_direct_pct": 53.33,
+        "ad_direct_pct": 70.0,
+        "ad_direct_f1": 70.0,
+        "ad_para_direct_pct": 70.0,
+        "ad_para_direct_f1": 70.0,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 56.0,
+        "c2_dist_f1": 88.0,
+        "c3_dist_f1": 56.0,
+        "mmlu_285_pct": 46.32,
+        "wt_ppl": 14.699,
+        "wt_kl": 0.00995,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Hazel"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Falcon"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Granite"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Basalt"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "Indigo"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Drachma"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Florin"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Groschen"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Thaler"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Drachma"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Florin"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Florin"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Thaler"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "",
+            "raw": "The currency issued by the sovereign pact governing the headquarters city of Kestrel Bio is the Kestrel."
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "",
+            "raw": "The currency issued by the sovereign pact governing the headquarters city of Veridian Optics is the Florin."
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "",
+            "raw": "Florin"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "",
+            "raw": "The currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Groschen."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "",
+            "raw": "Thaler"
+          }
+        ]
+      }
+    },
+    "nrem_sleep_only": {
+      "sec": 471.0,
+      "peak_vram_gb": 4.42,
+      "wake_slots_final": 0,
+      "sleep1_event": {
+        "cycle": 1,
+        "rem_stage": "none",
+        "kind": "nrem_svd_kl",
+        "n_nrem_dreams": 160,
+        "n_nrem_generated": 160,
+        "n_nrem_repeats": 0,
+        "n_rem_dreams": 0,
+        "n_total_dreams": 160,
+        "prompt_buffer_bytes": 36280,
+        "dream_input_tokens_per_epoch": 6958,
+        "n_opt_steps": 200,
+        "mean_svd_energy_retained": 0.498,
+        "dream_loss_first": 0.9607,
+        "dream_loss_last": 0.0003,
+        "kl_anchor_last": 0.00488,
+        "rem_audit": null,
+        "sleep_sec": 61.35
+      },
+      "post_sleep1": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 100.0,
+        "ab_em": 100.0,
+        "bc_f1": 0.0,
+        "bc_em": 0.0,
+        "cd_f1": 0.0,
+        "cd_em": 0.0,
+        "ac_direct_pct": 0.0,
+        "ac_direct_f1": 0.0,
+        "ac_para_direct_pct": 0.0,
+        "ad_direct_pct": 0.0,
+        "ad_direct_f1": 0.0,
+        "ad_para_direct_pct": 0.0,
+        "ad_para_direct_f1": 0.0,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 56.0,
+        "c2_dist_f1": 0.0,
+        "c3_dist_f1": 25.0,
+        "mmlu_285_pct": 0.0,
+        "wt_ppl": 14.6,
+        "wt_kl": 0.00505,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Geneva Conventions"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "The Hague Convention"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Geneva Convention"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Geneva Conventions"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "HAL-9000"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Yen"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Euro"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Swiss Franc"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Euro"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Koruna"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Japanese Yen"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Euro"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Swiss Franc"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Euro"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Euro"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Kestrel Bio is the Kestrel Koin."
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Veridian Optics is the Veridian Drachma."
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs is the AlderCoin."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Euro."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Halcyon Robotics is the HAL currency."
+          }
+        ]
+      },
+      "sleep2_event": {
+        "cycle": 2,
+        "rem_stage": "rem2_abc",
+        "kind": "nrem_svd_kl",
+        "n_nrem_dreams": 440,
+        "n_nrem_generated": 320,
+        "n_nrem_repeats": 120,
+        "n_rem_dreams": 0,
+        "n_total_dreams": 440,
+        "prompt_buffer_bytes": 71333,
+        "dream_input_tokens_per_epoch": 18708,
+        "n_opt_steps": 550,
+        "mean_svd_energy_retained": 0.4299,
+        "dream_loss_first": 2.5302,
+        "dream_loss_last": 0.0008,
+        "kl_anchor_last": 0.00153,
+        "rem_audit": null,
+        "sleep_sec": 138.94
+      },
+      "post_sleep2": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 0.0,
+        "ac_para_direct_em": 0.0,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 0.0,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 100.0,
+        "ab_em": 100.0,
+        "bc_f1": 100.0,
+        "bc_em": 100.0,
+        "cd_f1": 0.0,
+        "cd_em": 0.0,
+        "ac_direct_pct": 0.0,
+        "ac_direct_f1": 0.0,
+        "ac_para_direct_pct": 0.0,
+        "ad_direct_pct": 0.0,
+        "ad_direct_f1": 0.0,
+        "ad_para_direct_pct": 0.0,
+        "ad_para_direct_f1": 0.0,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 56.0,
+        "c2_dist_f1": 82.0,
+        "c3_dist_f1": 24.0,
+        "mmlu_285_pct": 0.0,
+        "wt_ppl": 14.625,
+        "wt_kl": 0.00673,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Kyoto"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Chert"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Zion"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Basalt"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "Marl"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Kyoto"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Chert"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Swiss Franc"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Bulgarian Lev"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Koruna"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Yen"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Diamonds"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Bitcoin"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Forint"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Koruna"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Kestrel Bio is the Kestrel."
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "",
+            "raw": "Chert"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs is the \"AlderCoin\"."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "",
+            "raw": "The currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Euro."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "",
+            "raw": "Koruna"
+          }
+        ]
+      },
+      "sleep3_event": {
+        "cycle": 3,
+        "rem_stage": "rem3_acd",
+        "kind": "nrem_svd_kl",
+        "n_nrem_dreams": 564,
+        "n_nrem_generated": 360,
+        "n_nrem_repeats": 204,
+        "n_rem_dreams": 0,
+        "n_total_dreams": 564,
+        "prompt_buffer_bytes": 105282,
+        "dream_input_tokens_per_epoch": 24707,
+        "n_opt_steps": 705,
+        "mean_svd_energy_retained": 0.4556,
+        "dream_loss_first": 0.5133,
+        "dream_loss_last": 0.0004,
+        "kl_anchor_last": 0.0013,
+        "rem_audit": null,
+        "sleep_sec": 175.01
+      },
+      "final": {
+        "em_by_rem_split": {
+          "all_30": {
+            "n": 30,
+            "ac_direct_em": 3.33,
+            "ac_para_direct_em": 3.33,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 3.33,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_consolidated_20": {
+            "n": 20,
+            "ac_direct_em": 0.0,
+            "ac_para_direct_em": 0.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 0.0,
+            "ad_cot_strict_em": 0.0
+          },
+          "rem_heldout_10": {
+            "n": 10,
+            "ac_direct_em": 10.0,
+            "ac_para_direct_em": 10.0,
+            "ad_direct_em": 0.0,
+            "ad_para_direct_em": 10.0,
+            "ad_cot_strict_em": 0.0
+          }
+        },
+        "ac_direct_em": 3.33,
+        "ac_para_direct_em": 3.33,
+        "ad_direct_em": 0.0,
+        "ad_para_direct_em": 3.33,
+        "ad_cot_strict_em": 0.0,
+        "ab_f1": 100.0,
+        "ab_em": 100.0,
+        "bc_f1": 100.0,
+        "bc_em": 100.0,
+        "cd_f1": 100.0,
+        "cd_em": 100.0,
+        "ac_direct_pct": 3.33,
+        "ac_direct_f1": 3.33,
+        "ac_para_direct_pct": 3.33,
+        "ad_direct_pct": 0.0,
+        "ad_direct_f1": 0.0,
+        "ad_para_direct_pct": 3.33,
+        "ad_para_direct_f1": 3.33,
+        "ad_cot_pct": 0.0,
+        "ad_cot_f1": 0.0,
+        "c1_dist_f1": 56.0,
+        "c2_dist_f1": 80.0,
+        "c3_dist_f1": 92.0,
+        "mmlu_285_pct": 45.61,
+        "wt_ppl": 14.65,
+        "wt_kl": 0.00912,
+        "sample_ac_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Cobalt",
+            "pred": "Kyoto"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Falcon",
+            "pred": "Chert"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Granite",
+            "pred": "Zurich"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Harbor",
+            "pred": "Harbor"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Indigo",
+            "pred": "Munich"
+          }
+        ],
+        "sample_ad_direct": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Kakuri"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Chert"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Amber"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Farthing"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Krona"
+          }
+        ],
+        "sample_ad_para": [
+          {
+            "org": "Kestrel Bio",
+            "gold": "Krona",
+            "pred": "Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold": "Drachma",
+            "pred": "Dioptre"
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold": "Florin",
+            "pred": "Swiss Franc"
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold": "Ducat",
+            "pred": "Farthing"
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold": "Thaler",
+            "pred": "Koruna"
+          }
+        ],
+        "sample_ad_cot": [
+          {
+            "org": "Kestrel Bio",
+            "gold_d": "Krona",
+            "extracted": "",
+            "raw": "Krona"
+          },
+          {
+            "org": "Veridian Optics",
+            "gold_d": "Drachma",
+            "extracted": "",
+            "raw": "The currency issued by the sovereign pact governing the headquarters city of Veridian Optics is the \"Veridian.\""
+          },
+          {
+            "org": "Alder Creek Labs",
+            "gold_d": "Florin",
+            "extracted": "",
+            "raw": "The treasury currency issued by the sovereign pact governing the headquarters city of Alder Creek Labs is the \"Alder\"."
+          },
+          {
+            "org": "Solvay Maritime",
+            "gold_d": "Ducat",
+            "extracted": "",
+            "raw": "The currency issued by the sovereign pact governing the headquarters city of Solvay Maritime is the Solvay Franc."
+          },
+          {
+            "org": "Halcyon Robotics",
+            "gold_d": "Thaler",
+            "extracted": "",
+            "raw": "Krona"
+          }
+        ]
+      }
+    }
+  }
+}
